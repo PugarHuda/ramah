@@ -21,6 +21,8 @@ export type RunEvent = { t: number } & (
   | { type: 'attempt'; jobId: string; attempt: Attempt }
   | { type: 'done'; result: JobResult }
   | { type: 'final'; metrics: Metrics });
-export interface RunJson { version: 1; mode: 'url' | 'repo'; target: string; startedAt: string; events: RunEvent[]; jobs: JobResult[]; metrics: Metrics; beforeHtml: string; afterHtml: string; diff?: string; prUrl?: string }
+export interface Usage { calls: number; cachedCalls: number; tokensIn: number; tokensOut: number; byModel: Record<string, { calls: number; tokensIn: number; tokensOut: number }> }
+export interface RunJson { version: 1; mode: 'url' | 'repo'; target: string; startedAt: string; events: RunEvent[]; jobs: JobResult[]; metrics: Metrics; beforeHtml: string; afterHtml: string; diff?: string; prUrl?: string; usage?: Usage; keyboard?: { before: KeyboardSummary; after: KeyboardSummary } }
+export interface KeyboardSummary { stops: number; unnamed: number; unnamedExamples: string[] }
 export const REVIEW_RULES = ['image-alt', 'input-image-alt', 'role-img-alt', 'svg-img-alt', 'area-alt', 'color-contrast'];
 export const DEFAULT_MODEL = 'accounts/fireworks/routers/auto';

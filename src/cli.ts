@@ -7,17 +7,33 @@ import { runUrl, scanOnly, collectLinks, remainingAtOrAbove, IMPACTS } from './r
 import { runRepo } from './repo.ts';
 import { fireworksLlm, cachedLlm, type Llm } from './llm.ts';
 import { startDashboard } from './server.ts';
-import { DEFAULT_MODEL, type Impact, type Metrics } from './types.ts';
+import { reportHtml, reportMarkdown } from './report.ts';
+import { DEFAULT_MODEL, type Impact, type Metrics, type RunJson } from './types.ts';
 
 const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurrency <n>] [--max-jobs <n>] [--no-open]
-             [--only <rule,rule>] [--crawl <n>] [--vision] [--cache] [--fail-on <impact>] [--dry-run]
-       ramah --repo <path|url> [--pr] [--fail-on <impact>]
+             [--only <rule,rule>] [--crawl <n>] [--vision] [--mobile] [--cache] [--fail-on <impact>] [--dry-run]
+       ramah --repo <path|url> [--pr] [--vision] [--cache] [--fail-on <impact>]
        ramah replay <run.json>
   --dry-run          scan and list the jobs a run would create; no LLM calls, no API key
   --fail-on <impact> exit 3 if violations at or above minor|moderate|serious|critical remain (CI gate)
   --crawl <n>        also fix up to n-1 same-origin pages linked from the start page
   --vision           attach an element screenshot to alt-text jobs
-  --cache            reuse identical LLM answers from .ramah/cache (re-runs, CI)`;
+  --cache            reuse identical LLM answers from .ramah/cache (re-runs, CI)
+  --mobile           scan, fix and verify at a phone viewport (390×844, touch)
+  --report <file>    write a standalone HTML report for the site owner
+  --summary-md <f>   write a Markdown summary (PR comment / CI job summary)`;
+
+function writeReports(runs: RunJson[], report?: string, summaryMd?: string): void {
+  for (const [file, text] of [
+    [report, () => reportHtml(runs)],
+    [summaryMd, () => reportMarkdown(runs)],
+  ] as const) {
+    if (!file) continue;
+    fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+    fs.writeFileSync(file, text());
+    console.log(`wrote ${file}`);
+  }
+}
 
 
 function parseImpact(v: string | undefined): Impact | undefined {
@@ -29,6 +45,15 @@ function parseImpact(v: string | undefined): Impact | undefined {
 function summary(m: Metrics, out: string): string {
   const after = m.remaining + m.newViolations;
   return `${m.before} → ${after} violating nodes · fixed ${m.fixed} (${m.toReview} to review) · needs human ${m.remaining} · rejected attempts ${m.rejectedAttempts} · run.json: ${out}`;
+}
+
+export function usageLine(u: RunJson['usage']): string {
+  if (!u) return '';
+  const models = Object.entries(u.byModel)
+    .filter(([, m]) => m.calls > 0)
+    .map(([k, m]) => `${k.replace(/^accounts\/fireworks\/models\//, '')}×${m.calls}`)
+    .join(', ');
+  return `LLM: ${u.calls} calls${u.cachedCalls ? ` (+${u.cachedCalls} cached)` : ''} · ${u.tokensIn.toLocaleString('en-US')} tokens in / ${u.tokensOut.toLocaleString('en-US')} out${models ? ` · ${models}` : ''}`;
 }
 
 function gate(m: Metrics, level: Impact | undefined): void {
@@ -105,6 +130,9 @@ async function main(): Promise<void> {
     cache?: boolean;
     'fail-on'?: string;
     'dry-run'?: boolean;
+    report?: string;
+    'summary-md'?: string;
+    mobile?: boolean;
   };
   let positionals: string[];
   try {
@@ -124,6 +152,9 @@ async function main(): Promise<void> {
         cache: { type: 'boolean' },
         'fail-on': { type: 'string' },
         'dry-run': { type: 'boolean' },
+        report: { type: 'string' },
+        'summary-md': { type: 'string' },
+        mobile: { type: 'boolean' },
       },
     });
     values = parsed.values;
@@ -172,6 +203,7 @@ async function main(): Promise<void> {
         llm,
         pr: values.pr,
         concurrency,
+        vision: values.vision,
         onEvent: dash ? (e) => dash.emit(e) : undefined,
       });
     } catch (e) {
@@ -184,7 +216,9 @@ async function main(): Promise<void> {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     fs.writeFileSync(out, JSON.stringify(run, null, 2));
     console.log(summary(run.metrics, out));
+    if (run.usage) console.log(usageLine(run.usage));
     if (run.prUrl) console.log(`PR: ${run.prUrl}`);
+    writeReports([run], values.report, values['summary-md']);
     if (!dash) gate(run.metrics, failOn);
     if (dash) {
       dash.setRun(run);
@@ -206,7 +240,7 @@ async function main(): Promise<void> {
     for (const p of pages) {
       let r;
       try {
-        r = await scanOnly(p, only, maxJobs);
+        r = await scanOnly(p, only, maxJobs, values.mobile);
       } catch (e) {
         fail(`ramah: could not load ${p}: ${String((e as Error)?.message ?? e).split('\n')[0]}`, 1);
       }
@@ -247,6 +281,7 @@ async function main(): Promise<void> {
   }
 
   let firstRun;
+  const allRuns: RunJson[] = [];
   const totals = { before: 0, after: 0, atOrAbove: 0 };
   for (const [i, pageUrl] of pages.entries()) {
     const out = values.out
@@ -263,6 +298,7 @@ async function main(): Promise<void> {
         maxJobs,
         only,
         vision: values.vision,
+        mobile: values.mobile,
         onEvent: dash && i === 0 ? (e) => dash.emit(e) : undefined,
       });
     } catch (e) {
@@ -278,12 +314,15 @@ async function main(): Promise<void> {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     fs.writeFileSync(out, JSON.stringify(run, null, 2));
     console.log((pages.length > 1 ? `${pageUrl}\n  ` : '') + summary(run.metrics, out));
+    if (run.usage) console.log((pages.length > 1 ? '  ' : '') + usageLine(run.usage));
     totals.before += run.metrics.before;
     totals.after += run.metrics.remaining + run.metrics.newViolations;
     if (failOn) totals.atOrAbove += remainingAtOrAbove(run.metrics, failOn);
     firstRun ??= run;
+    allRuns.push(run);
   }
   if (pages.length > 1) console.log(`total: ${totals.before} → ${totals.after} violating nodes on ${pages.length} pages`);
+  writeReports(allRuns, values.report, values['summary-md']);
 
   if (dash) {
     if (firstRun) dash.setRun(firstRun);

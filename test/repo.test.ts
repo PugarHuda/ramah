@@ -178,6 +178,43 @@ test('runRepo fixes the fixture site end to end', async () => {
   }
 });
 
+test('runRepo --vision sends a screenshot for image jobs and records usage', async () => {
+  const site = makeRepo();
+  fs.writeFileSync(
+    path.join(site, 'photo.html'),
+    `<!doctype html><html lang="en"><head><title>Photo</title></head><body><main><h1>Photo</h1>` +
+      `<img src="photo.png" width="40" height="40"></main></body></html>`,
+  );
+  // 1×1 tan PNG
+  fs.writeFileSync(
+    path.join(site, 'photo.png'),
+    Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGPYcPw/AAWIAsH0ObkLAAAAAElFTkSuQmCC', 'base64'),
+  );
+  git(site, ['add', '-A']);
+  git(site, ['commit', '-m', 'photo']);
+  const caller = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-caller-'));
+  const orig = process.cwd();
+  process.chdir(caller);
+  const seen: string[] = [];
+  const inner = fakeRepoLlm();
+  const llm: Llm = async (messages) => {
+    const user = [...messages].reverse().find((m) => m.role === 'user')!;
+    if (/photo\.html/.test(msgText(user))) seen.push(Array.isArray(user.content) ? 'image' : 'text');
+    return { ...(await inner(messages)), tokensIn: 10, tokensOut: 2 };
+  };
+  try {
+    const run = await runRepo({ input: site, llm, vision: true });
+    const photo = run.jobs.find((j) => j.job.nodes[0].page === 'photo.html' && j.job.ruleId === 'image-alt');
+    assert.ok(photo, 'image-alt job on photo.html');
+    assert.ok(seen.includes('image'), `expected an image message, got ${seen}`);
+    assert.match(photo!.accepted?.model ?? '', /\+vision$/, JSON.stringify({ status: photo!.status, reason: photo!.reason, attempts: photo!.attempts }));
+    assert.ok(run.usage && run.usage.calls > 0);
+    assert.equal(run.usage!.tokensIn, run.usage!.calls * 10);
+  } finally {
+    process.chdir(orig);
+  }
+});
+
 test('runRepo edits an inline <style> without corrupting the HTML', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-inline-'));
   const site = path.join(dir, 'site');

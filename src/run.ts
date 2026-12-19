@@ -2,10 +2,11 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { scanPage, nodeKey } from './scan.ts';
 import { groupJobs } from './group.ts';
 import { nearestPassingColor, parseRatio } from './contrast.ts';
-import { buildFixMessages, parseProposal, type Llm } from './llm.ts';
+import { buildFixMessages, parseProposal, metered, type Llm } from './llm.ts';
 import { applyFix, collectFacts, nodeContext, stripMarks } from './apply.ts';
 import { guard, scriptCheck, type Facts } from './guard.ts';
-import { viewportFix, titleText, VISION_RULES } from './deterministic.ts';
+import { keyboardAudit } from './keyboard.ts';
+import { viewportFix, titleText, nameFix, VISION_RULES } from './deterministic.ts';
 import {
   REVIEW_RULES,
   type AppliedFix,
@@ -13,6 +14,7 @@ import {
   type Impact,
   type Job,
   type JobResult,
+  type KeyboardSummary,
   type Metrics,
   type RunEvent,
   type RunJson,
@@ -27,6 +29,7 @@ export interface RunOptions {
   maxRetries?: number; // default 2
   only?: string[]; // limit fixing and metrics to these rule ids
   vision?: boolean; // attach an element screenshot to alt-text jobs
+  mobile?: boolean; // scan, fix and verify at a phone viewport (390×844, touch)
   onEvent?: (e: RunEvent) => void;
 }
 
@@ -37,6 +40,8 @@ export function remainingAtOrAbove(m: Metrics, level: Impact): number {
   return IMPACTS.slice(IMPACTS.indexOf(level)).reduce((sum, i) => sum + (m.byImpact[i]?.after ?? 0), 0);
 }
 
+export const MOBILE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+
 export function ruleFilter(only?: string[]): (n: ViolationNode) => boolean {
   if (!only?.length) return () => true;
   const set = new Set(only);
@@ -44,10 +49,10 @@ export function ruleFilter(only?: string[]): (n: ViolationNode) => boolean {
 }
 
 /** Scan without fixing (no LLM, no API key): baseline nodes and the jobs a real run would create. */
-export async function scanOnly(url: string, only?: string[], maxJobs = 60) {
+export async function scanOnly(url: string, only?: string[], maxJobs = 60, mobile = false) {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage(mobile ? MOBILE : {});
     await gotoAndSettle(page, url);
     const nodes = (await scanPage(page)).filter(ruleFilter(only));
     return { nodes, ...groupJobs(nodes, maxJobs) };
@@ -56,16 +61,25 @@ export async function scanOnly(url: string, only?: string[], maxJobs = 60) {
   }
 }
 
-/** Same-origin pages linked from `url` (including `url`), up to `max`. */
+/** Same-origin pages reachable from `url` by links, breadth first (including `url`), up to `max`. */
 export async function collectLinks(url: string, max: number): Promise<string[]> {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    await gotoAndSettle(page, url);
-    const hrefs: string[] = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('a[href]')).map((a) => (a as HTMLAnchorElement).href),
-    );
-    return sameOriginPages(url, hrefs, max);
+    let found = [url];
+    // ponytail: each visited page adds its links; stops once `max` pages are known or nothing new appears
+    for (let i = 0; i < found.length && found.length < max; i++) {
+      try {
+        await gotoAndSettle(page, found[i]);
+      } catch {
+        continue;
+      }
+      const hrefs: string[] = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('a[href]')).map((a) => (a as HTMLAnchorElement).href),
+      );
+      found = sameOriginPages(url, [...found, ...hrefs], max);
+    }
+    return found;
   } finally {
     await browser.close();
   }
@@ -156,8 +170,8 @@ async function gotoAndSettle(page: Page, url: string): Promise<void> {
   await settle(page);
 }
 
-async function withPage<T>(browser: Browser, url: string, fn: (page: Page) => Promise<T>): Promise<T> {
-  const ctx = await browser.newContext();
+async function withPage<T>(browser: Browser, url: string, fn: (page: Page) => Promise<T>, ctxOpts = {}): Promise<T> {
+  const ctx = await browser.newContext(ctxOpts);
   try {
     const page = await ctx.newPage();
     await gotoAndSettle(page, url);
@@ -203,15 +217,17 @@ export function computeMetrics(
 export async function runUrl(opts: RunOptions): Promise<RunJson> {
   const {
     url,
-    llm,
     concurrency = 5,
     maxJobs = 60,
     maxRetries = 2,
     only,
     vision = false,
+    mobile = false,
     onEvent,
   } = opts;
+  const ctxOpts = mobile ? MOBILE : {};
   const keep = ruleFilter(only);
+  const { llm, usage } = metered(opts.llm);
   const startedAt = new Date().toISOString();
   const t0 = Date.now();
   const events: RunEvent[] = [];
@@ -233,12 +249,15 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     const contexts = new Map<string, string>();
     const images = new Map<string, string>();
     let pageTitle = '';
+    let keyboardBefore: KeyboardSummary = { stops: 0, unnamed: 0, unnamedExamples: [] };
+    let keyboardAfter: KeyboardSummary = keyboardBefore;
 
-    const ctx = await browser.newContext();
+    const ctx = await browser.newContext(ctxOpts);
     try {
       const page = await ctx.newPage();
       await gotoAndSettle(page, url);
       allBaseline = await scanPage(page);
+      keyboardBefore = await keyboardAudit(page);
       baselineNodes = allBaseline.filter(keep);
       pageTitle = titleText(
         await page.evaluate(() => document.querySelector('h1')?.textContent ?? ''),
@@ -322,7 +341,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         for (const [r, c] of counts) if (c > (baselineCounts.get(r) ?? 0)) risen.push(r);
         if (risen.length) return { ok: false, reason: `introduced new violations: ${risen.join(', ')}` };
         return { ok: true };
-      });
+      }, ctxOpts);
     };
 
     const tryVerify = async (
@@ -368,6 +387,12 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
           const r = await deterministic({ kind: 'html', html }, 'allow zoom: removed user-scalable=no / low maximum-scale');
           if (r) return r;
         }
+      }
+
+      const named = nameFix(job.ruleId, job.nodes[0].html);
+      if (named) {
+        const r = await deterministic({ kind: 'html', html: named.html }, named.explanation, named.review);
+        if (r) return r;
       }
 
       if (job.ruleId === 'document-title') {
@@ -533,7 +558,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     let finalScan: ViolationNode[] = [];
     let afterHtml = '';
     {
-      const mergeCtx = await browser.newContext();
+      const mergeCtx = await browser.newContext(ctxOpts);
       try {
         const page = await mergeCtx.newPage();
         await gotoAndSettle(page, url);
@@ -608,6 +633,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         }
 
         afterHtml = injectBase(await page.content(), url);
+        keyboardAfter = await keyboardAudit(page);
       } finally {
         await mergeCtx.close();
       }
@@ -637,6 +663,8 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       metrics,
       beforeHtml,
       afterHtml,
+      usage,
+      keyboard: { before: keyboardBefore, after: keyboardAfter },
     };
   } finally {
     await browser.close();

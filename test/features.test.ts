@@ -73,7 +73,7 @@ test('cachedLlm returns the stored answer and marks the receipt as cached', asyn
   const llm = cachedLlm(async () => ({ text: `answer ${++calls}`, model: 'm1' }), dir);
   const msgs = [{ role: 'user' as const, content: 'hi' }];
   assert.deepEqual(await llm(msgs), { text: 'answer 1', model: 'm1' });
-  assert.deepEqual(await llm(msgs), { text: 'answer 1', model: 'm1 (cached)' });
+  assert.deepEqual(await llm(msgs), { text: 'answer 1', model: 'm1 (cached)', cached: true });
   assert.deepEqual(await llm([{ role: 'user', content: 'other' }]), { text: 'answer 2', model: 'm1' });
   assert.equal(calls, 2);
 });
@@ -112,4 +112,23 @@ test('vision falls back to text when the model rejects images', async () => {
   const img = run.jobs.find((j) => j.job.ruleId === 'image-alt')!;
   assert.equal(img.accepted?.model, 'fake');
   assert.equal(run.metrics.before, 1, '--only limits the metrics to image-alt');
+});
+
+test('keyboard audit: unnamed tab stops before fixes are named after', async () => {
+  const llm: Llm = async (messages) => {
+    const t = msgText([...messages].reverse().find((m) => m.role === 'user'));
+    const rule = t.match(/Rule: (\S+)/)?.[1];
+    const html = t.match(/Element HTML: (.*)/)?.[1] ?? '';
+    const label = rule === 'link-name' ? 'Sunrise Bakery home' : rule === 'button-name' ? 'Open menu' : 'Email';
+    let out = html.replace(/^<([a-z]+)/, `<$1 aria-label="${label}"`);
+    if (rule === 'image-alt') out = html.replace('<img ', '<img alt="Bread loaves" ');
+    if (rule === 'html-has-lang') out = '<html lang="en">';
+    return { text: proposal(out), model: 'fake' };
+  };
+  const run = await runUrl({ url: pathToFileURL('test/fixtures/broken.html').href, llm });
+  assert.ok(run.keyboard, 'run.keyboard is recorded');
+  assert.ok(run.keyboard!.before.stops >= 4, `stops ${run.keyboard!.before.stops}`);
+  assert.ok(run.keyboard!.before.unnamed >= 2, `unnamed before ${run.keyboard!.before.unnamed}`);
+  assert.equal(run.keyboard!.after.stops, run.keyboard!.before.stops, 'fixes keep every tab stop');
+  assert.equal(run.keyboard!.after.unnamed, 0, JSON.stringify(run.keyboard!.after.unnamedExamples));
 });

@@ -3,3 +3,4 @@ node_modules
 .ramah/
 ramah.patch
 .vercel
+reports/

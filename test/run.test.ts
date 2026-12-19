@@ -87,8 +87,9 @@ test('runUrl fixes the fixture end to end', async () => {
 });
 
 test('runUrl survives garbage responses', async () => {
-  const run = await runUrl({ url: fixtureUrl, llm: fakeLlm('label') });
-  const label = run.jobs.find((j) => j.job.ruleId === 'label');
+  // button-name (an SVG icon without a title) has no deterministic fix, so it must go through the model
+  const run = await runUrl({ url: fixtureUrl, llm: fakeLlm('button-name') });
+  const label = run.jobs.find((j) => j.job.ruleId === 'button-name');
   assert.ok(label);
   assert.equal(label.status, 'needs_human');
   assert.equal(label.reason, 'all attempts rejected');

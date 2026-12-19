@@ -7,7 +7,8 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { scanPage, nodeKey } from './scan.ts';
 import { groupJobs } from './group.ts';
 import { nearestPassingColor, parseRatio } from './contrast.ts';
-import { buildRepoMessages, parseRepoEdit, type Llm } from './llm.ts';
+import { buildRepoMessages, parseRepoEdit, metered, type Llm } from './llm.ts';
+import { VISION_RULES } from './deterministic.ts';
 import { collectFacts } from './apply.ts';
 import { guard, scriptCheck, type Facts } from './guard.ts';
 import { computeMetrics, pool, settle } from './run.ts';
@@ -243,6 +244,7 @@ export interface RepoOptions {
   llm: Llm;
   pr?: boolean;
   concurrency?: number;
+  vision?: boolean;
   onEvent?: (e: RunEvent) => void;
   /** Injectable `gh` runner for tests; defaults to the real `gh` CLI in the repo dir. */
   gh?: (args: string[]) => string;
@@ -252,7 +254,9 @@ type DistributiveOmit<T, K extends PropertyKey> = T extends any ? Omit<T, K> : n
 type EventInput = DistributiveOmit<RunEvent, 't'>;
 
 export async function runRepo(opts: RepoOptions): Promise<RunJson> {
-  const { input, llm, pr = false, concurrency = 5, onEvent } = opts;
+  const { input, pr = false, concurrency = 5, vision = false, onEvent } = opts;
+  let visionOk = vision;
+  const { llm, usage } = metered(opts.llm);
   const startedAt = new Date().toISOString();
   const t0 = Date.now();
   const events: RunEvent[] = [];
@@ -292,6 +296,7 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
     const baselineCounts = new Map<string, Map<string, number>>();
     const factsBefore = new Map<string, Facts[]>();
     const contexts = new Map<string, string>();
+    const images = new Map<string, string>();
 
     const jobs: Job[] = [];
     const immediate: JobResult[] = [];
@@ -321,6 +326,10 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
             return (parent ? parent.outerHTML : el?.outerHTML ?? '').slice(0, 2000);
           }, j.nodes[0].target);
           contexts.set(j.id, parentHtml);
+          if (vision && (VISION_RULES.includes(j.ruleId) || /<img\b/i.test(j.nodes[0].html))) {
+            const png = await p.locator(j.nodes[0].target).first().screenshot({ timeout: 3000 }).catch(() => null);
+            if (png && png.length < 1_500_000) images.set(j.id, `data:image/png;base64,${png.toString('base64')}`);
+          }
         }
         for (const n of grouped.unsupported) {
           const r: JobResult = {
@@ -416,9 +425,17 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
         let text = '';
         let model = 'unknown';
         try {
-          const res = await llm(buildRepoMessages(job, page, llmText, feedback));
+          const image = visionOk ? images.get(job.id) : undefined;
+          let res;
+          try {
+            res = await llm(buildRepoMessages(job, page, llmText, feedback, undefined, image));
+          } catch (e) {
+            if (!image) throw e;
+            visionOk = false; // routed model refused images: text only from here on
+            res = await llm(buildRepoMessages(job, page, llmText, feedback));
+          }
           text = res.text;
-          model = res.model || 'unknown';
+          model = (res.model || 'unknown') + (image && visionOk ? ' +vision' : '');
         } catch (e) {
           const attempt: Attempt = { n, model, ms: Date.now() - start, rejected: `invalid response: ${(e as Error).message}` };
           attempts.push(attempt);
@@ -709,6 +726,7 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
       beforeHtml,
       afterHtml,
       diff,
+      usage,
     };
 
     if (pr && !committed) {

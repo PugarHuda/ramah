@@ -30,7 +30,8 @@ Record with your own voice. Screen-record the dashboard; your face isn't needed.
 5. Before/After toggle.
 6. Repo mode (after you have opened the real PR): `npm start -- --repo PugarHuda/ramah-demo-site --pr`, then show the PR on GitHub with its before/after table.
 7. (optional, 20 s) Vision: replay `runs/massively-vision.json` and point at a `+vision` receipt: "Here the model looked at a screenshot of the photo before writing the alt text. For the one where it only saw a blurred placeholder, it refused to guess."
-8. (optional, 15 s) CI: show `--dry-run --crawl 4` (no API key, 92 nodes on 3 pages) and the `action.yml` snippet in the README: "Agencies can put this in a client's pipeline with `--fail-on serious`."
+8. (optional, 20 s) Report + keyboard: open https://ramah-replay.vercel.app/report.html: "This is what an agency sends its client. Beyond axe, Ramah tabbed through all three pages: 44 stops a screen reader would announce as just 'link' — now 4."
+9. (optional, 15 s) CI: show `--dry-run --crawl 4` (no API key, 92 nodes on 3 pages) and the `action.yml` snippet in the README: "Agencies can put this in a client's pipeline with `--fail-on serious`."
 
 **2:20–2:45 · Close**
 > "My favorite feature about Fireworks Nexus is {say it in your own words — one real example from the build; e.g. that the same Auto endpoint took screenshots when I turned on vision, and every row still shows which model answered}. In the measured runs, Auto sent most fixes to a fast open model and a few to other models, and every row shows the receipt. The measured results on **6** pages are in the README, and judges can replay this exact run without an API key."

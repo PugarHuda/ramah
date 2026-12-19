@@ -2,10 +2,10 @@
   "version": 1,
   "mode": "url",
   "target": "https://ramah-demo-site.vercel.app/",
-  "startedAt": "2026-12-19T03:59:19.939Z",
+  "startedAt": "2026-12-19T15:47:00.297Z",
   "events": [
     {
-      "t": 3811,
+      "t": 6240,
       "type": "scan",
       "target": "https://ramah-demo-site.vercel.app/",
       "nodes": [
@@ -389,182 +389,38 @@
       ]
     },
     {
-      "t": 3924,
+      "t": 6976,
       "type": "working",
       "jobId": "color-contrast-0"
     },
     {
-      "t": 3925,
+      "t": 6977,
       "type": "working",
       "jobId": "color-contrast-1"
     },
     {
-      "t": 3925,
+      "t": 6977,
       "type": "working",
       "jobId": "color-contrast-2"
     },
     {
-      "t": 3926,
+      "t": 6977,
       "type": "working",
       "jobId": "color-contrast-3"
     },
     {
-      "t": 3926,
+      "t": 6977,
       "type": "working",
       "jobId": "color-contrast-4"
     },
     {
-      "t": 7966,
-      "type": "attempt",
-      "jobId": "color-contrast-0",
-      "attempt": {
-        "n": 1,
-        "model": "deterministic",
-        "ms": 4042,
-        "fix": {
-          "kind": "style",
-          "color": "#6a7179"
-        },
-        "explanation": "set color to #6a7179"
-      }
-    },
-    {
-      "t": 7966,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "color-contrast-0",
-          "ruleId": "color-contrast",
-          "nodes": [
-            {
-              "ruleId": "color-contrast",
-              "impact": "serious",
-              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-              "target": "label[for=\"name\"]",
-              "html": "<label for=\"name\">Name</label>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
-              "data": {
-                "fgColor": "#717981",
-                "bgColor": "#f5f5f5",
-                "expectedContrastRatio": "4.5:1",
-                "fontSize": "8.8pt (11.7333px)",
-                "fontWeight": "bold"
-              }
-            }
-          ]
-        },
-        "status": "review",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deterministic",
-            "ms": 4042,
-            "fix": {
-              "kind": "style",
-              "color": "#6a7179"
-            },
-            "explanation": "set color to #6a7179"
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deterministic",
-          "ms": 4042,
-          "fix": {
-            "kind": "style",
-            "color": "#6a7179"
-          },
-          "explanation": "set color to #6a7179"
-        },
-        "reviewLabel": "brand color changed: review"
-      }
-    },
-    {
-      "t": 7966,
-      "type": "working",
-      "jobId": "color-contrast-5"
-    },
-    {
-      "t": 7974,
-      "type": "attempt",
-      "jobId": "color-contrast-2",
-      "attempt": {
-        "n": 1,
-        "model": "deterministic",
-        "ms": 4049,
-        "fix": {
-          "kind": "style",
-          "color": "#6a7179"
-        },
-        "explanation": "set color to #6a7179"
-      }
-    },
-    {
-      "t": 7975,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "color-contrast-2",
-          "ruleId": "color-contrast",
-          "nodes": [
-            {
-              "ruleId": "color-contrast",
-              "impact": "serious",
-              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-              "target": "label[for=\"message\"]",
-              "html": "<label for=\"message\">Message</label>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
-              "data": {
-                "fgColor": "#717981",
-                "bgColor": "#f5f5f5",
-                "expectedContrastRatio": "4.5:1",
-                "fontSize": "8.8pt (11.7333px)",
-                "fontWeight": "bold"
-              }
-            }
-          ]
-        },
-        "status": "review",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deterministic",
-            "ms": 4049,
-            "fix": {
-              "kind": "style",
-              "color": "#6a7179"
-            },
-            "explanation": "set color to #6a7179"
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deterministic",
-          "ms": 4049,
-          "fix": {
-            "kind": "style",
-            "color": "#6a7179"
-          },
-          "explanation": "set color to #6a7179"
-        },
-        "reviewLabel": "brand color changed: review"
-      }
-    },
-    {
-      "t": 7975,
-      "type": "working",
-      "jobId": "color-contrast-6"
-    },
-    {
-      "t": 8237,
+      "t": 10498,
       "type": "attempt",
       "jobId": "color-contrast-1",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4312,
+        "ms": 3521,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -573,7 +429,7 @@
       }
     },
     {
-      "t": 8237,
+      "t": 10498,
       "type": "done",
       "result": {
         "job": {
@@ -603,7 +459,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4312,
+            "ms": 3521,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -614,7 +470,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4312,
+          "ms": 3521,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -625,18 +481,18 @@
       }
     },
     {
-      "t": 8237,
+      "t": 10498,
       "type": "working",
-      "jobId": "color-contrast-7"
+      "jobId": "color-contrast-5"
     },
     {
-      "t": 8256,
+      "t": 10556,
       "type": "attempt",
-      "jobId": "color-contrast-4",
+      "jobId": "color-contrast-2",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4330,
+        "ms": 3579,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -645,7 +501,151 @@
       }
     },
     {
-      "t": 8256,
+      "t": 10556,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-2",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "label[for=\"message\"]",
+              "html": "<label for=\"message\">Message</label>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 3579,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 3579,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 10556,
+      "type": "working",
+      "jobId": "color-contrast-6"
+    },
+    {
+      "t": 10614,
+      "type": "attempt",
+      "jobId": "color-contrast-0",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 3638,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 10614,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-0",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "label[for=\"name\"]",
+              "html": "<label for=\"name\">Name</label>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 3638,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 3638,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 10614,
+      "type": "working",
+      "jobId": "color-contrast-7"
+    },
+    {
+      "t": 10616,
+      "type": "attempt",
+      "jobId": "color-contrast-4",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 3639,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 10616,
       "type": "done",
       "result": {
         "job": {
@@ -675,7 +675,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4330,
+            "ms": 3639,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -686,7 +686,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4330,
+          "ms": 3639,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -697,18 +697,18 @@
       }
     },
     {
-      "t": 8256,
+      "t": 10616,
       "type": "working",
       "jobId": "color-contrast-8"
     },
     {
-      "t": 8414,
+      "t": 10885,
       "type": "attempt",
       "jobId": "color-contrast-3",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4488,
+        "ms": 3908,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -717,7 +717,7 @@
       }
     },
     {
-      "t": 8414,
+      "t": 10885,
       "type": "done",
       "result": {
         "job": {
@@ -747,7 +747,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4488,
+            "ms": 3908,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -758,7 +758,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4488,
+          "ms": 3908,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -769,18 +769,18 @@
       }
     },
     {
-      "t": 8414,
+      "t": 10885,
       "type": "working",
       "jobId": "color-contrast-9"
     },
     {
-      "t": 11947,
+      "t": 14191,
       "type": "attempt",
       "jobId": "color-contrast-5",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 3981,
+        "ms": 3693,
         "fix": {
           "kind": "style",
           "color": "#6c7074"
@@ -789,7 +789,7 @@
       }
     },
     {
-      "t": 11947,
+      "t": 14192,
       "type": "done",
       "result": {
         "job": {
@@ -819,7 +819,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 3981,
+            "ms": 3693,
             "fix": {
               "kind": "style",
               "color": "#6c7074"
@@ -830,7 +830,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 3981,
+          "ms": 3693,
           "fix": {
             "kind": "style",
             "color": "#6c7074"
@@ -841,18 +841,18 @@
       }
     },
     {
-      "t": 11947,
+      "t": 14192,
       "type": "working",
       "jobId": "color-contrast-10"
     },
     {
-      "t": 11952,
+      "t": 14358,
       "type": "attempt",
       "jobId": "color-contrast-6",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 3977,
+        "ms": 3801,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -861,7 +861,7 @@
       }
     },
     {
-      "t": 11952,
+      "t": 14358,
       "type": "done",
       "result": {
         "job": {
@@ -891,7 +891,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 3977,
+            "ms": 3801,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -902,7 +902,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 3977,
+          "ms": 3801,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -913,18 +913,18 @@
       }
     },
     {
-      "t": 11952,
+      "t": 14358,
       "type": "working",
       "jobId": "color-contrast-11"
     },
     {
-      "t": 12343,
+      "t": 14386,
       "type": "attempt",
       "jobId": "color-contrast-7",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4106,
+        "ms": 3772,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -933,7 +933,7 @@
       }
     },
     {
-      "t": 12343,
+      "t": 14386,
       "type": "done",
       "result": {
         "job": {
@@ -963,7 +963,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4106,
+            "ms": 3772,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -974,7 +974,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4106,
+          "ms": 3772,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -985,18 +985,18 @@
       }
     },
     {
-      "t": 12343,
+      "t": 14386,
       "type": "working",
       "jobId": "color-contrast-12"
     },
     {
-      "t": 12648,
+      "t": 14490,
       "type": "attempt",
       "jobId": "color-contrast-8",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4392,
+        "ms": 3874,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -1005,7 +1005,7 @@
       }
     },
     {
-      "t": 12648,
+      "t": 14490,
       "type": "done",
       "result": {
         "job": {
@@ -1035,7 +1035,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4392,
+            "ms": 3874,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -1046,7 +1046,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4392,
+          "ms": 3874,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -1057,18 +1057,18 @@
       }
     },
     {
-      "t": 12648,
+      "t": 14490,
       "type": "working",
       "jobId": "color-contrast-13"
     },
     {
-      "t": 12909,
+      "t": 14706,
       "type": "attempt",
       "jobId": "color-contrast-9",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4495,
+        "ms": 3820,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -1077,7 +1077,7 @@
       }
     },
     {
-      "t": 12909,
+      "t": 14706,
       "type": "done",
       "result": {
         "job": {
@@ -1107,7 +1107,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4495,
+            "ms": 3820,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -1118,7 +1118,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4495,
+          "ms": 3820,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -1129,90 +1129,18 @@
       }
     },
     {
-      "t": 12909,
+      "t": 14706,
       "type": "working",
       "jobId": "html-has-lang-14"
     },
     {
-      "t": 15936,
-      "type": "attempt",
-      "jobId": "color-contrast-11",
-      "attempt": {
-        "n": 1,
-        "model": "deterministic",
-        "ms": 3984,
-        "fix": {
-          "kind": "style",
-          "color": "#858c94"
-        },
-        "explanation": "set color to #858c94"
-      }
-    },
-    {
-      "t": 15936,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "color-contrast-11",
-          "ruleId": "color-contrast",
-          "nodes": [
-            {
-              "ruleId": "color-contrast",
-              "impact": "serious",
-              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-              "target": "#copyright > ul > li:nth-child(1)",
-              "html": "<li>© Untitled</li>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
-              "data": {
-                "fgColor": "#565c62",
-                "bgColor": "#1e252d",
-                "expectedContrastRatio": "4.5:1",
-                "fontSize": "8.8pt (11.7333px)",
-                "fontWeight": "bold"
-              }
-            }
-          ]
-        },
-        "status": "review",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deterministic",
-            "ms": 3984,
-            "fix": {
-              "kind": "style",
-              "color": "#858c94"
-            },
-            "explanation": "set color to #858c94"
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deterministic",
-          "ms": 3984,
-          "fix": {
-            "kind": "style",
-            "color": "#858c94"
-          },
-          "explanation": "set color to #858c94"
-        },
-        "reviewLabel": "brand color changed: review"
-      }
-    },
-    {
-      "t": 15936,
-      "type": "working",
-      "jobId": "link-name-15"
-    },
-    {
-      "t": 16056,
+      "t": 17498,
       "type": "attempt",
       "jobId": "color-contrast-10",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4109,
+        "ms": 3306,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -1221,7 +1149,7 @@
       }
     },
     {
-      "t": 16057,
+      "t": 17498,
       "type": "done",
       "result": {
         "job": {
@@ -1251,7 +1179,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4109,
+            "ms": 3306,
             "fix": {
               "kind": "style",
               "color": "#6a7179"
@@ -1262,7 +1190,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4109,
+          "ms": 3306,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -1273,18 +1201,18 @@
       }
     },
     {
-      "t": 16057,
+      "t": 17498,
       "type": "working",
-      "jobId": "link-name-16"
+      "jobId": "link-name-15"
     },
     {
-      "t": 16286,
+      "t": 17667,
       "type": "attempt",
-      "jobId": "color-contrast-12",
+      "jobId": "color-contrast-11",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 3943,
+        "ms": 3309,
         "fix": {
           "kind": "style",
           "color": "#858c94"
@@ -1293,7 +1221,79 @@
       }
     },
     {
-      "t": 16286,
+      "t": 17667,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-11",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "#copyright > ul > li:nth-child(1)",
+              "html": "<li>© Untitled</li>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#565c62",
+                "bgColor": "#1e252d",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 3309,
+            "fix": {
+              "kind": "style",
+              "color": "#858c94"
+            },
+            "explanation": "set color to #858c94"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 3309,
+          "fix": {
+            "kind": "style",
+            "color": "#858c94"
+          },
+          "explanation": "set color to #858c94"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 17667,
+      "type": "working",
+      "jobId": "link-name-16"
+    },
+    {
+      "t": 18042,
+      "type": "attempt",
+      "jobId": "color-contrast-12",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 3656,
+        "fix": {
+          "kind": "style",
+          "color": "#858c94"
+        },
+        "explanation": "set color to #858c94"
+      }
+    },
+    {
+      "t": 18042,
       "type": "done",
       "result": {
         "job": {
@@ -1323,7 +1323,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 3943,
+            "ms": 3656,
             "fix": {
               "kind": "style",
               "color": "#858c94"
@@ -1334,7 +1334,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 3943,
+          "ms": 3656,
           "fix": {
             "kind": "style",
             "color": "#858c94"
@@ -1345,18 +1345,18 @@
       }
     },
     {
-      "t": 16286,
+      "t": 18042,
       "type": "working",
       "jobId": "link-name-17"
     },
     {
-      "t": 16784,
+      "t": 18344,
       "type": "attempt",
       "jobId": "color-contrast-13",
       "attempt": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4136,
+        "ms": 3854,
         "fix": {
           "kind": "style",
           "color": "#858c94"
@@ -1365,7 +1365,7 @@
       }
     },
     {
-      "t": 16784,
+      "t": 18345,
       "type": "done",
       "result": {
         "job": {
@@ -1395,7 +1395,7 @@
           {
             "n": 1,
             "model": "deterministic",
-            "ms": 4136,
+            "ms": 3854,
             "fix": {
               "kind": "style",
               "color": "#858c94"
@@ -1406,7 +1406,7 @@
         "accepted": {
           "n": 1,
           "model": "deterministic",
-          "ms": 4136,
+          "ms": 3854,
           "fix": {
             "kind": "style",
             "color": "#858c94"
@@ -1417,27 +1417,27 @@
       }
     },
     {
-      "t": 16784,
+      "t": 18345,
       "type": "working",
       "jobId": "link-name-18"
     },
     {
-      "t": 17762,
+      "t": 19178,
       "type": "attempt",
       "jobId": "html-has-lang-14",
       "attempt": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4853,
+        "ms": 4472,
         "fix": {
           "kind": "html",
           "html": "<html lang=\"en\">"
         },
-        "explanation": "Added a lang attribute with value \"en\" to the <html> element, since the page's visible content is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+        "explanation": "Added lang=\"en\" to the <html> element so assistive technologies and browsers can determine the document's primary language. The page content (title, headings, navigation, and body copy) is written in English, so \"en\" is the appropriate language subtag."
       }
     },
     {
-      "t": 17762,
+      "t": 19178,
       "type": "done",
       "result": {
         "job": {
@@ -1460,287 +1460,48 @@
           {
             "n": 1,
             "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4853,
+            "ms": 4472,
             "fix": {
               "kind": "html",
               "html": "<html lang=\"en\">"
             },
-            "explanation": "Added a lang attribute with value \"en\" to the <html> element, since the page's visible content is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+            "explanation": "Added lang=\"en\" to the <html> element so assistive technologies and browsers can determine the document's primary language. The page content (title, headings, navigation, and body copy) is written in English, so \"en\" is the appropriate language subtag."
           }
         ],
         "accepted": {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4853,
+          "ms": 4472,
           "fix": {
             "kind": "html",
             "html": "<html lang=\"en\">"
           },
-          "explanation": "Added a lang attribute with value \"en\" to the <html> element, since the page's visible content is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+          "explanation": "Added lang=\"en\" to the <html> element so assistive technologies and browsers can determine the document's primary language. The page content (title, headings, navigation, and body copy) is written in English, so \"en\" is the appropriate language subtag."
         }
       }
     },
     {
-      "t": 17763,
+      "t": 19178,
       "type": "working",
       "jobId": "link-name-19"
     },
     {
-      "t": 19542,
-      "type": "attempt",
-      "jobId": "link-name-19",
-      "attempt": {
-        "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 1779,
-        "explanation": "The anchor wraps only an image with alt=\"\", so it has no accessible name while remaining in the tab order. Adding an aria-label to the link gives it a discernible name derived from the article's own visible headline, without altering any visible text or the decorative image."
-      }
-    },
-    {
-      "t": 19542,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "link-name-19",
-          "ruleId": "link-name",
-          "nodes": [
-            {
-              "ruleId": "link-name",
-              "impact": "serious",
-              "description": "Ensure links have discernible text",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
-              "target": ".main",
-              "html": "<a href=\"#\" class=\"image main\"><img src=\"images/pic01.jpg\" alt=\"\"></a>",
-              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
-            }
-          ]
-        },
-        "status": "needs_human",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 1779,
-            "explanation": "The anchor wraps only an image with alt=\"\", so it has no accessible name while remaining in the tab order. Adding an aria-label to the link gives it a discernible name derived from the article's own visible headline, without altering any visible text or the decorative image."
-          }
-        ],
-        "reason": "The ideal fix is descriptive alt text on images/pic01.jpg, but the photo's content is unknown. If the image conveys meaningful content, replace the aria-label with alt text describing the photo (and keep the link name meaningful); otherwise the aria-label above is sufficient."
-      }
-    },
-    {
-      "t": 19542,
-      "type": "working",
-      "jobId": "link-name-20"
-    },
-    {
-      "t": 20601,
-      "type": "attempt",
-      "jobId": "link-name-16",
-      "attempt": {
-        "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4544,
-        "fix": {
-          "kind": "html",
-          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
-        },
-        "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display:none), so the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while keeping the visible icon and text unchanged."
-      }
-    },
-    {
-      "t": 20601,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "link-name-16",
-          "ruleId": "link-name",
-          "nodes": [
-            {
-              "ruleId": "link-name",
-              "impact": "serious",
-              "description": "Ensure links have discernible text",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
-              "target": "#nav > .icons > li:nth-child(2) > .fa-facebook-f.brands.icon",
-              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
-              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
-            }
-          ]
-        },
-        "status": "fixed",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4544,
-            "fix": {
-              "kind": "html",
-              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
-            },
-            "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display:none), so the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while keeping the visible icon and text unchanged."
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4544,
-          "fix": {
-            "kind": "html",
-            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
-          },
-          "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display:none), so the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while keeping the visible icon and text unchanged."
-        }
-      }
-    },
-    {
-      "t": 20601,
-      "type": "working",
-      "jobId": "link-name-21"
-    },
-    {
-      "t": 20824,
-      "type": "attempt",
-      "jobId": "link-name-17",
-      "attempt": {
-        "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4538,
-        "fix": {
-          "kind": "html",
-          "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
-        },
-        "explanation": "The link's only text lives in a <span class=\"label\"> that is visually hidden by the icon-font stylesheet, so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible markup and text unchanged."
-      }
-    },
-    {
-      "t": 20824,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "link-name-17",
-          "ruleId": "link-name",
-          "nodes": [
-            {
-              "ruleId": "link-name",
-              "impact": "serious",
-              "description": "Ensure links have discernible text",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
-              "target": "#nav > .icons > li:nth-child(3) > .fa-instagram.brands.icon",
-              "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
-              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
-            }
-          ]
-        },
-        "status": "fixed",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4538,
-            "fix": {
-              "kind": "html",
-              "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
-            },
-            "explanation": "The link's only text lives in a <span class=\"label\"> that is visually hidden by the icon-font stylesheet, so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible markup and text unchanged."
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4538,
-          "fix": {
-            "kind": "html",
-            "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
-          },
-          "explanation": "The link's only text lives in a <span class=\"label\"> that is visually hidden by the icon-font stylesheet, so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible markup and text unchanged."
-        }
-      }
-    },
-    {
-      "t": 20824,
-      "type": "working",
-      "jobId": "link-name-22"
-    },
-    {
-      "t": 21155,
-      "type": "attempt",
-      "jobId": "link-name-18",
-      "attempt": {
-        "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4371,
-        "fix": {
-          "kind": "html",
-          "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
-        },
-        "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"GitHub\" to the anchor gives it a discernible name while keeping the visible icon and the existing markup unchanged."
-      }
-    },
-    {
-      "t": 21155,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "link-name-18",
-          "ruleId": "link-name",
-          "nodes": [
-            {
-              "ruleId": "link-name",
-              "impact": "serious",
-              "description": "Ensure links have discernible text",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
-              "target": "#nav > .icons > li:nth-child(4) > .fa-github.brands.icon",
-              "html": "<a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a>",
-              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
-            }
-          ]
-        },
-        "status": "fixed",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4371,
-            "fix": {
-              "kind": "html",
-              "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
-            },
-            "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"GitHub\" to the anchor gives it a discernible name while keeping the visible icon and the existing markup unchanged."
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4371,
-          "fix": {
-            "kind": "html",
-            "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
-          },
-          "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"GitHub\" to the anchor gives it a discernible name while keeping the visible icon and the existing markup unchanged."
-        }
-      }
-    },
-    {
-      "t": 21155,
-      "type": "working",
-      "jobId": "link-name-23"
-    },
-    {
-      "t": 23553,
+      "t": 21919,
       "type": "attempt",
       "jobId": "link-name-15",
       "attempt": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 7617,
+        "ms": 4421,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" to the anchor provides an accessible name that matches the existing text, without changing any visible content or removing the span."
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
       }
     },
     {
-      "t": 23553,
+      "t": 21919,
       "type": "done",
       "result": {
         "job": {
@@ -1763,48 +1524,236 @@
           {
             "n": 1,
             "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 7617,
+            "ms": 4421,
             "fix": {
               "kind": "html",
               "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
             },
-            "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" to the anchor provides an accessible name that matches the existing text, without changing any visible content or removing the span."
+            "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
           }
         ],
         "accepted": {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 7617,
+          "ms": 4421,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" to the anchor provides an accessible name that matches the existing text, without changing any visible content or removing the span."
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
         }
       }
     },
     {
-      "t": 23553,
+      "t": 21919,
       "type": "working",
-      "jobId": "link-name-24"
+      "jobId": "link-name-20"
     },
     {
-      "t": 24492,
+      "t": 22795,
+      "type": "attempt",
+      "jobId": "link-name-16",
+      "attempt": {
+        "n": 1,
+        "model": "glm-5p3",
+        "ms": 5128,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The .label span is likely hidden via CSS in this template, leaving the link without accessible text. Adding aria-label=\"Facebook\" provides a discernible name while keeping visible content unchanged."
+      }
+    },
+    {
+      "t": 22795,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-16",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "#nav > .icons > li:nth-child(2) > .fa-facebook-f.brands.icon",
+              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "glm-5p3",
+            "ms": 5128,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+            },
+            "explanation": "The .label span is likely hidden via CSS in this template, leaving the link without accessible text. Adding aria-label=\"Facebook\" provides a discernible name while keeping visible content unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "glm-5p3",
+          "ms": 5128,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The .label span is likely hidden via CSS in this template, leaving the link without accessible text. Adding aria-label=\"Facebook\" provides a discernible name while keeping visible content unchanged."
+        }
+      }
+    },
+    {
+      "t": 22795,
+      "type": "working",
+      "jobId": "link-name-21"
+    },
+    {
+      "t": 23004,
+      "type": "attempt",
+      "jobId": "link-name-17",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 4962,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so its text is removed from the accessibility tree and the link has no accessible name. Adding aria-label=\"Instagram\" to the anchor gives it a discernible name while keeping the visible icon and markup unchanged."
+      }
+    },
+    {
+      "t": 23004,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-17",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "#nav > .icons > li:nth-child(3) > .fa-instagram.brands.icon",
+              "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 4962,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+            },
+            "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so its text is removed from the accessibility tree and the link has no accessible name. Adding aria-label=\"Instagram\" to the anchor gives it a discernible name while keeping the visible icon and markup unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 4962,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so its text is removed from the accessibility tree and the link has no accessible name. Adding aria-label=\"Instagram\" to the anchor gives it a discernible name while keeping the visible icon and markup unchanged."
+        }
+      }
+    },
+    {
+      "t": 23004,
+      "type": "working",
+      "jobId": "link-name-22"
+    },
+    {
+      "t": 23188,
+      "type": "attempt",
+      "jobId": "link-name-18",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 4843,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it provides no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the existing markup and visible content unchanged."
+      }
+    },
+    {
+      "t": 23188,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-18",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "#nav > .icons > li:nth-child(4) > .fa-github.brands.icon",
+              "html": "<a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 4843,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+            },
+            "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it provides no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the existing markup and visible content unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 4843,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it provides no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the existing markup and visible content unchanged."
+        }
+      }
+    },
+    {
+      "t": 23188,
+      "type": "working",
+      "jobId": "link-name-23"
+    },
+    {
+      "t": 23755,
       "type": "attempt",
       "jobId": "link-name-20",
       "attempt": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4950,
-        "fix": {
-          "kind": "html",
-          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read the full story: Sed magna ipsum faucibus\"><img src=\"images/pic02.jpg\" alt=\"\"></a>"
-        },
-        "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label to the link that describes its destination (the same article as the adjacent heading link), so screen reader users hear a meaningful link name. The thumbnail image remains decorative within the now-labeled link, which is the standard pattern for image-only links."
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 1836,
+        "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label derived from the article's own visible heading (\"Sed magna ipsum faucibus\") so the link is announced meaningfully in the tab order, while the image remains decorative within the labelled link. No visible text was changed."
       }
     },
     {
-      "t": 24492,
+      "t": 23755,
       "type": "done",
       "result": {
         "job": {
@@ -1822,53 +1771,104 @@
             }
           ]
         },
+        "status": "needs_human",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 1836,
+            "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label derived from the article's own visible heading (\"Sed magna ipsum faucibus\") so the link is announced meaningfully in the tab order, while the image remains decorative within the labelled link. No visible text was changed."
+          }
+        ],
+        "reason": "The screenshot shows only a plain grey/tan gradient with no discernible subject, so the image's actual content cannot be described. A human should confirm whether the image is purely decorative (in which case the aria-label from the article heading is appropriate) or meaningful (in which case a descriptive alt text should be written)."
+      }
+    },
+    {
+      "t": 23755,
+      "type": "working",
+      "jobId": "link-name-24"
+    },
+    {
+      "t": 25460,
+      "type": "attempt",
+      "jobId": "link-name-19",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 6282,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image main\" aria-label=\"And this is a massive headline\"><img src=\"images/pic01.jpg\" alt=\"\"></a>"
+        },
+        "explanation": "The image link had no accessible name because its only content is an image with an empty alt attribute. The link points to the same featured article as the adjacent headline, so the link is given an aria-label matching that headline text, providing a discernible name for screen readers and other assistive technology while leaving the visible content unchanged."
+      }
+    },
+    {
+      "t": 25460,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-19",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".main",
+              "html": "<a href=\"#\" class=\"image main\"><img src=\"images/pic01.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
         "status": "fixed",
         "attempts": [
           {
             "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4950,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 6282,
             "fix": {
               "kind": "html",
-              "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read the full story: Sed magna ipsum faucibus\"><img src=\"images/pic02.jpg\" alt=\"\"></a>"
+              "html": "<a href=\"#\" class=\"image main\" aria-label=\"And this is a massive headline\"><img src=\"images/pic01.jpg\" alt=\"\"></a>"
             },
-            "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label to the link that describes its destination (the same article as the adjacent heading link), so screen reader users hear a meaningful link name. The thumbnail image remains decorative within the now-labeled link, which is the standard pattern for image-only links."
+            "explanation": "The image link had no accessible name because its only content is an image with an empty alt attribute. The link points to the same featured article as the adjacent headline, so the link is given an aria-label matching that headline text, providing a discernible name for screen readers and other assistive technology while leaving the visible content unchanged."
           }
         ],
         "accepted": {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4950,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 6282,
           "fix": {
             "kind": "html",
-            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read the full story: Sed magna ipsum faucibus\"><img src=\"images/pic02.jpg\" alt=\"\"></a>"
+            "html": "<a href=\"#\" class=\"image main\" aria-label=\"And this is a massive headline\"><img src=\"images/pic01.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label to the link that describes its destination (the same article as the adjacent heading link), so screen reader users hear a meaningful link name. The thumbnail image remains decorative within the now-labeled link, which is the standard pattern for image-only links."
+          "explanation": "The image link had no accessible name because its only content is an image with an empty alt attribute. The link points to the same featured article as the adjacent headline, so the link is given an aria-label matching that headline text, providing a discernible name for screen readers and other assistive technology while leaving the visible content unchanged."
         }
       }
     },
     {
-      "t": 24492,
+      "t": 25460,
       "type": "working",
       "jobId": "link-name-25"
     },
     {
-      "t": 25641,
+      "t": 27913,
       "type": "attempt",
       "jobId": "link-name-21",
       "attempt": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 5040,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 5118,
         "fix": {
           "kind": "html",
-          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
+          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The link wraps only an image with alt=\"\", so it has no accessible name. Since the image is marked decorative and the link points to the same destination as the article's heading link, the link is given an aria-label taken from the existing visible article title (\"Primis eget imperdiet lorem\"). This provides a discernible name without altering visible text, without inventing a description of the photo, and without hiding content from assistive technology."
+        "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. The image is a plain gradient placeholder with no discernible subject, and the link duplicates the article's heading link, so the link is given an aria-label derived from the article heading it points to. Visible content is unchanged and no hidden/removed elements are used."
       }
     },
     {
-      "t": 25641,
+      "t": 27913,
       "type": "done",
       "result": {
         "job": {
@@ -1890,49 +1890,49 @@
         "attempts": [
           {
             "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 5040,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 5118,
             "fix": {
               "kind": "html",
-              "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
+              "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
             },
-            "explanation": "The link wraps only an image with alt=\"\", so it has no accessible name. Since the image is marked decorative and the link points to the same destination as the article's heading link, the link is given an aria-label taken from the existing visible article title (\"Primis eget imperdiet lorem\"). This provides a discernible name without altering visible text, without inventing a description of the photo, and without hiding content from assistive technology."
+            "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. The image is a plain gradient placeholder with no discernible subject, and the link duplicates the article's heading link, so the link is given an aria-label derived from the article heading it points to. Visible content is unchanged and no hidden/removed elements are used."
           }
         ],
         "accepted": {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 5040,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 5118,
           "fix": {
             "kind": "html",
-            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
+            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The link wraps only an image with alt=\"\", so it has no accessible name. Since the image is marked decorative and the link points to the same destination as the article's heading link, the link is given an aria-label taken from the existing visible article title (\"Primis eget imperdiet lorem\"). This provides a discernible name without altering visible text, without inventing a description of the photo, and without hiding content from assistive technology."
+          "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. The image is a plain gradient placeholder with no discernible subject, and the link duplicates the article's heading link, so the link is given an aria-label derived from the article heading it points to. Visible content is unchanged and no hidden/removed elements are used."
         }
       }
     },
     {
-      "t": 25641,
+      "t": 27914,
       "type": "working",
       "jobId": "link-name-26"
     },
     {
-      "t": 25652,
+      "t": 28412,
       "type": "attempt",
       "jobId": "link-name-23",
       "attempt": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4497,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 5224,
         "fix": {
           "kind": "html",
-          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
+          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Adding an aria-label derived from the article's own heading text gives the link a discernible name while keeping the image decorative and the visible content unchanged."
+        "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading, giving the link an aria-label that matches the article title (\"Tempus sed nulla imperdiet\") provides a discernible name for screen readers while leaving the visible content unchanged. The inner image remains decorative (alt=\"\") because the link's name is supplied by the aria-label, avoiding duplicate announcements."
       }
     },
     {
-      "t": 25652,
+      "t": 28412,
       "type": "done",
       "result": {
         "job": {
@@ -1954,113 +1954,49 @@
         "attempts": [
           {
             "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4497,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 5224,
             "fix": {
               "kind": "html",
-              "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
+              "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
             },
-            "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Adding an aria-label derived from the article's own heading text gives the link a discernible name while keeping the image decorative and the visible content unchanged."
+            "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading, giving the link an aria-label that matches the article title (\"Tempus sed nulla imperdiet\") provides a discernible name for screen readers while leaving the visible content unchanged. The inner image remains decorative (alt=\"\") because the link's name is supplied by the aria-label, avoiding duplicate announcements."
           }
         ],
         "accepted": {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4497,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 5224,
           "fix": {
             "kind": "html",
-            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
+            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Adding an aria-label derived from the article's own heading text gives the link a discernible name while keeping the image decorative and the visible content unchanged."
+          "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading, giving the link an aria-label that matches the article title (\"Tempus sed nulla imperdiet\") provides a discernible name for screen readers while leaving the visible content unchanged. The inner image remains decorative (alt=\"\") because the link's name is supplied by the aria-label, avoiding duplicate announcements."
         }
       }
     },
     {
-      "t": 25652,
+      "t": 28412,
       "type": "working",
       "jobId": "link-name-27"
     },
     {
-      "t": 25937,
-      "type": "attempt",
-      "jobId": "link-name-22",
-      "attempt": {
-        "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 5113,
-        "fix": {
-          "kind": "html",
-          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
-        },
-        "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. I added an aria-label to the link using the article's own heading text (\"Ante mattis interdum dolor\"), which is the destination the thumbnail links to. The image stays decorative inside the now-named link, so no visible text changes and no content is hidden. If a human can confirm what pic04.jpg actually depicts, a descriptive alt on the image (with the aria-label removed) would be even better."
-      }
-    },
-    {
-      "t": 25937,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "link-name-22",
-          "ruleId": "link-name",
-          "nodes": [
-            {
-              "ruleId": "link-name",
-              "impact": "serious",
-              "description": "Ensure links have discernible text",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
-              "target": "article:nth-child(3) > .fit.image[href=\"#\"]",
-              "html": "<a href=\"#\" class=\"image fit\"><img src=\"images/pic04.jpg\" alt=\"\"></a>",
-              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
-            }
-          ]
-        },
-        "status": "fixed",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 5113,
-            "fix": {
-              "kind": "html",
-              "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
-            },
-            "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. I added an aria-label to the link using the article's own heading text (\"Ante mattis interdum dolor\"), which is the destination the thumbnail links to. The image stays decorative inside the now-named link, so no visible text changes and no content is hidden. If a human can confirm what pic04.jpg actually depicts, a descriptive alt on the image (with the aria-label removed) would be even better."
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 5113,
-          "fix": {
-            "kind": "html",
-            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
-          },
-          "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. I added an aria-label to the link using the article's own heading text (\"Ante mattis interdum dolor\"), which is the destination the thumbnail links to. The image stays decorative inside the now-named link, so no visible text changes and no content is hidden. If a human can confirm what pic04.jpg actually depicts, a descriptive alt on the image (with the aria-label removed) would be even better."
-        }
-      }
-    },
-    {
-      "t": 25937,
-      "type": "working",
-      "jobId": "link-name-28"
-    },
-    {
-      "t": 27922,
+      "t": 28527,
       "type": "attempt",
       "jobId": "link-name-24",
       "attempt": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4369,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 4772,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Odio magna sed consectetur\"><img src=\"images/pic06.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading link, adding aria-label with the article title gives the link a discernible name without inventing a description of the photo. The image remains decorative (alt=\"\") because the link itself now carries the label."
+        "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so the link is named after the article it points to, using the article's own heading text (\"Odio magna sed consectetur\") via aria-label. The image remains decorative (alt=\"\") because the link now carries the accessible name, and no visible text was changed."
       }
     },
     {
-      "t": 27922,
+      "t": 28527,
       "type": "done",
       "result": {
         "job": {
@@ -2082,49 +2018,113 @@
         "attempts": [
           {
             "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4369,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 4772,
             "fix": {
               "kind": "html",
               "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Odio magna sed consectetur\"><img src=\"images/pic06.jpg\" alt=\"\"></a>"
             },
-            "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading link, adding aria-label with the article title gives the link a discernible name without inventing a description of the photo. The image remains decorative (alt=\"\") because the link itself now carries the label."
+            "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so the link is named after the article it points to, using the article's own heading text (\"Odio magna sed consectetur\") via aria-label. The image remains decorative (alt=\"\") because the link now carries the accessible name, and no visible text was changed."
           }
         ],
         "accepted": {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4369,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 4772,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Odio magna sed consectetur\"><img src=\"images/pic06.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading link, adding aria-label with the article title gives the link a discernible name without inventing a description of the photo. The image remains decorative (alt=\"\") because the link itself now carries the label."
+          "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so the link is named after the article it points to, using the article's own heading text (\"Odio magna sed consectetur\") via aria-label. The image remains decorative (alt=\"\") because the link now carries the accessible name, and no visible text was changed."
         }
       }
     },
     {
-      "t": 27922,
+      "t": 28527,
+      "type": "working",
+      "jobId": "link-name-28"
+    },
+    {
+      "t": 28569,
+      "type": "attempt",
+      "jobId": "link-name-22",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 5564,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
+        },
+        "explanation": "The link wraps only an image whose alt is empty, so it has no accessible name. The screenshot shows the image is a plain gray placeholder texture with no discernible subject, so it is decorative and alt=\"\" is appropriate. The link's purpose is to open the article titled \"Ante mattis interdum dolor\" (the adjacent heading), so an aria-label with that title gives the link a discernible name without changing any visible text or markup structure."
+      }
+    },
+    {
+      "t": 28570,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-22",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "article:nth-child(3) > .fit.image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image fit\"><img src=\"images/pic04.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 5564,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
+            },
+            "explanation": "The link wraps only an image whose alt is empty, so it has no accessible name. The screenshot shows the image is a plain gray placeholder texture with no discernible subject, so it is decorative and alt=\"\" is appropriate. The link's purpose is to open the article titled \"Ante mattis interdum dolor\" (the adjacent heading), so an aria-label with that title gives the link a discernible name without changing any visible text or markup structure."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 5564,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
+          },
+          "explanation": "The link wraps only an image whose alt is empty, so it has no accessible name. The screenshot shows the image is a plain gray placeholder texture with no discernible subject, so it is decorative and alt=\"\" is appropriate. The link's purpose is to open the article titled \"Ante mattis interdum dolor\" (the adjacent heading), so an aria-label with that title gives the link a discernible name without changing any visible text or markup structure."
+        }
+      }
+    },
+    {
+      "t": 28570,
       "type": "working",
       "jobId": "link-name-29"
     },
     {
-      "t": 29036,
+      "t": 29995,
       "type": "attempt",
       "jobId": "link-name-25",
       "attempt": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4544,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 4535,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Augue lorem primis vestibulum\"><img src=\"images/pic07.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Added an aria-label using the article's own heading text (\"Augue lorem primis vestibulum\"), which is the destination the thumbnail links to, giving the link a discernible name without changing any visible content. The inner image remains decorative since the link itself is now labeled."
+        "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so it is decorative; the link's purpose is to open the article. Adding aria-label with the article's heading text (\"Augue lorem primis vestibulum\") gives the link a discernible name while keeping the image's empty alt so screen readers don't announce redundant content."
       }
     },
     {
-      "t": 29036,
+      "t": 29995,
       "type": "done",
       "result": {
         "job": {
@@ -2146,108 +2146,49 @@
         "attempts": [
           {
             "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4544,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 4535,
             "fix": {
               "kind": "html",
               "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Augue lorem primis vestibulum\"><img src=\"images/pic07.jpg\" alt=\"\"></a>"
             },
-            "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Added an aria-label using the article's own heading text (\"Augue lorem primis vestibulum\"), which is the destination the thumbnail links to, giving the link a discernible name without changing any visible content. The inner image remains decorative since the link itself is now labeled."
+            "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so it is decorative; the link's purpose is to open the article. Adding aria-label with the article's heading text (\"Augue lorem primis vestibulum\") gives the link a discernible name while keeping the image's empty alt so screen readers don't announce redundant content."
           }
         ],
         "accepted": {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4544,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 4535,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Augue lorem primis vestibulum\"><img src=\"images/pic07.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Added an aria-label using the article's own heading text (\"Augue lorem primis vestibulum\"), which is the destination the thumbnail links to, giving the link a discernible name without changing any visible content. The inner image remains decorative since the link itself is now labeled."
+          "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so it is decorative; the link's purpose is to open the article. Adding aria-label with the article's heading text (\"Augue lorem primis vestibulum\") gives the link a discernible name while keeping the image's empty alt so screen readers don't announce redundant content."
         }
       }
     },
     {
-      "t": 29036,
+      "t": 29995,
       "type": "working",
       "jobId": "meta-viewport-30"
     },
     {
-      "t": 29850,
-      "type": "attempt",
-      "jobId": "link-name-27",
-      "attempt": {
-        "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4198,
-        "fix": {
-          "kind": "html",
-          "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
-        },
-        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display:none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the anchor a discernible name while leaving the visible icon and markup unchanged."
-      }
-    },
-    {
-      "t": 29850,
-      "type": "done",
-      "result": {
-        "job": {
-          "id": "link-name-27",
-          "ruleId": "link-name",
-          "nodes": [
-            {
-              "ruleId": "link-name",
-              "impact": "serious",
-              "description": "Ensure links have discernible text",
-              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
-              "target": ".fa-facebook-f.alt.brands",
-              "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
-              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
-            }
-          ]
-        },
-        "status": "fixed",
-        "attempts": [
-          {
-            "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4198,
-            "fix": {
-              "kind": "html",
-              "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
-            },
-            "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display:none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the anchor a discernible name while leaving the visible icon and markup unchanged."
-          }
-        ],
-        "accepted": {
-          "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4198,
-          "fix": {
-            "kind": "html",
-            "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
-          },
-          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display:none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the anchor a discernible name while leaving the visible icon and markup unchanged."
-        }
-      }
-    },
-    {
-      "t": 30072,
+      "t": 31941,
       "type": "attempt",
       "jobId": "link-name-26",
       "attempt": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4431,
+        "ms": 4027,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name that matches the existing text, without altering the visible icon or removing any content."
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible icon and markup unchanged."
       }
     },
     {
-      "t": 30072,
+      "t": 31941,
       "type": "done",
       "result": {
         "job": {
@@ -2270,43 +2211,43 @@
           {
             "n": 1,
             "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4431,
+            "ms": 4027,
             "fix": {
               "kind": "html",
               "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
             },
-            "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name that matches the existing text, without altering the visible icon or removing any content."
+            "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible icon and markup unchanged."
           }
         ],
         "accepted": {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4431,
+          "ms": 4027,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name that matches the existing text, without altering the visible icon or removing any content."
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible icon and markup unchanged."
         }
       }
     },
     {
-      "t": 30404,
+      "t": 32766,
       "type": "attempt",
       "jobId": "link-name-28",
       "attempt": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4467,
+        "ms": 4239,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the site's CSS hides from the accessibility tree (a common icon-font pattern), so the anchor has no discernible name. Adding aria-label=\"Instagram\" gives the link an accessible name that matches the existing label text, without changing any visible content or markup structure."
       }
     },
     {
-      "t": 30404,
+      "t": 32766,
       "type": "done",
       "result": {
         "job": {
@@ -2329,43 +2270,102 @@
           {
             "n": 1,
             "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4467,
+            "ms": 4239,
             "fix": {
               "kind": "html",
               "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
             },
-            "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+            "explanation": "The link's only text lives in a <span class=\"label\"> that the site's CSS hides from the accessibility tree (a common icon-font pattern), so the anchor has no discernible name. Adding aria-label=\"Instagram\" gives the link an accessible name that matches the existing label text, without changing any visible content or markup structure."
           }
         ],
         "accepted": {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4467,
+          "ms": 4239,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the site's CSS hides from the accessibility tree (a common icon-font pattern), so the anchor has no discernible name. Adding aria-label=\"Instagram\" gives the link an accessible name that matches the existing label text, without changing any visible content or markup structure."
         }
       }
     },
     {
-      "t": 32126,
+      "t": 32769,
+      "type": "attempt",
+      "jobId": "link-name-27",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 4357,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the link a discernible name while leaving the visible markup and text unchanged."
+      }
+    },
+    {
+      "t": 32769,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-27",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-facebook-f.alt.brands",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 4357,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+            },
+            "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the link a discernible name while leaving the visible markup and text unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 4357,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the link a discernible name while leaving the visible markup and text unchanged."
+        }
+      }
+    },
+    {
+      "t": 32812,
       "type": "attempt",
       "jobId": "link-name-29",
       "attempt": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4204,
+        "ms": 4242,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS in a way that removes it from the accessibility tree, so the link had no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible text and icon markup unchanged."
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
       }
     },
     {
-      "t": 32126,
+      "t": 32812,
       "type": "done",
       "result": {
         "job": {
@@ -2388,43 +2388,43 @@
           {
             "n": 1,
             "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4204,
+            "ms": 4242,
             "fix": {
               "kind": "html",
               "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
             },
-            "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS in a way that removes it from the accessibility tree, so the link had no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible text and icon markup unchanged."
+            "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
           }
         ],
         "accepted": {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4204,
+          "ms": 4242,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS in a way that removes it from the accessibility tree, so the link had no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible text and icon markup unchanged."
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
         }
       }
     },
     {
-      "t": 33050,
+      "t": 33138,
       "type": "attempt",
       "jobId": "meta-viewport-30",
       "attempt": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4014,
+        "model": "deterministic",
+        "ms": 3142,
         "fix": {
           "kind": "html",
           "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         },
-        "explanation": "Removed the user-scalable=no directive so mobile users can pinch-zoom and scale text. The width=device-width and initial-scale=1 settings are preserved, so the responsive layout is unchanged."
+        "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
       }
     },
     {
-      "t": 33050,
+      "t": 33138,
       "type": "done",
       "result": {
         "job": {
@@ -2446,29 +2446,29 @@
         "attempts": [
           {
             "n": 1,
-            "model": "deepseek-v4p1-flash-1214-ultrafast",
-            "ms": 4014,
+            "model": "deterministic",
+            "ms": 3142,
             "fix": {
               "kind": "html",
               "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             },
-            "explanation": "Removed the user-scalable=no directive so mobile users can pinch-zoom and scale text. The width=device-width and initial-scale=1 settings are preserved, so the responsive layout is unchanged."
+            "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
           }
         ],
         "accepted": {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4014,
+          "model": "deterministic",
+          "ms": 3142,
           "fix": {
             "kind": "html",
             "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
           },
-          "explanation": "Removed the user-scalable=no directive so mobile users can pinch-zoom and scale text. The width=device-width and initial-scale=1 settings are preserved, so the responsive layout is unchanged."
+          "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
         }
       }
     },
     {
-      "t": 36270,
+      "t": 36199,
       "type": "final",
       "metrics": {
         "before": 31,
@@ -2495,7 +2495,7 @@
             "after": 0
           }
         },
-        "ms": 36270
+        "ms": 36199
       }
     }
   ],
@@ -2528,7 +2528,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4042,
+          "ms": 3638,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2539,7 +2539,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4042,
+        "ms": 3638,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2576,7 +2576,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4312,
+          "ms": 3521,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2587,7 +2587,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4312,
+        "ms": 3521,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2624,7 +2624,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4049,
+          "ms": 3579,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2635,7 +2635,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4049,
+        "ms": 3579,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2672,7 +2672,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4488,
+          "ms": 3908,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2683,7 +2683,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4488,
+        "ms": 3908,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2720,7 +2720,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4330,
+          "ms": 3639,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2731,7 +2731,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4330,
+        "ms": 3639,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2768,7 +2768,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 3981,
+          "ms": 3693,
           "fix": {
             "kind": "style",
             "color": "#6c7074"
@@ -2779,7 +2779,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 3981,
+        "ms": 3693,
         "fix": {
           "kind": "style",
           "color": "#6c7074"
@@ -2816,7 +2816,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 3977,
+          "ms": 3801,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2827,7 +2827,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 3977,
+        "ms": 3801,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2864,7 +2864,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4106,
+          "ms": 3772,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2875,7 +2875,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4106,
+        "ms": 3772,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2912,7 +2912,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4392,
+          "ms": 3874,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2923,7 +2923,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4392,
+        "ms": 3874,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -2960,7 +2960,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4495,
+          "ms": 3820,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -2971,7 +2971,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4495,
+        "ms": 3820,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -3008,7 +3008,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4109,
+          "ms": 3306,
           "fix": {
             "kind": "style",
             "color": "#6a7179"
@@ -3019,7 +3019,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4109,
+        "ms": 3306,
         "fix": {
           "kind": "style",
           "color": "#6a7179"
@@ -3056,7 +3056,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 3984,
+          "ms": 3309,
           "fix": {
             "kind": "style",
             "color": "#858c94"
@@ -3067,7 +3067,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 3984,
+        "ms": 3309,
         "fix": {
           "kind": "style",
           "color": "#858c94"
@@ -3104,7 +3104,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 3943,
+          "ms": 3656,
           "fix": {
             "kind": "style",
             "color": "#858c94"
@@ -3115,7 +3115,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 3943,
+        "ms": 3656,
         "fix": {
           "kind": "style",
           "color": "#858c94"
@@ -3152,7 +3152,7 @@
         {
           "n": 1,
           "model": "deterministic",
-          "ms": 4136,
+          "ms": 3854,
           "fix": {
             "kind": "style",
             "color": "#858c94"
@@ -3163,7 +3163,7 @@
       "accepted": {
         "n": 1,
         "model": "deterministic",
-        "ms": 4136,
+        "ms": 3854,
         "fix": {
           "kind": "style",
           "color": "#858c94"
@@ -3193,23 +3193,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4853,
+          "ms": 4472,
           "fix": {
             "kind": "html",
             "html": "<html lang=\"en\">"
           },
-          "explanation": "Added a lang attribute with value \"en\" to the <html> element, since the page's visible content is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+          "explanation": "Added lang=\"en\" to the <html> element so assistive technologies and browsers can determine the document's primary language. The page content (title, headings, navigation, and body copy) is written in English, so \"en\" is the appropriate language subtag."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4853,
+        "ms": 4472,
         "fix": {
           "kind": "html",
           "html": "<html lang=\"en\">"
         },
-        "explanation": "Added a lang attribute with value \"en\" to the <html> element, since the page's visible content is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+        "explanation": "Added lang=\"en\" to the <html> element so assistive technologies and browsers can determine the document's primary language. The page content (title, headings, navigation, and body copy) is written in English, so \"en\" is the appropriate language subtag."
       }
     },
     {
@@ -3233,23 +3233,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 7617,
+          "ms": 4421,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" to the anchor provides an accessible name that matches the existing text, without changing any visible content or removing the span."
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 7617,
+        "ms": 4421,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" to the anchor provides an accessible name that matches the existing text, without changing any visible content or removing the span."
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
       }
     },
     {
@@ -3272,24 +3272,24 @@
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4544,
+          "model": "glm-5p3",
+          "ms": 5128,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display:none), so the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while keeping the visible icon and text unchanged."
+          "explanation": "The .label span is likely hidden via CSS in this template, leaving the link without accessible text. Adding aria-label=\"Facebook\" provides a discernible name while keeping visible content unchanged."
         }
       ],
       "accepted": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4544,
+        "model": "glm-5p3",
+        "ms": 5128,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display:none), so the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while keeping the visible icon and text unchanged."
+        "explanation": "The .label span is likely hidden via CSS in this template, leaving the link without accessible text. Adding aria-label=\"Facebook\" provides a discernible name while keeping visible content unchanged."
       }
     },
     {
@@ -3313,23 +3313,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4538,
+          "ms": 4962,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
           },
-          "explanation": "The link's only text lives in a <span class=\"label\"> that is visually hidden by the icon-font stylesheet, so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible markup and text unchanged."
+          "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so its text is removed from the accessibility tree and the link has no accessible name. Adding aria-label=\"Instagram\" to the anchor gives it a discernible name while keeping the visible icon and markup unchanged."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4538,
+        "ms": 4962,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
         },
-        "explanation": "The link's only text lives in a <span class=\"label\"> that is visually hidden by the icon-font stylesheet, so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible markup and text unchanged."
+        "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so its text is removed from the accessibility tree and the link has no accessible name. Adding aria-label=\"Instagram\" to the anchor gives it a discernible name while keeping the visible icon and markup unchanged."
       }
     },
     {
@@ -3353,23 +3353,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4371,
+          "ms": 4843,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
           },
-          "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"GitHub\" to the anchor gives it a discernible name while keeping the visible icon and the existing markup unchanged."
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it provides no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the existing markup and visible content unchanged."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4371,
+        "ms": 4843,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
         },
-        "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"GitHub\" to the anchor gives it a discernible name while keeping the visible icon and the existing markup unchanged."
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it provides no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the existing markup and visible content unchanged."
       }
     },
     {
@@ -3388,16 +3388,29 @@
           }
         ]
       },
-      "status": "needs_human",
+      "status": "fixed",
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 1779,
-          "explanation": "The anchor wraps only an image with alt=\"\", so it has no accessible name while remaining in the tab order. Adding an aria-label to the link gives it a discernible name derived from the article's own visible headline, without altering any visible text or the decorative image."
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 6282,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image main\" aria-label=\"And this is a massive headline\"><img src=\"images/pic01.jpg\" alt=\"\"></a>"
+          },
+          "explanation": "The image link had no accessible name because its only content is an image with an empty alt attribute. The link points to the same featured article as the adjacent headline, so the link is given an aria-label matching that headline text, providing a discernible name for screen readers and other assistive technology while leaving the visible content unchanged."
         }
       ],
-      "reason": "The ideal fix is descriptive alt text on images/pic01.jpg, but the photo's content is unknown. If the image conveys meaningful content, replace the aria-label with alt text describing the photo (and keep the link name meaningful); otherwise the aria-label above is sufficient."
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 6282,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image main\" aria-label=\"And this is a massive headline\"><img src=\"images/pic01.jpg\" alt=\"\"></a>"
+        },
+        "explanation": "The image link had no accessible name because its only content is an image with an empty alt attribute. The link points to the same featured article as the adjacent headline, so the link is given an aria-label matching that headline text, providing a discernible name for screen readers and other assistive technology while leaving the visible content unchanged."
+      }
     },
     {
       "job": {
@@ -3415,29 +3428,16 @@
           }
         ]
       },
-      "status": "fixed",
+      "status": "needs_human",
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4950,
-          "fix": {
-            "kind": "html",
-            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read the full story: Sed magna ipsum faucibus\"><img src=\"images/pic02.jpg\" alt=\"\"></a>"
-          },
-          "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label to the link that describes its destination (the same article as the adjacent heading link), so screen reader users hear a meaningful link name. The thumbnail image remains decorative within the now-labeled link, which is the standard pattern for image-only links."
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 1836,
+          "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label derived from the article's own visible heading (\"Sed magna ipsum faucibus\") so the link is announced meaningfully in the tab order, while the image remains decorative within the labelled link. No visible text was changed."
         }
       ],
-      "accepted": {
-        "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4950,
-        "fix": {
-          "kind": "html",
-          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read the full story: Sed magna ipsum faucibus\"><img src=\"images/pic02.jpg\" alt=\"\"></a>"
-        },
-        "explanation": "The link contained only an image with an empty alt, so it had no accessible name. Added an aria-label to the link that describes its destination (the same article as the adjacent heading link), so screen reader users hear a meaningful link name. The thumbnail image remains decorative within the now-labeled link, which is the standard pattern for image-only links."
-      }
+      "reason": "The screenshot shows only a plain grey/tan gradient with no discernible subject, so the image's actual content cannot be described. A human should confirm whether the image is purely decorative (in which case the aria-label from the article heading is appropriate) or meaningful (in which case a descriptive alt text should be written)."
     },
     {
       "job": {
@@ -3459,24 +3459,24 @@
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 5040,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 5118,
           "fix": {
             "kind": "html",
-            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
+            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The link wraps only an image with alt=\"\", so it has no accessible name. Since the image is marked decorative and the link points to the same destination as the article's heading link, the link is given an aria-label taken from the existing visible article title (\"Primis eget imperdiet lorem\"). This provides a discernible name without altering visible text, without inventing a description of the photo, and without hiding content from assistive technology."
+          "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. The image is a plain gradient placeholder with no discernible subject, and the link duplicates the article's heading link, so the link is given an aria-label derived from the article heading it points to. Visible content is unchanged and no hidden/removed elements are used."
         }
       ],
       "accepted": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 5040,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 5118,
         "fix": {
           "kind": "html",
-          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
+          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The link wraps only an image with alt=\"\", so it has no accessible name. Since the image is marked decorative and the link points to the same destination as the article's heading link, the link is given an aria-label taken from the existing visible article title (\"Primis eget imperdiet lorem\"). This provides a discernible name without altering visible text, without inventing a description of the photo, and without hiding content from assistive technology."
+        "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. The image is a plain gradient placeholder with no discernible subject, and the link duplicates the article's heading link, so the link is given an aria-label derived from the article heading it points to. Visible content is unchanged and no hidden/removed elements are used."
       }
     },
     {
@@ -3499,24 +3499,24 @@
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 5113,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 5564,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. I added an aria-label to the link using the article's own heading text (\"Ante mattis interdum dolor\"), which is the destination the thumbnail links to. The image stays decorative inside the now-named link, so no visible text changes and no content is hidden. If a human can confirm what pic04.jpg actually depicts, a descriptive alt on the image (with the aria-label removed) would be even better."
+          "explanation": "The link wraps only an image whose alt is empty, so it has no accessible name. The screenshot shows the image is a plain gray placeholder texture with no discernible subject, so it is decorative and alt=\"\" is appropriate. The link's purpose is to open the article titled \"Ante mattis interdum dolor\" (the adjacent heading), so an aria-label with that title gives the link a discernible name without changing any visible text or markup structure."
         }
       ],
       "accepted": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 5113,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 5564,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. I added an aria-label to the link using the article's own heading text (\"Ante mattis interdum dolor\"), which is the destination the thumbnail links to. The image stays decorative inside the now-named link, so no visible text changes and no content is hidden. If a human can confirm what pic04.jpg actually depicts, a descriptive alt on the image (with the aria-label removed) would be even better."
+        "explanation": "The link wraps only an image whose alt is empty, so it has no accessible name. The screenshot shows the image is a plain gray placeholder texture with no discernible subject, so it is decorative and alt=\"\" is appropriate. The link's purpose is to open the article titled \"Ante mattis interdum dolor\" (the adjacent heading), so an aria-label with that title gives the link a discernible name without changing any visible text or markup structure."
       }
     },
     {
@@ -3539,24 +3539,24 @@
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4497,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 5224,
           "fix": {
             "kind": "html",
-            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
+            "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Adding an aria-label derived from the article's own heading text gives the link a discernible name while keeping the image decorative and the visible content unchanged."
+          "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading, giving the link an aria-label that matches the article title (\"Tempus sed nulla imperdiet\") provides a discernible name for screen readers while leaving the visible content unchanged. The inner image remains decorative (alt=\"\") because the link's name is supplied by the aria-label, avoiding duplicate announcements."
         }
       ],
       "accepted": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4497,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 5224,
         "fix": {
           "kind": "html",
-          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
+          "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Adding an aria-label derived from the article's own heading text gives the link a discernible name while keeping the image decorative and the visible content unchanged."
+        "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading, giving the link an aria-label that matches the article title (\"Tempus sed nulla imperdiet\") provides a discernible name for screen readers while leaving the visible content unchanged. The inner image remains decorative (alt=\"\") because the link's name is supplied by the aria-label, avoiding duplicate announcements."
       }
     },
     {
@@ -3579,24 +3579,24 @@
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4369,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 4772,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Odio magna sed consectetur\"><img src=\"images/pic06.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading link, adding aria-label with the article title gives the link a discernible name without inventing a description of the photo. The image remains decorative (alt=\"\") because the link itself now carries the label."
+          "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so the link is named after the article it points to, using the article's own heading text (\"Odio magna sed consectetur\") via aria-label. The image remains decorative (alt=\"\") because the link now carries the accessible name, and no visible text was changed."
         }
       ],
       "accepted": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4369,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 4772,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Odio magna sed consectetur\"><img src=\"images/pic06.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The link wraps only an image with empty alt text, so it has no accessible name. Since the link points to the same article as the adjacent heading link, adding aria-label with the article title gives the link a discernible name without inventing a description of the photo. The image remains decorative (alt=\"\") because the link itself now carries the label."
+        "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so the link is named after the article it points to, using the article's own heading text (\"Odio magna sed consectetur\") via aria-label. The image remains decorative (alt=\"\") because the link now carries the accessible name, and no visible text was changed."
       }
     },
     {
@@ -3619,24 +3619,24 @@
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4544,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 4535,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Augue lorem primis vestibulum\"><img src=\"images/pic07.jpg\" alt=\"\"></a>"
           },
-          "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Added an aria-label using the article's own heading text (\"Augue lorem primis vestibulum\"), which is the destination the thumbnail links to, giving the link a discernible name without changing any visible content. The inner image remains decorative since the link itself is now labeled."
+          "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so it is decorative; the link's purpose is to open the article. Adding aria-label with the article's heading text (\"Augue lorem primis vestibulum\") gives the link a discernible name while keeping the image's empty alt so screen readers don't announce redundant content."
         }
       ],
       "accepted": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4544,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 4535,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"image fit\" aria-label=\"Augue lorem primis vestibulum\"><img src=\"images/pic07.jpg\" alt=\"\"></a>"
         },
-        "explanation": "The anchor wraps only an image with an empty alt, so it has no accessible name. Added an aria-label using the article's own heading text (\"Augue lorem primis vestibulum\"), which is the destination the thumbnail links to, giving the link a discernible name without changing any visible content. The inner image remains decorative since the link itself is now labeled."
+        "explanation": "The link wraps only an image with an empty alt, so it has no accessible name. The image is a plain gradient with no discernible subject, so it is decorative; the link's purpose is to open the article. Adding aria-label with the article's heading text (\"Augue lorem primis vestibulum\") gives the link a discernible name while keeping the image's empty alt so screen readers don't announce redundant content."
       }
     },
     {
@@ -3660,23 +3660,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4431,
+          "ms": 4027,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name that matches the existing text, without altering the visible icon or removing any content."
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible icon and markup unchanged."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4431,
+        "ms": 4027,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name that matches the existing text, without altering the visible icon or removing any content."
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides (display: none), so it contributes nothing to the accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible icon and markup unchanged."
       }
     },
     {
@@ -3700,23 +3700,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4198,
+          "ms": 4357,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
           },
-          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display:none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the anchor a discernible name while leaving the visible icon and markup unchanged."
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the link a discernible name while leaving the visible markup and text unchanged."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4198,
+        "ms": 4357,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
         },
-        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display:none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the anchor a discernible name while leaving the visible icon and markup unchanged."
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Facebook\" gives the link a discernible name while leaving the visible markup and text unchanged."
       }
     },
     {
@@ -3740,23 +3740,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4467,
+          "ms": 4239,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the site's CSS hides from the accessibility tree (a common icon-font pattern), so the anchor has no discernible name. Adding aria-label=\"Instagram\" gives the link an accessible name that matches the existing label text, without changing any visible content or markup structure."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4467,
+        "ms": 4239,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is hidden by the template's CSS (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the site's CSS hides from the accessibility tree (a common icon-font pattern), so the anchor has no discernible name. Adding aria-label=\"Instagram\" gives the link an accessible name that matches the existing label text, without changing any visible content or markup structure."
       }
     },
     {
@@ -3780,23 +3780,23 @@
         {
           "n": 1,
           "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4204,
+          "ms": 4242,
           "fix": {
             "kind": "html",
             "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
           },
-          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS in a way that removes it from the accessibility tree, so the link had no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible text and icon markup unchanged."
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
         }
       ],
       "accepted": {
         "n": 1,
         "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4204,
+        "ms": 4242,
         "fix": {
           "kind": "html",
           "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
         },
-        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS in a way that removes it from the accessibility tree, so the link had no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible text and icon markup unchanged."
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides (display: none), so it is not exposed to assistive technology and the link has no accessible name. Adding aria-label=\"GitHub\" gives the link a discernible name while keeping the visible icon and the existing markup unchanged."
       }
     },
     {
@@ -3819,24 +3819,24 @@
       "attempts": [
         {
           "n": 1,
-          "model": "deepseek-v4p1-flash-1214-ultrafast",
-          "ms": 4014,
+          "model": "deterministic",
+          "ms": 3142,
           "fix": {
             "kind": "html",
             "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
           },
-          "explanation": "Removed the user-scalable=no directive so mobile users can pinch-zoom and scale text. The width=device-width and initial-scale=1 settings are preserved, so the responsive layout is unchanged."
+          "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
         }
       ],
       "accepted": {
         "n": 1,
-        "model": "deepseek-v4p1-flash-1214-ultrafast",
-        "ms": 4014,
+        "model": "deterministic",
+        "ms": 3142,
         "fix": {
           "kind": "html",
           "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         },
-        "explanation": "Removed the user-scalable=no directive so mobile users can pinch-zoom and scale text. The width=device-width and initial-scale=1 settings are preserved, so the responsive layout is unchanged."
+        "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
       }
     }
   ],
@@ -3865,8 +3865,26 @@
         "after": 0
       }
     },
-    "ms": 36270
+    "ms": 36199
   },
   "beforeHtml": "<!DOCTYPE html><html><head><base href=\"https://ramah-demo-site.vercel.app/\">\n\t\t<title>Massively by HTML5 UP</title>\n\t\t<meta charset=\"utf-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">\n\t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\">\n\t\t<noscript><link rel=\"stylesheet\" href=\"assets/css/noscript.css\" /></noscript>\n\t</head>\n\t<body class=\"\">\n\n\t\t<!-- Wrapper -->\n\t\t\t<div id=\"wrapper\" class=\"fade-in\">\n\n\t\t\t\t<!-- Intro -->\n\t\t\t\t\t<div id=\"intro\">\n\t\t\t\t\t\t<h1>This is<br>\n\t\t\t\t\t\tMassively</h1>\n\t\t\t\t\t\t<p>A free, fully responsive HTML5 + CSS3 site template designed by <a href=\"https://twitter.com/ajlkn\">@ajlkn</a> for <a href=\"https://html5up.net\">HTML5 UP</a><br>\n\t\t\t\t\t\tand released for free under the <a href=\"https://html5up.net/license\">Creative Commons license</a>.</p>\n\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t<li><a href=\"#header\" class=\"button icon solid solo fa-arrow-down scrolly\">Continue</a></li>\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Header -->\n\t\t\t\t\t<header id=\"header\">\n\t\t\t\t\t\t<a href=\"index.html\" class=\"logo\">Massively</a>\n\t\t\t\t\t</header>\n\n\t\t\t\t<!-- Nav -->\n\t\t\t\t\t<nav id=\"nav\">\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t<ul class=\"links\">\n\t\t\t\t\t\t\t<li class=\"active\"><a href=\"index.html\">This is Massively</a></li>\n\t\t\t\t\t\t\t<li><a href=\"generic.html\">Generic Page</a></li>\n\t\t\t\t\t\t\t<li><a href=\"elements.html\">Elements Reference</a></li>\n\t\t\t\t\t\t</ul><ul class=\"icons\">\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t</ul></nav>\n\n\t\t\t\t<!-- Main -->\n\t\t\t\t\t<div id=\"main\">\n\n\t\t\t\t\t\t<!-- Featured Post -->\n\t\t\t\t\t\t\t<article class=\"post featured\">\n\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t<span class=\"date\">April 25, 2017</span>\n\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">And this is a<br>\n\t\t\t\t\t\t\t\t\tmassive headline</a></h2>\n\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br>\n\t\t\t\t\t\t\t\t\tfacilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br>\n\t\t\t\t\t\t\t\t\tamet nullam sed etiam veroeros.</p>\n\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image main\"><img src=\"images/pic01.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button large\">Full Story</a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</article>\n\n\t\t\t\t\t\t<!-- Posts -->\n\t\t\t\t\t\t\t<section class=\"posts\">\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 24, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Sed magna<br>\n\t\t\t\t\t\t\t\t\t\tipsum faucibus</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\"><img src=\"images/pic02.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 22, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Primis eget<br>\n\t\t\t\t\t\t\t\t\t\timperdiet lorem</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\"><img src=\"images/pic03.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 18, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Ante mattis<br>\n\t\t\t\t\t\t\t\t\t\tinterdum dolor</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\"><img src=\"images/pic04.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 14, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Tempus sed<br>\n\t\t\t\t\t\t\t\t\t\tnulla imperdiet</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\"><img src=\"images/pic05.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 11, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Odio magna<br>\n\t\t\t\t\t\t\t\t\t\tsed consectetur</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\"><img src=\"images/pic06.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 7, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Augue lorem<br>\n\t\t\t\t\t\t\t\t\t\tprimis vestibulum</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\"><img src=\"images/pic07.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t<!-- Footer -->\n\t\t\t\t\t\t\t<footer>\n\t\t\t\t\t\t\t\t<div class=\"pagination\">\n\t\t\t\t\t\t\t\t\t<!--<a href=\"#\" class=\"previous\">Prev</a>-->\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page active\">1</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">2</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">3</a>\n\t\t\t\t\t\t\t\t\t<span class=\"extra\">…</span>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">8</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">9</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">10</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"next\">Next</a>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</footer>\n\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Footer -->\n\t\t\t\t\t<footer id=\"footer\">\n\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t<form method=\"post\" action=\"#\">\n\t\t\t\t\t\t\t\t<div class=\"fields\">\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"name\">Name</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"name\" id=\"name\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"email\">Email</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"email\" id=\"email\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"message\">Message</label>\n\t\t\t\t\t\t\t\t\t\t<textarea name=\"message\" id=\"message\" rows=\"3\"></textarea>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t<li><input type=\"submit\" value=\"Send Message\"></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</form>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t\t<section class=\"split contact\">\n\t\t\t\t\t\t\t<section class=\"alt\">\n\t\t\t\t\t\t\t\t<h3>Address</h3>\n\t\t\t\t\t\t\t\t<p>1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3>Phone</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\">(000) 000-0000</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3>Email</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\">info@untitled.tld</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3>Social</h3>\n\t\t\t\t\t\t\t\t<ul class=\"icons alt\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-facebook-f\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-github\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t</footer>\n\n\t\t\t\t<!-- Copyright -->\n\t\t\t\t\t<div id=\"copyright\">\n\t\t\t\t\t\t<ul><li>© Untitled</li><li>Design: <a href=\"https://html5up.net\">HTML5 UP</a></li></ul>\n\t\t\t\t\t</div>\n\n\t\t\t<div class=\"bg fixed\" style=\"transform: none;\"></div><a href=\"#navPanel\" id=\"navPanelToggle\">Menu</a></div>\n\n\t\t<!-- Scripts -->\n\t\t\t<script src=\"assets/js/jquery.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrollex.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrolly.min.js\"></script>\n\t\t\t<script src=\"assets/js/browser.min.js\"></script>\n\t\t\t<script src=\"assets/js/breakpoints.min.js\"></script>\n\t\t\t<script src=\"assets/js/util.js\"></script>\n\t\t\t<script src=\"assets/js/main.js\"></script><div id=\"navPanel\"><nav></nav><a href=\"#navPanel\" class=\"close\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);\"></a></div>\n\n\t\n</body></html>",
-  "afterHtml": "<!DOCTYPE html><html lang=\"en\"><head><base href=\"https://ramah-demo-site.vercel.app/\">\n\t\t<title>Massively by HTML5 UP</title>\n\t\t<meta charset=\"utf-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\">\n\t\t<noscript><link rel=\"stylesheet\" href=\"assets/css/noscript.css\" /></noscript>\n\t</head>\n\t<body class=\"\">\n\n\t\t<!-- Wrapper -->\n\t\t\t<div id=\"wrapper\" class=\"fade-in\">\n\n\t\t\t\t<!-- Intro -->\n\t\t\t\t\t<div id=\"intro\">\n\t\t\t\t\t\t<h1>This is<br>\n\t\t\t\t\t\tMassively</h1>\n\t\t\t\t\t\t<p>A free, fully responsive HTML5 + CSS3 site template designed by <a href=\"https://twitter.com/ajlkn\">@ajlkn</a> for <a href=\"https://html5up.net\">HTML5 UP</a><br>\n\t\t\t\t\t\tand released for free under the <a href=\"https://html5up.net/license\">Creative Commons license</a>.</p>\n\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t<li><a href=\"#header\" class=\"button icon solid solo fa-arrow-down scrolly\">Continue</a></li>\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Header -->\n\t\t\t\t\t<header id=\"header\">\n\t\t\t\t\t\t<a href=\"index.html\" class=\"logo\">Massively</a>\n\t\t\t\t\t</header>\n\n\t\t\t\t<!-- Nav -->\n\t\t\t\t\t<nav id=\"nav\">\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t<ul class=\"links\">\n\t\t\t\t\t\t\t<li class=\"active\"><a href=\"index.html\">This is Massively</a></li>\n\t\t\t\t\t\t\t<li><a href=\"generic.html\">Generic Page</a></li>\n\t\t\t\t\t\t\t<li><a href=\"elements.html\">Elements Reference</a></li>\n\t\t\t\t\t\t</ul><ul class=\"icons\">\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t</ul></nav>\n\n\t\t\t\t<!-- Main -->\n\t\t\t\t\t<div id=\"main\">\n\n\t\t\t\t\t\t<!-- Featured Post -->\n\t\t\t\t\t\t\t<article class=\"post featured\">\n\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t<span class=\"date\">April 25, 2017</span>\n\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">And this is a<br>\n\t\t\t\t\t\t\t\t\tmassive headline</a></h2>\n\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br>\n\t\t\t\t\t\t\t\t\tfacilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br>\n\t\t\t\t\t\t\t\t\tamet nullam sed etiam veroeros.</p>\n\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image main\"><img src=\"images/pic01.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button large\">Full Story</a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</article>\n\n\t\t\t\t\t\t<!-- Posts -->\n\t\t\t\t\t\t\t<section class=\"posts\">\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 24, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Sed magna<br>\n\t\t\t\t\t\t\t\t\t\tipsum faucibus</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Read the full story: Sed magna ipsum faucibus\"><img src=\"images/pic02.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 22, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Primis eget<br>\n\t\t\t\t\t\t\t\t\t\timperdiet lorem</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 18, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Ante mattis<br>\n\t\t\t\t\t\t\t\t\t\tinterdum dolor</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 14, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Tempus sed<br>\n\t\t\t\t\t\t\t\t\t\tnulla imperdiet</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 11, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Odio magna<br>\n\t\t\t\t\t\t\t\t\t\tsed consectetur</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Odio magna sed consectetur\"><img src=\"images/pic06.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 7, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Augue lorem<br>\n\t\t\t\t\t\t\t\t\t\tprimis vestibulum</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Augue lorem primis vestibulum\"><img src=\"images/pic07.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t<!-- Footer -->\n\t\t\t\t\t\t\t<footer>\n\t\t\t\t\t\t\t\t<div class=\"pagination\">\n\t\t\t\t\t\t\t\t\t<!--<a href=\"#\" class=\"previous\">Prev</a>-->\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page active\">1</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">2</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">3</a>\n\t\t\t\t\t\t\t\t\t<span class=\"extra\">…</span>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">8</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">9</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">10</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"next\">Next</a>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</footer>\n\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Footer -->\n\t\t\t\t\t<footer id=\"footer\">\n\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t<form method=\"post\" action=\"#\">\n\t\t\t\t\t\t\t\t<div class=\"fields\">\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"name\" style=\"color: rgb(106, 113, 121) !important;\">Name</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"name\" id=\"name\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"email\" style=\"color: rgb(106, 113, 121) !important;\">Email</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"email\" id=\"email\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"message\" style=\"color: rgb(106, 113, 121) !important;\">Message</label>\n\t\t\t\t\t\t\t\t\t\t<textarea name=\"message\" id=\"message\" rows=\"3\"></textarea>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t<li><input type=\"submit\" value=\"Send Message\" style=\"color: rgb(106, 113, 121) !important;\"></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</form>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t\t<section class=\"split contact\">\n\t\t\t\t\t\t\t<section class=\"alt\">\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Address</h3>\n\t\t\t\t\t\t\t\t<p style=\"color: rgb(108, 112, 116) !important;\">1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Phone</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\" style=\"color: rgb(106, 113, 121) !important;\">(000) 000-0000</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Email</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\" style=\"color: rgb(106, 113, 121) !important;\">info@untitled.tld</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Social</h3>\n\t\t\t\t\t\t\t\t<ul class=\"icons alt\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t</footer>\n\n\t\t\t\t<!-- Copyright -->\n\t\t\t\t\t<div id=\"copyright\">\n\t\t\t\t\t\t<ul><li style=\"color: rgb(133, 140, 148) !important;\">© Untitled</li><li style=\"color: rgb(133, 140, 148) !important;\">Design: <a href=\"https://html5up.net\" style=\"color: rgb(133, 140, 148) !important;\">HTML5 UP</a></li></ul>\n\t\t\t\t\t</div>\n\n\t\t\t<div class=\"bg fixed\" style=\"transform: none;\"></div><a href=\"#navPanel\" id=\"navPanelToggle\">Menu</a></div>\n\n\t\t<!-- Scripts -->\n\t\t\t<script src=\"assets/js/jquery.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrollex.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrolly.min.js\"></script>\n\t\t\t<script src=\"assets/js/browser.min.js\"></script>\n\t\t\t<script src=\"assets/js/breakpoints.min.js\"></script>\n\t\t\t<script src=\"assets/js/util.js\"></script>\n\t\t\t<script src=\"assets/js/main.js\"></script><div id=\"navPanel\"><nav></nav><a href=\"#navPanel\" class=\"close\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);\"></a></div>\n\n\t\n</body></html>"
+  "afterHtml": "<!DOCTYPE html><html lang=\"en\"><head><base href=\"https://ramah-demo-site.vercel.app/\">\n\t\t<title>Massively by HTML5 UP</title>\n\t\t<meta charset=\"utf-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\">\n\t\t<noscript><link rel=\"stylesheet\" href=\"assets/css/noscript.css\" /></noscript>\n\t</head>\n\t<body class=\"\">\n\n\t\t<!-- Wrapper -->\n\t\t\t<div id=\"wrapper\" class=\"fade-in\">\n\n\t\t\t\t<!-- Intro -->\n\t\t\t\t\t<div id=\"intro\">\n\t\t\t\t\t\t<h1>This is<br>\n\t\t\t\t\t\tMassively</h1>\n\t\t\t\t\t\t<p>A free, fully responsive HTML5 + CSS3 site template designed by <a href=\"https://twitter.com/ajlkn\">@ajlkn</a> for <a href=\"https://html5up.net\">HTML5 UP</a><br>\n\t\t\t\t\t\tand released for free under the <a href=\"https://html5up.net/license\">Creative Commons license</a>.</p>\n\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t<li><a href=\"#header\" class=\"button icon solid solo fa-arrow-down scrolly\">Continue</a></li>\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Header -->\n\t\t\t\t\t<header id=\"header\">\n\t\t\t\t\t\t<a href=\"index.html\" class=\"logo\">Massively</a>\n\t\t\t\t\t</header>\n\n\t\t\t\t<!-- Nav -->\n\t\t\t\t\t<nav id=\"nav\">\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t<ul class=\"links\">\n\t\t\t\t\t\t\t<li class=\"active\"><a href=\"index.html\">This is Massively</a></li>\n\t\t\t\t\t\t\t<li><a href=\"generic.html\">Generic Page</a></li>\n\t\t\t\t\t\t\t<li><a href=\"elements.html\">Elements Reference</a></li>\n\t\t\t\t\t\t</ul><ul class=\"icons\">\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t</ul></nav>\n\n\t\t\t\t<!-- Main -->\n\t\t\t\t\t<div id=\"main\">\n\n\t\t\t\t\t\t<!-- Featured Post -->\n\t\t\t\t\t\t\t<article class=\"post featured\">\n\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t<span class=\"date\">April 25, 2017</span>\n\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">And this is a<br>\n\t\t\t\t\t\t\t\t\tmassive headline</a></h2>\n\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br>\n\t\t\t\t\t\t\t\t\tfacilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br>\n\t\t\t\t\t\t\t\t\tamet nullam sed etiam veroeros.</p>\n\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image main\" aria-label=\"And this is a massive headline\"><img src=\"images/pic01.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button large\">Full Story</a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</article>\n\n\t\t\t\t\t\t<!-- Posts -->\n\t\t\t\t\t\t\t<section class=\"posts\">\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 24, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Sed magna<br>\n\t\t\t\t\t\t\t\t\t\tipsum faucibus</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\"><img src=\"images/pic02.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 22, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Primis eget<br>\n\t\t\t\t\t\t\t\t\t\timperdiet lorem</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Read more: Primis eget imperdiet lorem\"><img src=\"images/pic03.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 18, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Ante mattis<br>\n\t\t\t\t\t\t\t\t\t\tinterdum dolor</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Ante mattis interdum dolor\"><img src=\"images/pic04.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 14, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Tempus sed<br>\n\t\t\t\t\t\t\t\t\t\tnulla imperdiet</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Tempus sed nulla imperdiet\"><img src=\"images/pic05.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 11, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Odio magna<br>\n\t\t\t\t\t\t\t\t\t\tsed consectetur</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Odio magna sed consectetur\"><img src=\"images/pic06.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t<span class=\"date\">April 7, 2017</span>\n\t\t\t\t\t\t\t\t\t\t<h2><a href=\"#\">Augue lorem<br>\n\t\t\t\t\t\t\t\t\t\tprimis vestibulum</a></h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image fit\" aria-label=\"Augue lorem primis vestibulum\"><img src=\"images/pic07.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions special\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">Full Story</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t<!-- Footer -->\n\t\t\t\t\t\t\t<footer>\n\t\t\t\t\t\t\t\t<div class=\"pagination\">\n\t\t\t\t\t\t\t\t\t<!--<a href=\"#\" class=\"previous\">Prev</a>-->\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page active\">1</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">2</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">3</a>\n\t\t\t\t\t\t\t\t\t<span class=\"extra\">…</span>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">8</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">9</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"page\">10</a>\n\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"next\">Next</a>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</footer>\n\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Footer -->\n\t\t\t\t\t<footer id=\"footer\">\n\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t<form method=\"post\" action=\"#\">\n\t\t\t\t\t\t\t\t<div class=\"fields\">\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"name\" style=\"color: rgb(106, 113, 121) !important;\">Name</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"name\" id=\"name\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"email\" style=\"color: rgb(106, 113, 121) !important;\">Email</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"email\" id=\"email\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"message\" style=\"color: rgb(106, 113, 121) !important;\">Message</label>\n\t\t\t\t\t\t\t\t\t\t<textarea name=\"message\" id=\"message\" rows=\"3\"></textarea>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t<li><input type=\"submit\" value=\"Send Message\" style=\"color: rgb(106, 113, 121) !important;\"></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</form>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t\t<section class=\"split contact\">\n\t\t\t\t\t\t\t<section class=\"alt\">\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Address</h3>\n\t\t\t\t\t\t\t\t<p style=\"color: rgb(108, 112, 116) !important;\">1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Phone</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\" style=\"color: rgb(106, 113, 121) !important;\">(000) 000-0000</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Email</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\" style=\"color: rgb(106, 113, 121) !important;\">info@untitled.tld</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Social</h3>\n\t\t\t\t\t\t\t\t<ul class=\"icons alt\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t</footer>\n\n\t\t\t\t<!-- Copyright -->\n\t\t\t\t\t<div id=\"copyright\">\n\t\t\t\t\t\t<ul><li style=\"color: rgb(133, 140, 148) !important;\">© Untitled</li><li style=\"color: rgb(133, 140, 148) !important;\">Design: <a href=\"https://html5up.net\" style=\"color: rgb(133, 140, 148) !important;\">HTML5 UP</a></li></ul>\n\t\t\t\t\t</div>\n\n\t\t\t<div class=\"bg fixed\" style=\"transform: none;\"></div><a href=\"#navPanel\" id=\"navPanelToggle\">Menu</a></div>\n\n\t\t<!-- Scripts -->\n\t\t\t<script src=\"assets/js/jquery.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrollex.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrolly.min.js\"></script>\n\t\t\t<script src=\"assets/js/browser.min.js\"></script>\n\t\t\t<script src=\"assets/js/breakpoints.min.js\"></script>\n\t\t\t<script src=\"assets/js/util.js\"></script>\n\t\t\t<script src=\"assets/js/main.js\"></script><div id=\"navPanel\"><nav></nav><a href=\"#navPanel\" class=\"close\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);\"></a></div>\n\n\t\n</body></html>",
+  "usage": {
+    "calls": 16,
+    "cachedCalls": 0,
+    "tokensIn": 9895,
+    "tokensOut": 6278,
+    "byModel": {
+      "deepseek-v4p1-flash-1214-ultrafast": {
+        "calls": 15,
+        "tokensIn": 9496,
+        "tokensOut": 6188
+      },
+      "glm-5p3": {
+        "calls": 1,
+        "tokensIn": 399,
+        "tokensOut": 90
+      }
+    }
+  }
 }

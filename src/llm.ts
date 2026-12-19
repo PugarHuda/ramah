@@ -2,7 +2,7 @@ import OpenAI from 'openai';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_MODEL, type FixProposal, type Job, type RepoEdit } from './types.ts';
+import { DEFAULT_MODEL, type FixProposal, type Job, type RepoEdit, type Usage } from './types.ts';
 
 export type ContentPart = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } };
 export type Msg = { role: 'system' | 'user' | 'assistant'; content: string | ContentPart[] };
@@ -11,7 +11,31 @@ export function msgText(m: Msg | undefined): string {
   if (!m) return '';
   return typeof m.content === 'string' ? m.content : m.content.map((p) => (p.type === 'text' ? p.text : '')).join('\n');
 }
-export type Llm = (messages: Msg[]) => Promise<{ text: string; model: string }>;
+export type LlmResult = { text: string; model: string; tokensIn?: number; tokensOut?: number; cached?: boolean };
+export type Llm = (messages: Msg[]) => Promise<LlmResult>;
+
+/** Wrap an Llm and count calls and tokens per model (the run's cost receipt). */
+export function metered(llm: Llm): { llm: Llm; usage: Usage } {
+  const usage: Usage = { calls: 0, cachedCalls: 0, tokensIn: 0, tokensOut: 0, byModel: {} };
+  return {
+    usage,
+    llm: async (messages) => {
+      const res = await llm(messages);
+      const key = res.model.replace(/ \(cached\)$/, '');
+      const m = (usage.byModel[key] ??= { calls: 0, tokensIn: 0, tokensOut: 0 });
+      if (res.cached) usage.cachedCalls++;
+      else {
+        usage.calls++;
+        m.calls++;
+        usage.tokensIn += res.tokensIn ?? 0;
+        usage.tokensOut += res.tokensOut ?? 0;
+        m.tokensIn += res.tokensIn ?? 0;
+        m.tokensOut += res.tokensOut ?? 0;
+      }
+      return res;
+    },
+  };
+}
 
 export class ProposalError extends Error {}
 
@@ -32,7 +56,12 @@ export function fireworksLlm(opts: { model?: string; apiKey?: string } = {}): Ll
       temperature: 0.2,
       max_tokens: 1500,
     });
-    return { text: res.choices[0]?.message?.content ?? '', model: res.model };
+    return {
+      text: res.choices[0]?.message?.content ?? '',
+      model: res.model,
+      tokensIn: res.usage?.prompt_tokens ?? 0,
+      tokensOut: res.usage?.completion_tokens ?? 0,
+    };
   };
 }
 
@@ -47,7 +76,7 @@ export function cachedLlm(llm: Llm, dir: string): Llm {
     const file = path.join(dir, `${key}.json`);
     try {
       const hit = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (typeof hit.text === 'string') return { text: hit.text, model: `${hit.model} (cached)` };
+      if (typeof hit.text === 'string') return { text: hit.text, model: `${hit.model} (cached)`, cached: true };
     } catch {}
     const res = await llm(messages);
     fs.writeFileSync(file, JSON.stringify(res));
@@ -98,29 +127,35 @@ export function buildFixMessages(job: Job, context: string, feedback: string[], 
       'For image-alt, write concise alt text from the filename, captions, and nearby text. If the image is purely decorative and its purpose is clear from context, alt="" may be correct; otherwise describe what it conveys.',
     );
   }
-  const text = jobBlock(job, context, feedback);
-  if (image) {
-    system.push(
-      'A screenshot of the element is attached. Use what you see in it to write the text alternative; only ask for a human if the image is still ambiguous.',
-    );
+  return withImage(system, jobBlock(job, context, feedback), image);
+}
+
+function withImage(system: string[], text: string, image?: string): Msg[] {
+  if (!image) {
     return [
       { role: 'system', content: system.join('\n') },
-      {
-        role: 'user',
-        content: [
-          { type: 'text', text },
-          { type: 'image_url', image_url: { url: image } },
-        ],
-      },
+      { role: 'user', content: text },
     ];
   }
   return [
-    { role: 'system', content: system.join('\n') },
-    { role: 'user', content: text },
+    {
+      role: 'system',
+      content: [
+        ...system,
+        'A screenshot of the element is attached. Use what you see in it to write the text alternative; only ask for a human if the image is still ambiguous.',
+      ].join('\n'),
+    },
+    {
+      role: 'user',
+      content: [
+        { type: 'text', text },
+        { type: 'image_url', image_url: { url: image } },
+      ],
+    },
   ];
 }
 
-export function buildRepoMessages(job: Job, file: string, fileText: string, feedback: string[], hint?: string): Msg[] {
+export function buildRepoMessages(job: Job, file: string, fileText: string, feedback: string[], hint?: string, image?: string): Msg[] {
   const system = [
     'You are an accessibility engineer fixing one axe-core violation by editing a static HTML source file.',
     'Respond with a JSON object with exactly these fields:',
@@ -141,10 +176,7 @@ export function buildRepoMessages(job: Job, file: string, fileText: string, feed
   ]
     .filter(Boolean)
     .join('\n');
-  return [
-    { role: 'system', content: system.join('\n') },
-    { role: 'user', content: user },
-  ];
+  return withImage(system, user, image);
 }
 
 function extractJson(text: string): any {

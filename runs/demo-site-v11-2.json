@@ -1,0 +1,3147 @@
+{
+  "version": 1,
+  "mode": "url",
+  "target": "https://ramah-demo-site.vercel.app/generic.html",
+  "startedAt": "2026-12-19T15:54:52.470Z",
+  "events": [
+    {
+      "t": 1295,
+      "type": "scan",
+      "target": "https://ramah-demo-site.vercel.app/generic.html",
+      "nodes": [
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "label[for=\"name\"]",
+          "html": "<label for=\"name\">Name</label>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "label[for=\"email\"]",
+          "html": "<label for=\"email\">Email</label>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "label[for=\"message\"]",
+          "html": "<label for=\"message\">Message</label>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "input[type=\"submit\"]",
+          "html": "<input type=\"submit\" value=\"Send Message\">",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": ".alt > h3",
+          "html": "<h3>Address</h3>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": ".alt > p",
+          "html": "<p>1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.8 (foreground color: #909498, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#909498",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "section:nth-child(2) > h3",
+          "html": "<h3>Phone</h3>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "section:nth-child(2) > p > a[href=\"#\"]",
+          "html": "<a href=\"#\">(000) 000-0000</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "section:nth-child(3) > h3",
+          "html": "<h3>Email</h3>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "section:nth-child(3) > p > a[href=\"#\"]",
+          "html": "<a href=\"#\">info@untitled.tld</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "section:nth-child(4) > h3",
+          "html": "<h3>Social</h3>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#717981",
+            "bgColor": "#f5f5f5",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "#copyright > ul > li:nth-child(1)",
+          "html": "<li>© Untitled</li>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#565c62",
+            "bgColor": "#1e252d",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "#copyright > ul > li:nth-child(2)",
+          "html": "<li>Design: <a href=\"https://html5up.net\">HTML5 UP</a></li>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#565c62",
+            "bgColor": "#1e252d",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "a[href$=\"html5up.net\"]",
+          "html": "<a href=\"https://html5up.net\">HTML5 UP</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#565c62",
+            "bgColor": "#1e252d",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.8pt (11.7333px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "html-has-lang",
+          "impact": "serious",
+          "description": "Ensure every HTML document has a lang attribute",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+          "target": "html",
+          "html": "<html>",
+          "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": "#nav > .icons > li:nth-child(1) > .fa-twitter.icon.brands",
+          "html": "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": "#nav > .icons > li:nth-child(2) > .fa-facebook-f.icon.brands",
+          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": "#nav > .icons > li:nth-child(3) > .fa-instagram.icon.brands",
+          "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": "#nav > .icons > li:nth-child(4) > .fa-github.icon.brands",
+          "html": "<a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-twitter.alt.icon",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\"><span class=\"label\">Twitter</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-facebook-f.alt.icon",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-instagram.alt.icon",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\"><span class=\"label\">Instagram</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-github.alt.icon",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-github\"><span class=\"label\">GitHub</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "meta-viewport",
+          "impact": "moderate",
+          "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "target": "meta[name=\"viewport\"]",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+          "failureSummary": "Fix any of the following:\n  user-scalable=no on <meta> tag disables zooming on mobile devices"
+        }
+      ]
+    },
+    {
+      "t": 1325,
+      "type": "working",
+      "jobId": "color-contrast-0"
+    },
+    {
+      "t": 1326,
+      "type": "working",
+      "jobId": "color-contrast-1"
+    },
+    {
+      "t": 1326,
+      "type": "working",
+      "jobId": "color-contrast-2"
+    },
+    {
+      "t": 1326,
+      "type": "working",
+      "jobId": "color-contrast-3"
+    },
+    {
+      "t": 1326,
+      "type": "working",
+      "jobId": "color-contrast-4"
+    },
+    {
+      "t": 3068,
+      "type": "attempt",
+      "jobId": "color-contrast-2",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1742,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 3068,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-2",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "label[for=\"message\"]",
+              "html": "<label for=\"message\">Message</label>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1742,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1742,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 3069,
+      "type": "working",
+      "jobId": "color-contrast-5"
+    },
+    {
+      "t": 3071,
+      "type": "attempt",
+      "jobId": "color-contrast-0",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1745,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 3071,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-0",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "label[for=\"name\"]",
+              "html": "<label for=\"name\">Name</label>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1745,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1745,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 3071,
+      "type": "working",
+      "jobId": "color-contrast-6"
+    },
+    {
+      "t": 3075,
+      "type": "attempt",
+      "jobId": "color-contrast-1",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1749,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 3075,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-1",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "label[for=\"email\"]",
+              "html": "<label for=\"email\">Email</label>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1749,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1749,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 3075,
+      "type": "working",
+      "jobId": "color-contrast-7"
+    },
+    {
+      "t": 3102,
+      "type": "attempt",
+      "jobId": "color-contrast-4",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1776,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 3102,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-4",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": ".alt > h3",
+              "html": "<h3>Address</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1776,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1776,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 3102,
+      "type": "working",
+      "jobId": "color-contrast-8"
+    },
+    {
+      "t": 3354,
+      "type": "attempt",
+      "jobId": "color-contrast-3",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2028,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 3355,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-3",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "input[type=\"submit\"]",
+              "html": "<input type=\"submit\" value=\"Send Message\">",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 2028,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2028,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 3355,
+      "type": "working",
+      "jobId": "color-contrast-9"
+    },
+    {
+      "t": 4699,
+      "type": "attempt",
+      "jobId": "color-contrast-6",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1627,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 4699,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-6",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "section:nth-child(2) > h3",
+              "html": "<h3>Phone</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1627,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1627,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 4699,
+      "type": "working",
+      "jobId": "color-contrast-10"
+    },
+    {
+      "t": 4866,
+      "type": "attempt",
+      "jobId": "color-contrast-8",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1764,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 4866,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-8",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "section:nth-child(3) > h3",
+              "html": "<h3>Email</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1764,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1764,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 4866,
+      "type": "working",
+      "jobId": "color-contrast-11"
+    },
+    {
+      "t": 4944,
+      "type": "attempt",
+      "jobId": "color-contrast-7",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1869,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 4944,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-7",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "section:nth-child(2) > p > a[href=\"#\"]",
+              "html": "<a href=\"#\">(000) 000-0000</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "normal"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1869,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1869,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 4944,
+      "type": "working",
+      "jobId": "color-contrast-12"
+    },
+    {
+      "t": 4996,
+      "type": "attempt",
+      "jobId": "color-contrast-5",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1927,
+        "fix": {
+          "kind": "style",
+          "color": "#6c7074"
+        },
+        "explanation": "set color to #6c7074"
+      }
+    },
+    {
+      "t": 4996,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-5",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": ".alt > p",
+              "html": "<p>1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.8 (foreground color: #909498, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#909498",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "normal"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1927,
+            "fix": {
+              "kind": "style",
+              "color": "#6c7074"
+            },
+            "explanation": "set color to #6c7074"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1927,
+          "fix": {
+            "kind": "style",
+            "color": "#6c7074"
+          },
+          "explanation": "set color to #6c7074"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 4996,
+      "type": "working",
+      "jobId": "color-contrast-13"
+    },
+    {
+      "t": 5244,
+      "type": "attempt",
+      "jobId": "color-contrast-9",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1889,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 5244,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-9",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "section:nth-child(3) > p > a[href=\"#\"]",
+              "html": "<a href=\"#\">info@untitled.tld</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "normal"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1889,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1889,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 5244,
+      "type": "working",
+      "jobId": "html-has-lang-14"
+    },
+    {
+      "t": 6217,
+      "type": "attempt",
+      "jobId": "color-contrast-10",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1518,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      }
+    },
+    {
+      "t": 6217,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-10",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "section:nth-child(4) > h3",
+              "html": "<h3>Social</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#717981",
+                "bgColor": "#f5f5f5",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1518,
+            "fix": {
+              "kind": "style",
+              "color": "#6a7179"
+            },
+            "explanation": "set color to #6a7179"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1518,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 6217,
+      "type": "working",
+      "jobId": "link-name-15"
+    },
+    {
+      "t": 6468,
+      "type": "attempt",
+      "jobId": "color-contrast-11",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1602,
+        "fix": {
+          "kind": "style",
+          "color": "#858c94"
+        },
+        "explanation": "set color to #858c94"
+      }
+    },
+    {
+      "t": 6468,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-11",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "#copyright > ul > li:nth-child(1)",
+              "html": "<li>© Untitled</li>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#565c62",
+                "bgColor": "#1e252d",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1602,
+            "fix": {
+              "kind": "style",
+              "color": "#858c94"
+            },
+            "explanation": "set color to #858c94"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1602,
+          "fix": {
+            "kind": "style",
+            "color": "#858c94"
+          },
+          "explanation": "set color to #858c94"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 6468,
+      "type": "working",
+      "jobId": "link-name-16"
+    },
+    {
+      "t": 6827,
+      "type": "attempt",
+      "jobId": "color-contrast-13",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1831,
+        "fix": {
+          "kind": "style",
+          "color": "#858c94"
+        },
+        "explanation": "set color to #858c94"
+      }
+    },
+    {
+      "t": 6827,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-13",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "a[href$=\"html5up.net\"]",
+              "html": "<a href=\"https://html5up.net\">HTML5 UP</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#565c62",
+                "bgColor": "#1e252d",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1831,
+            "fix": {
+              "kind": "style",
+              "color": "#858c94"
+            },
+            "explanation": "set color to #858c94"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1831,
+          "fix": {
+            "kind": "style",
+            "color": "#858c94"
+          },
+          "explanation": "set color to #858c94"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 6827,
+      "type": "working",
+      "jobId": "link-name-17"
+    },
+    {
+      "t": 6915,
+      "type": "attempt",
+      "jobId": "color-contrast-12",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1971,
+        "fix": {
+          "kind": "style",
+          "color": "#858c94"
+        },
+        "explanation": "set color to #858c94"
+      }
+    },
+    {
+      "t": 6915,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-12",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "#copyright > ul > li:nth-child(2)",
+              "html": "<li>Design: <a href=\"https://html5up.net\">HTML5 UP</a></li>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#565c62",
+                "bgColor": "#1e252d",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.8pt (11.7333px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1971,
+            "fix": {
+              "kind": "style",
+              "color": "#858c94"
+            },
+            "explanation": "set color to #858c94"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1971,
+          "fix": {
+            "kind": "style",
+            "color": "#858c94"
+          },
+          "explanation": "set color to #858c94"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 6915,
+      "type": "working",
+      "jobId": "link-name-18"
+    },
+    {
+      "t": 7553,
+      "type": "attempt",
+      "jobId": "html-has-lang-14",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2309,
+        "fix": {
+          "kind": "html",
+          "html": "<html lang=\"en\">"
+        },
+        "explanation": "Added lang=\"en\" to the <html> element. The page's visible text (title, navigation, headings, and body copy) is in English, so \"en\" is the appropriate language value."
+      }
+    },
+    {
+      "t": 7553,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "html-has-lang-14",
+          "ruleId": "html-has-lang",
+          "nodes": [
+            {
+              "ruleId": "html-has-lang",
+              "impact": "serious",
+              "description": "Ensure every HTML document has a lang attribute",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+              "target": "html",
+              "html": "<html>",
+              "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2309,
+            "fix": {
+              "kind": "html",
+              "html": "<html lang=\"en\">"
+            },
+            "explanation": "Added lang=\"en\" to the <html> element. The page's visible text (title, navigation, headings, and body copy) is in English, so \"en\" is the appropriate language value."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2309,
+          "fix": {
+            "kind": "html",
+            "html": "<html lang=\"en\">"
+          },
+          "explanation": "Added lang=\"en\" to the <html> element. The page's visible text (title, navigation, headings, and body copy) is in English, so \"en\" is the appropriate language value."
+        }
+      }
+    },
+    {
+      "t": 7553,
+      "type": "working",
+      "jobId": "link-name-19"
+    },
+    {
+      "t": 8735,
+      "type": "attempt",
+      "jobId": "link-name-15",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2518,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+        },
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides with display:none, so it is removed from the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" gives the link an accessible name while leaving the visible icon and markup unchanged."
+      }
+    },
+    {
+      "t": 8735,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-15",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "#nav > .icons > li:nth-child(1) > .fa-twitter.icon.brands",
+              "html": "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2518,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+            },
+            "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides with display:none, so it is removed from the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" gives the link an accessible name while leaving the visible icon and markup unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2518,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+          },
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides with display:none, so it is removed from the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" gives the link an accessible name while leaving the visible icon and markup unchanged."
+        }
+      }
+    },
+    {
+      "t": 8735,
+      "type": "working",
+      "jobId": "link-name-20"
+    },
+    {
+      "t": 8908,
+      "type": "attempt",
+      "jobId": "link-name-16",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2440,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the theme's CSS (display: none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while leaving the visible icon and markup unchanged."
+      }
+    },
+    {
+      "t": 8908,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-16",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "#nav > .icons > li:nth-child(2) > .fa-facebook-f.icon.brands",
+              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2440,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+            },
+            "explanation": "The inner <span class=\"label\"> is visually hidden by the theme's CSS (display: none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while leaving the visible icon and markup unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2440,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the theme's CSS (display: none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while leaving the visible icon and markup unchanged."
+        }
+      }
+    },
+    {
+      "t": 8908,
+      "type": "working",
+      "jobId": "link-name-21"
+    },
+    {
+      "t": 9441,
+      "type": "attempt",
+      "jobId": "link-name-17",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2614,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the icon font stylesheet (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name that matches the visible icon's meaning, while leaving the existing markup and text untouched."
+      }
+    },
+    {
+      "t": 9441,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-17",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "#nav > .icons > li:nth-child(3) > .fa-instagram.icon.brands",
+              "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2614,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+            },
+            "explanation": "The inner <span class=\"label\"> is visually hidden by the icon font stylesheet (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name that matches the visible icon's meaning, while leaving the existing markup and text untouched."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2614,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the icon font stylesheet (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name that matches the visible icon's meaning, while leaving the existing markup and text untouched."
+        }
+      }
+    },
+    {
+      "t": 9441,
+      "type": "working",
+      "jobId": "link-name-22"
+    },
+    {
+      "t": 9476,
+      "type": "attempt",
+      "jobId": "link-name-18",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2561,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+        },
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the icon CSS hides from the accessibility tree, so the link has no discernible name. Adding aria-label=\"GitHub\" gives the link an accessible name while leaving the visible markup and text unchanged."
+      }
+    },
+    {
+      "t": 9476,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-18",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "#nav > .icons > li:nth-child(4) > .fa-github.icon.brands",
+              "html": "<a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2561,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+            },
+            "explanation": "The link's only text is inside a <span class=\"label\"> that the icon CSS hides from the accessibility tree, so the link has no discernible name. Adding aria-label=\"GitHub\" gives the link an accessible name while leaving the visible markup and text unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2561,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+          },
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the icon CSS hides from the accessibility tree, so the link has no discernible name. Adding aria-label=\"GitHub\" gives the link an accessible name while leaving the visible markup and text unchanged."
+        }
+      }
+    },
+    {
+      "t": 9476,
+      "type": "working",
+      "jobId": "meta-viewport-23"
+    },
+    {
+      "t": 9905,
+      "type": "attempt",
+      "jobId": "link-name-19",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2352,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible markup and text untouched."
+      }
+    },
+    {
+      "t": 9905,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-19",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-twitter.alt.icon",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\"><span class=\"label\">Twitter</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2352,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+            },
+            "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible markup and text untouched."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2352,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible markup and text untouched."
+        }
+      }
+    },
+    {
+      "t": 10746,
+      "type": "attempt",
+      "jobId": "meta-viewport-23",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1270,
+        "fix": {
+          "kind": "html",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        },
+        "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+      }
+    },
+    {
+      "t": 10746,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "meta-viewport-23",
+          "ruleId": "meta-viewport",
+          "nodes": [
+            {
+              "ruleId": "meta-viewport",
+              "impact": "moderate",
+              "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+              "failureSummary": "Fix any of the following:\n  user-scalable=no on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1270,
+            "fix": {
+              "kind": "html",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+            },
+            "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1270,
+          "fix": {
+            "kind": "html",
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          },
+          "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+        }
+      }
+    },
+    {
+      "t": 10929,
+      "type": "attempt",
+      "jobId": "link-name-20",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2194,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet visually hides (typically display:none/overflow clipping), so it is not exposed to screen readers and the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible text and markup unchanged."
+      }
+    },
+    {
+      "t": 10929,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-20",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-facebook-f.alt.icon",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2194,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+            },
+            "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet visually hides (typically display:none/overflow clipping), so it is not exposed to screen readers and the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible text and markup unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2194,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet visually hides (typically display:none/overflow clipping), so it is not exposed to screen readers and the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible text and markup unchanged."
+        }
+      }
+    },
+    {
+      "t": 11782,
+      "type": "attempt",
+      "jobId": "link-name-22",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2341,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (typically display:none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" to the anchor provides a discernible name for screen readers while leaving the visible content and markup structure unchanged."
+      }
+    },
+    {
+      "t": 11782,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-22",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-github.alt.icon",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-github\"><span class=\"label\">GitHub</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2341,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+            },
+            "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (typically display:none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" to the anchor provides a discernible name for screen readers while leaving the visible content and markup structure unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2341,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (typically display:none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" to the anchor provides a discernible name for screen readers while leaving the visible content and markup structure unchanged."
+        }
+      }
+    },
+    {
+      "t": 12047,
+      "type": "attempt",
+      "jobId": "link-name-21",
+      "attempt": {
+        "n": 1,
+        "model": "glm-5p3",
+        "ms": 3139,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+        },
+        "explanation": "The .label span is visually hidden by the icon font CSS (typically via text-indent or clip), so the link has no accessible text. Adding aria-label=\"Instagram\" gives the link a discernible accessible name while keeping the visible icon and text unchanged."
+      }
+    },
+    {
+      "t": 12048,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-21",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-instagram.alt.icon",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\"><span class=\"label\">Instagram</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "glm-5p3",
+            "ms": 3139,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+            },
+            "explanation": "The .label span is visually hidden by the icon font CSS (typically via text-indent or clip), so the link has no accessible text. Adding aria-label=\"Instagram\" gives the link a discernible accessible name while keeping the visible icon and text unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "glm-5p3",
+          "ms": 3139,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+          },
+          "explanation": "The .label span is visually hidden by the icon font CSS (typically via text-indent or clip), so the link has no accessible text. Adding aria-label=\"Instagram\" gives the link a discernible accessible name while keeping the visible icon and text unchanged."
+        }
+      }
+    },
+    {
+      "t": 13462,
+      "type": "final",
+      "metrics": {
+        "before": 24,
+        "fixed": 24,
+        "toReview": 14,
+        "remaining": 0,
+        "rejectedAttempts": 0,
+        "newViolations": 0,
+        "byImpact": {
+          "critical": {
+            "before": 0,
+            "after": 0
+          },
+          "serious": {
+            "before": 23,
+            "after": 0
+          },
+          "moderate": {
+            "before": 1,
+            "after": 0
+          },
+          "minor": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "ms": 13462
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job": {
+        "id": "color-contrast-0",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "label[for=\"name\"]",
+            "html": "<label for=\"name\">Name</label>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1745,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1745,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-1",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "label[for=\"email\"]",
+            "html": "<label for=\"email\">Email</label>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1749,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1749,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-2",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "label[for=\"message\"]",
+            "html": "<label for=\"message\">Message</label>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1742,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1742,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-3",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "input[type=\"submit\"]",
+            "html": "<input type=\"submit\" value=\"Send Message\">",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2028,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2028,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-4",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": ".alt > h3",
+            "html": "<h3>Address</h3>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1776,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1776,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-5",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": ".alt > p",
+            "html": "<p>1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.8 (foreground color: #909498, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#909498",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "normal"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1927,
+          "fix": {
+            "kind": "style",
+            "color": "#6c7074"
+          },
+          "explanation": "set color to #6c7074"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1927,
+        "fix": {
+          "kind": "style",
+          "color": "#6c7074"
+        },
+        "explanation": "set color to #6c7074"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-6",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "section:nth-child(2) > h3",
+            "html": "<h3>Phone</h3>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1627,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1627,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-7",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "section:nth-child(2) > p > a[href=\"#\"]",
+            "html": "<a href=\"#\">(000) 000-0000</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "normal"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1869,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1869,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-8",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "section:nth-child(3) > h3",
+            "html": "<h3>Email</h3>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1764,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1764,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-9",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "section:nth-child(3) > p > a[href=\"#\"]",
+            "html": "<a href=\"#\">info@untitled.tld</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "normal"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1889,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1889,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-10",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "section:nth-child(4) > h3",
+            "html": "<h3>Social</h3>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #717981, background color: #f5f5f5, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#717981",
+              "bgColor": "#f5f5f5",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1518,
+          "fix": {
+            "kind": "style",
+            "color": "#6a7179"
+          },
+          "explanation": "set color to #6a7179"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1518,
+        "fix": {
+          "kind": "style",
+          "color": "#6a7179"
+        },
+        "explanation": "set color to #6a7179"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-11",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "#copyright > ul > li:nth-child(1)",
+            "html": "<li>© Untitled</li>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#565c62",
+              "bgColor": "#1e252d",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1602,
+          "fix": {
+            "kind": "style",
+            "color": "#858c94"
+          },
+          "explanation": "set color to #858c94"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1602,
+        "fix": {
+          "kind": "style",
+          "color": "#858c94"
+        },
+        "explanation": "set color to #858c94"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-12",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "#copyright > ul > li:nth-child(2)",
+            "html": "<li>Design: <a href=\"https://html5up.net\">HTML5 UP</a></li>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#565c62",
+              "bgColor": "#1e252d",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1971,
+          "fix": {
+            "kind": "style",
+            "color": "#858c94"
+          },
+          "explanation": "set color to #858c94"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1971,
+        "fix": {
+          "kind": "style",
+          "color": "#858c94"
+        },
+        "explanation": "set color to #858c94"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-13",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "a[href$=\"html5up.net\"]",
+            "html": "<a href=\"https://html5up.net\">HTML5 UP</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.28 (foreground color: #565c62, background color: #1e252d, font size: 8.8pt (11.7333px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#565c62",
+              "bgColor": "#1e252d",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.8pt (11.7333px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1831,
+          "fix": {
+            "kind": "style",
+            "color": "#858c94"
+          },
+          "explanation": "set color to #858c94"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1831,
+        "fix": {
+          "kind": "style",
+          "color": "#858c94"
+        },
+        "explanation": "set color to #858c94"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "html-has-lang-14",
+        "ruleId": "html-has-lang",
+        "nodes": [
+          {
+            "ruleId": "html-has-lang",
+            "impact": "serious",
+            "description": "Ensure every HTML document has a lang attribute",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "target": "html",
+            "html": "<html>",
+            "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2309,
+          "fix": {
+            "kind": "html",
+            "html": "<html lang=\"en\">"
+          },
+          "explanation": "Added lang=\"en\" to the <html> element. The page's visible text (title, navigation, headings, and body copy) is in English, so \"en\" is the appropriate language value."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2309,
+        "fix": {
+          "kind": "html",
+          "html": "<html lang=\"en\">"
+        },
+        "explanation": "Added lang=\"en\" to the <html> element. The page's visible text (title, navigation, headings, and body copy) is in English, so \"en\" is the appropriate language value."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-15",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": "#nav > .icons > li:nth-child(1) > .fa-twitter.icon.brands",
+            "html": "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2518,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+          },
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides with display:none, so it is removed from the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" gives the link an accessible name while leaving the visible icon and markup unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2518,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+        },
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the stylesheet hides with display:none, so it is removed from the accessibility tree and the link has no discernible name. Adding aria-label=\"Twitter\" gives the link an accessible name while leaving the visible icon and markup unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-16",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": "#nav > .icons > li:nth-child(2) > .fa-facebook-f.icon.brands",
+            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2440,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the theme's CSS (display: none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while leaving the visible icon and markup unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2440,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the theme's CSS (display: none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"Facebook\" gives the link a discernible name for screen readers while leaving the visible icon and markup unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-17",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": "#nav > .icons > li:nth-child(3) > .fa-instagram.icon.brands",
+            "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2614,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the icon font stylesheet (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name that matches the visible icon's meaning, while leaving the existing markup and text untouched."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2614,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the icon font stylesheet (display: none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Instagram\" gives the link a discernible name that matches the visible icon's meaning, while leaving the existing markup and text untouched."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-18",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": "#nav > .icons > li:nth-child(4) > .fa-github.icon.brands",
+            "html": "<a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2561,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+          },
+          "explanation": "The link's only text is inside a <span class=\"label\"> that the icon CSS hides from the accessibility tree, so the link has no discernible name. Adding aria-label=\"GitHub\" gives the link an accessible name while leaving the visible markup and text unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2561,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+        },
+        "explanation": "The link's only text is inside a <span class=\"label\"> that the icon CSS hides from the accessibility tree, so the link has no discernible name. Adding aria-label=\"GitHub\" gives the link an accessible name while leaving the visible markup and text unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-19",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-twitter.alt.icon",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\"><span class=\"label\">Twitter</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2352,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible markup and text untouched."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2352,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display:none), so it contributes no accessible name and the link is announced as an empty link. Adding aria-label=\"Twitter\" gives the link a discernible name while leaving the visible markup and text untouched."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-20",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-facebook-f.alt.icon",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2194,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet visually hides (typically display:none/overflow clipping), so it is not exposed to screen readers and the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible text and markup unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2194,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet visually hides (typically display:none/overflow clipping), so it is not exposed to screen readers and the link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible text and markup unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-21",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-instagram.alt.icon",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\"><span class=\"label\">Instagram</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "glm-5p3",
+          "ms": 3139,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+          },
+          "explanation": "The .label span is visually hidden by the icon font CSS (typically via text-indent or clip), so the link has no accessible text. Adding aria-label=\"Instagram\" gives the link a discernible accessible name while keeping the visible icon and text unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "glm-5p3",
+        "ms": 3139,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+        },
+        "explanation": "The .label span is visually hidden by the icon font CSS (typically via text-indent or clip), so the link has no accessible text. Adding aria-label=\"Instagram\" gives the link a discernible accessible name while keeping the visible icon and text unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-22",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-github.alt.icon",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-github\"><span class=\"label\">GitHub</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2341,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (typically display:none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" to the anchor provides a discernible name for screen readers while leaving the visible content and markup structure unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2341,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\">GitHub</span> is visually hidden by the template's CSS (typically display:none), so it contributes no accessible name and the icon-only link fails link-name. Adding aria-label=\"GitHub\" to the anchor provides a discernible name for screen readers while leaving the visible content and markup structure unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "meta-viewport-23",
+        "ruleId": "meta-viewport",
+        "nodes": [
+          {
+            "ruleId": "meta-viewport",
+            "impact": "moderate",
+            "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+            "target": "meta[name=\"viewport\"]",
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+            "failureSummary": "Fix any of the following:\n  user-scalable=no on <meta> tag disables zooming on mobile devices"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1270,
+          "fix": {
+            "kind": "html",
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          },
+          "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1270,
+        "fix": {
+          "kind": "html",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        },
+        "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+      }
+    }
+  ],
+  "metrics": {
+    "before": 24,
+    "fixed": 24,
+    "toReview": 14,
+    "remaining": 0,
+    "rejectedAttempts": 0,
+    "newViolations": 0,
+    "byImpact": {
+      "critical": {
+        "before": 0,
+        "after": 0
+      },
+      "serious": {
+        "before": 23,
+        "after": 0
+      },
+      "moderate": {
+        "before": 1,
+        "after": 0
+      },
+      "minor": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "ms": 13462
+  },
+  "beforeHtml": "<!DOCTYPE html><html><head><base href=\"https://ramah-demo-site.vercel.app/generic.html\">\n\t\t<title>Generic Page - Massively by HTML5 UP</title>\n\t\t<meta charset=\"utf-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">\n\t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\">\n\t\t<noscript><link rel=\"stylesheet\" href=\"assets/css/noscript.css\" /></noscript>\n\t</head>\n\t<body class=\"\">\n\n\t\t<!-- Wrapper -->\n\t\t\t<div id=\"wrapper\">\n\n\t\t\t\t<!-- Header -->\n\t\t\t\t\t<header id=\"header\">\n\t\t\t\t\t\t<a href=\"index.html\" class=\"logo\">Massively</a>\n\t\t\t\t\t</header>\n\n\t\t\t\t<!-- Nav -->\n\t\t\t\t\t<nav id=\"nav\">\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t<ul class=\"links\">\n\t\t\t\t\t\t\t<li><a href=\"index.html\">This is Massively</a></li>\n\t\t\t\t\t\t\t<li class=\"active\"><a href=\"generic.html\">Generic Page</a></li>\n\t\t\t\t\t\t\t<li><a href=\"elements.html\">Elements Reference</a></li>\n\t\t\t\t\t\t</ul><ul class=\"icons\">\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t</ul></nav>\n\n\t\t\t\t<!-- Main -->\n\t\t\t\t\t<div id=\"main\">\n\n\t\t\t\t\t\t<!-- Post -->\n\t\t\t\t\t\t\t<section class=\"post\">\n\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t<span class=\"date\">April 25, 2017</span>\n\t\t\t\t\t\t\t\t\t<h1>This is a<br>\n\t\t\t\t\t\t\t\t\tGeneric Page</h1>\n\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br>\n\t\t\t\t\t\t\t\t\tfacilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br>\n\t\t\t\t\t\t\t\t\tamet nullam sed etiam veroeros.</p>\n\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t<div class=\"image main\"><img src=\"images/pic01.jpg\" alt=\"\"></div>\n\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis. Praesent rutrum sem diam, vitae egestas enim auctor sit amet. Pellentesque leo mauris, consectetur id ipsum sit amet, fergiat. Pellentesque in mi eu massa lacinia malesuada et a elit. Donec urna ex, lacinia in purus ac, pretium pulvinar mauris. Nunc lorem mauris, fringilla in aliquam at, euismod in lectus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Curabitur sapien risus, commodo eget turpis at, elementum convallis enim turpis, lorem ipsum dolor sit amet nullam.</p>\n\t\t\t\t\t\t\t\t<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis dapibus rutrum facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Etiam tristique libero eu nibh porttitor fermentum. Nullam venenatis erat id vehicula viverra. Nunc ultrices eros ut ultricies condimentum. Mauris risus lacus, blandit sit amet venenatis non, bibendum vitae dolor. Nunc lorem mauris, fringilla in aliquam at, euismod in lectus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. In non lorem sit amet elit placerat maximus. Pellentesque aliquam maximus risus. Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis. Praesent rutrum sem diam, vitae egestas enim auctor sit amet. Pellentesque leo mauris, consectetur id ipsum.</p>\n\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Footer -->\n\t\t\t\t\t<footer id=\"footer\">\n\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t<form method=\"post\" action=\"#\">\n\t\t\t\t\t\t\t\t<div class=\"fields\">\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"name\">Name</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"name\" id=\"name\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"email\">Email</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"email\" id=\"email\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"message\">Message</label>\n\t\t\t\t\t\t\t\t\t\t<textarea name=\"message\" id=\"message\" rows=\"3\"></textarea>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t<li><input type=\"submit\" value=\"Send Message\"></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</form>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t\t<section class=\"split contact\">\n\t\t\t\t\t\t\t<section class=\"alt\">\n\t\t\t\t\t\t\t\t<h3>Address</h3>\n\t\t\t\t\t\t\t\t<p>1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3>Phone</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\">(000) 000-0000</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3>Email</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\">info@untitled.tld</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3>Social</h3>\n\t\t\t\t\t\t\t\t<ul class=\"icons alt\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-facebook-f\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-github\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t</footer>\n\n\t\t\t\t<!-- Copyright -->\n\t\t\t\t\t<div id=\"copyright\">\n\t\t\t\t\t\t<ul><li>© Untitled</li><li>Design: <a href=\"https://html5up.net\">HTML5 UP</a></li></ul>\n\t\t\t\t\t</div>\n\n\t\t\t<div class=\"bg fixed\" style=\"transform: none;\"></div><a href=\"#navPanel\" id=\"navPanelToggle\" class=\"alt\">Menu</a></div>\n\n\t\t<!-- Scripts -->\n\t\t\t<script src=\"assets/js/jquery.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrollex.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrolly.min.js\"></script>\n\t\t\t<script src=\"assets/js/browser.min.js\"></script>\n\t\t\t<script src=\"assets/js/breakpoints.min.js\"></script>\n\t\t\t<script src=\"assets/js/util.js\"></script>\n\t\t\t<script src=\"assets/js/main.js\"></script><div id=\"navPanel\"><nav></nav><a href=\"#navPanel\" class=\"close\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);\"></a></div>\n\n\t\n</body></html>",
+  "afterHtml": "<!DOCTYPE html><html lang=\"en\"><head><base href=\"https://ramah-demo-site.vercel.app/generic.html\">\n\t\t<title>Generic Page - Massively by HTML5 UP</title>\n\t\t<meta charset=\"utf-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\">\n\t\t<noscript><link rel=\"stylesheet\" href=\"assets/css/noscript.css\" /></noscript>\n\t</head>\n\t<body class=\"\">\n\n\t\t<!-- Wrapper -->\n\t\t\t<div id=\"wrapper\">\n\n\t\t\t\t<!-- Header -->\n\t\t\t\t\t<header id=\"header\">\n\t\t\t\t\t\t<a href=\"index.html\" class=\"logo\">Massively</a>\n\t\t\t\t\t</header>\n\n\t\t\t\t<!-- Nav -->\n\t\t\t\t\t<nav id=\"nav\">\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t<ul class=\"links\">\n\t\t\t\t\t\t\t<li><a href=\"index.html\">This is Massively</a></li>\n\t\t\t\t\t\t\t<li class=\"active\"><a href=\"generic.html\">Generic Page</a></li>\n\t\t\t\t\t\t\t<li><a href=\"elements.html\">Elements Reference</a></li>\n\t\t\t\t\t\t</ul><ul class=\"icons\">\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t</ul></nav>\n\n\t\t\t\t<!-- Main -->\n\t\t\t\t\t<div id=\"main\">\n\n\t\t\t\t\t\t<!-- Post -->\n\t\t\t\t\t\t\t<section class=\"post\">\n\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t<span class=\"date\">April 25, 2017</span>\n\t\t\t\t\t\t\t\t\t<h1>This is a<br>\n\t\t\t\t\t\t\t\t\tGeneric Page</h1>\n\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br>\n\t\t\t\t\t\t\t\t\tfacilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br>\n\t\t\t\t\t\t\t\t\tamet nullam sed etiam veroeros.</p>\n\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t<div class=\"image main\"><img src=\"images/pic01.jpg\" alt=\"\"></div>\n\t\t\t\t\t\t\t\t<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis. Praesent rutrum sem diam, vitae egestas enim auctor sit amet. Pellentesque leo mauris, consectetur id ipsum sit amet, fergiat. Pellentesque in mi eu massa lacinia malesuada et a elit. Donec urna ex, lacinia in purus ac, pretium pulvinar mauris. Nunc lorem mauris, fringilla in aliquam at, euismod in lectus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Curabitur sapien risus, commodo eget turpis at, elementum convallis enim turpis, lorem ipsum dolor sit amet nullam.</p>\n\t\t\t\t\t\t\t\t<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis dapibus rutrum facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Etiam tristique libero eu nibh porttitor fermentum. Nullam venenatis erat id vehicula viverra. Nunc ultrices eros ut ultricies condimentum. Mauris risus lacus, blandit sit amet venenatis non, bibendum vitae dolor. Nunc lorem mauris, fringilla in aliquam at, euismod in lectus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. In non lorem sit amet elit placerat maximus. Pellentesque aliquam maximus risus. Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis. Praesent rutrum sem diam, vitae egestas enim auctor sit amet. Pellentesque leo mauris, consectetur id ipsum.</p>\n\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Footer -->\n\t\t\t\t\t<footer id=\"footer\">\n\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t<form method=\"post\" action=\"#\">\n\t\t\t\t\t\t\t\t<div class=\"fields\">\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"name\" style=\"color: rgb(106, 113, 121) !important;\">Name</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"name\" id=\"name\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"email\" style=\"color: rgb(106, 113, 121) !important;\">Email</label>\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"email\" id=\"email\">\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t\t\t\t\t<label for=\"message\" style=\"color: rgb(106, 113, 121) !important;\">Message</label>\n\t\t\t\t\t\t\t\t\t\t<textarea name=\"message\" id=\"message\" rows=\"3\"></textarea>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t<li><input type=\"submit\" value=\"Send Message\" style=\"color: rgb(106, 113, 121) !important;\"></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</form>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t\t<section class=\"split contact\">\n\t\t\t\t\t\t\t<section class=\"alt\">\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Address</h3>\n\t\t\t\t\t\t\t\t<p style=\"color: rgb(108, 112, 116) !important;\">1234 Somewhere Road #87257<br>\n\t\t\t\t\t\t\t\tNashville, TN 00000-0000</p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Phone</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\" style=\"color: rgb(106, 113, 121) !important;\">(000) 000-0000</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Email</h3>\n\t\t\t\t\t\t\t\t<p><a href=\"#\" style=\"color: rgb(106, 113, 121) !important;\">info@untitled.tld</a></p>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t<h3 style=\"color: rgb(106, 113, 121) !important;\">Social</h3>\n\t\t\t\t\t\t\t\t<ul class=\"icons alt\">\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands alt fa-github\" aria-label=\"GitHub\"><span class=\"label\">GitHub</span></a></li>\n\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t</section>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t</footer>\n\n\t\t\t\t<!-- Copyright -->\n\t\t\t\t\t<div id=\"copyright\">\n\t\t\t\t\t\t<ul><li style=\"color: rgb(133, 140, 148) !important;\">© Untitled</li><li style=\"color: rgb(133, 140, 148) !important;\">Design: <a href=\"https://html5up.net\" style=\"color: rgb(133, 140, 148) !important;\">HTML5 UP</a></li></ul>\n\t\t\t\t\t</div>\n\n\t\t\t<div class=\"bg fixed\" style=\"transform: none;\"></div><a href=\"#navPanel\" id=\"navPanelToggle\">Menu</a></div>\n\n\t\t<!-- Scripts -->\n\t\t\t<script src=\"assets/js/jquery.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrollex.min.js\"></script>\n\t\t\t<script src=\"assets/js/jquery.scrolly.min.js\"></script>\n\t\t\t<script src=\"assets/js/browser.min.js\"></script>\n\t\t\t<script src=\"assets/js/breakpoints.min.js\"></script>\n\t\t\t<script src=\"assets/js/util.js\"></script>\n\t\t\t<script src=\"assets/js/main.js\"></script><div id=\"navPanel\"><nav></nav><a href=\"#navPanel\" class=\"close\" style=\"-webkit-tap-highlight-color: rgba(0, 0, 0, 0);\"></a></div>\n\n\t\n</body></html>",
+  "usage": {
+    "calls": 9,
+    "cachedCalls": 0,
+    "tokensIn": 4249,
+    "tokensOut": 1675,
+    "byModel": {
+      "deepseek-v4p1-flash-1214-ultrafast": {
+        "calls": 8,
+        "tokensIn": 3865,
+        "tokensOut": 1546
+      },
+      "glm-5p3": {
+        "calls": 1,
+        "tokensIn": 384,
+        "tokensOut": 129
+      }
+    }
+  },
+  "keyboard": {
+    "before": {
+      "stops": 19,
+      "unnamed": 8,
+      "unnamedExamples": [
+        "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+        "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+        "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+        "<a href=\"#\" class=\"icon brands fa-github\"><span class=\"label\">GitHub</span></a>",
+        "<a href=\"#\" class=\"icon brands alt fa-twitter\"><span class=\"label\">Twitter</span></a>"
+      ]
+    },
+    "after": {
+      "stops": 19,
+      "unnamed": 0,
+      "unnamedExamples": []
+    }
+  }
+}

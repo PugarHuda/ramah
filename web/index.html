@@ -70,6 +70,8 @@
   .tabs button { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: 0; padding: 7px 14px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 14px; }
   :focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .receipt { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .receipt b { color: var(--text); }
   .tabs button.active { color: var(--text); background: var(--panel-2); border-color: var(--line); }
   .pane { flex: 1; min-height: 0; display: none; background: #fff; }
   .pane.active { display: block; }
@@ -102,6 +104,7 @@
     <span>moderate <b id="impact-moderate">–</b></span>
     <span>minor <b id="impact-minor">–</b></span>
   </div>
+  <p class="receipt" id="receipt" hidden></p>
 </header>
 <main>
   <section id="jobs"><div class="empty" id="jobs-empty">Waiting for scan…</div></section>
@@ -278,8 +281,24 @@
     }
   }
 
+  function setReceipt(r) {
+    const parts = [];
+    if (r.usage) {
+      const models = Object.entries(r.usage.byModel || {}).filter(([, m]) => m.calls > 0)
+        .map(([k, m]) => esc(k.replace(/^accounts\/fireworks\/models\//, '')) + ' ×' + m.calls).join(', ');
+      parts.push('LLM <b>' + r.usage.calls + '</b> calls' + (r.usage.cachedCalls ? ' (+' + r.usage.cachedCalls + ' cached)' : '') +
+        ' · <b>' + (r.usage.tokensIn + r.usage.tokensOut).toLocaleString('en-US') + '</b> tokens' + (models ? ' · ' + models : ''));
+    }
+    if (r.keyboard) {
+      parts.push('keyboard: unnamed tab stops <b>' + r.keyboard.before.unnamed + ' → ' + r.keyboard.after.unnamed + '</b> of ' + r.keyboard.before.stops);
+    }
+    $('receipt').innerHTML = parts.join(' &nbsp;|&nbsp; ');
+    $('receipt').hidden = parts.length === 0;
+  }
+
   function setRunData(r) {
     run = r;
+    setReceipt(r);
     if (r.target) $('target').textContent = r.target;
     // Only ordering here: job state comes from replayed/streamed events so attempts are not duplicated.
     r.jobs.forEach((j, i) => jobIndex.set(j.job.id, i));

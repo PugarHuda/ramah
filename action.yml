@@ -22,6 +22,12 @@ inputs:
   fireworks-api-key:
     description: Fireworks API key (not needed with dry-run).
     default: ''
+  comment:
+    description: On pull_request events, post the summary as a PR comment.
+    default: 'true'
+  github-token:
+    description: Token used to comment on the PR.
+    default: ${{ github.token }}
 runs:
   using: composite
   steps:
@@ -42,6 +48,9 @@ runs:
         INPUT_DRY_RUN: ${{ inputs.dry-run }}
         INPUT_ARGS: ${{ inputs.args }}
         ACTION_PATH: ${{ github.action_path }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
       run: |
         set -euo pipefail
         case "$INPUT_FAIL_ON" in minor|moderate|serious|critical) ;; *) echo "fail-on must be minor|moderate|serious|critical" >&2; exit 2 ;; esac
@@ -52,10 +61,24 @@ runs:
         if [ "$INPUT_DRY_RUN" = "true" ]; then flags+=(--dry-run); fi
         read -ra extra <<< "$INPUT_ARGS"
         cd "$ACTION_PATH"
-        node --import tsx src/cli.ts "$target" "${flags[@]}" "${extra[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+        summary="$RUNNER_TEMP/ramah-summary.md"
+        mkdir -p reports
+        set +e
+        node --import tsx src/cli.ts "$target" "${flags[@]}" --summary-md "$summary" --report reports/ramah-report.html "${extra[@]}"
+        code=$?
+        set -e
+        if [ -f "$summary" ]; then
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$PR_NUMBER" ] && [ "$INPUT_COMMENT" = "true" ]; then
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$summary" || echo "could not comment on PR #$PR_NUMBER"
+          fi
+        fi
+        exit $code
     - if: always() && inputs.dry-run != 'true'
       uses: actions/upload-artifact@v4
       with:
         name: ramah-runs
-        path: ${{ github.action_path }}/runs/*.json
+        path: |
+          ${{ github.action_path }}/runs/*.json
+          ${{ github.action_path }}/reports/ramah-report.html
         if-no-files-found: ignore

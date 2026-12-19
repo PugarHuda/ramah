@@ -2,6 +2,8 @@
 
 # Ramah
 
+[![ci](https://github.com/PugarHuda/ramah/actions/workflows/ci.yml/badge.svg)](https://github.com/PugarHuda/ramah/actions/workflows/ci.yml) · dashboard and client report: **0 axe violations, keyboard-tested in CI** ([test](test/a11y-self.test.ts))
+
 **Ramah** ("friendly" in Indonesian) fixes website accessibility instead of just reporting it. axe-core finds WCAG A/AA violations, agents on Fireworks Nexus write patches in parallel, and **every patch is re-scanned before it counts**. A deterministic guard rejects patches that game the scanner.
 
 ![Ramah dashboard replay on the Massively demo site: 31 → 1 violating nodes, 30 fixed (14 to review), 1 needs human with the model's reason and receipt](docs/screenshot.png)
@@ -19,6 +21,7 @@ Ramah is built for the freelancers and small agencies who maintain those sites. 
 See [JUDGE.md](JUDGE.md): a replay that needs no API key, an example PR, and the measured results.
 
 - Replay site (static, no API key): https://ramah-replay.vercel.app
+- Client report from a real 3-page run (what an agency hands its client): https://ramah-replay.vercel.app/report.html
 - Example PR opened by repo mode on the demo site fork: https://github.com/PugarHuda/ramah-demo-site/pull/1
 
 ## Quickstart
@@ -41,6 +44,9 @@ npm start -- https://ramah-demo-site.vercel.app/
 | `--only <rule,rule>` | fix and count only these axe rules; fixes are still checked against every rule |
 | `--vision` | attach a screenshot of the element to alt-text jobs (and links that wrap an image); falls back to text if the routed model refuses images |
 | `--cache` | reuse identical LLM answers from `.ramah/cache`; receipts say `(cached)` |
+| `--mobile` | scan, fix and verify at a phone viewport (390×844, touch) |
+| `--report <file.html>` | standalone, accessible HTML report for the site owner |
+| `--summary-md <file>` | Markdown summary (the GitHub Action posts it as a PR comment) |
 | `--max-jobs <n>`, `--concurrency <n>`, `--model <id>` | job cap (default 60), parallel agents (default 5), model (default `accounts/fireworks/routers/auto`) |
 
 ```bash
@@ -61,7 +67,7 @@ npx tsx src/cli.ts https://ramah-demo-site.vercel.app/ --dry-run --crawl 4
     fireworks-api-key: ${{ secrets.FIREWORKS_API_KEY }}
 ```
 
-Set `dry-run: 'true'` for a scan-only gate without a key. The fixed `run.json` files are uploaded as the `ramah-runs` artifact and the summary line goes to the job summary. Ramah's own [CI](.github/workflows/ci.yml) runs the tests and gates its replay site with this action.
+Set `dry-run: 'true'` for a scan-only gate without a key. On pull requests the action posts a summary comment (before → after per page, unnamed tab stops, what needs a human, which model wrote each fix); the `run.json` files and the HTML report are uploaded as the `ramah-runs` artifact. Ramah's own [CI](.github/workflows/ci.yml) runs the tests and gates its replay site with this action.
 
 Repo mode works on static HTML sites only. It edits the files, re-verifies them, commits to `ramah/fixes-<date>` and writes `ramah.patch`. With `--pr`, it also opens a pull request (this needs push rights; Ramah never forks):
 
@@ -121,6 +127,28 @@ ramah <url>  ──►  Playwright + axe-core (WCAG A/AA tags)  ──►  basel
 
 ## Measured results
 
+### v1.1, with `--vision` (current)
+
+Measured — not estimated · 2026-12-19 · model `accounts/fireworks/routers/auto` · full output in [results-v11.md](results-v11.md), evidence `runs/*-v11.json`
+
+| page | before | after | fixed | to review | needs human | rejected attempts | new | time (s) | LLM calls | tokens in / out |
+|---|---|---|---|---|---|---|---|---|---|---|
+| massively | 31 | 1 | 30 | 14 | 1 | 0 | 0 | 36.2 | 16 | 9895 / 6278 |
+| editorial | 34 | 3 | 31 | 18 | 3 | 0 | 0 | 14.9 | 15 | 9496 / 5973 |
+| story | 32 | 8 | 24 | 0 | 8 | 3 | 0 | 57.0 | 27 | 16241 / 11617 |
+| resume | 16 | 0 | 16 | 12 | 0 | 0 | 0 | 10.4 | 1 | 1772 / 1016 |
+| w3c-bad-survey | 44 | 17 | 27 | 10 | 17 | 35 | 0 | 32.9 | 57 | 41760 / 21116 |
+| real-site-1 | 333 | 264 | 70 | 66 | 263 | 0 | 1 | 100.9 | 0 | 0 / 0 |
+| **Total** | **490** | **293** | **198** | **120** | **292** | **38** | **1** | **252.2** | **116** | **79164 / 46000** |
+
+Compared with v1.0 below: **198 fixed instead of 188**, 293 left instead of 302. 106 of the accepted fixes needed no model at all (contrast, viewport, title, names read off the element); 29 were written by a model **looking at a screenshot** of the image (`+vision` receipts: 23 `deepseek-v4p1-flash-1214-ultrafast`, 6 `kimi-k3p1-pro-ultrafast`). The whole 6-page set cost 116 LLM calls and about 125k tokens.
+
+Honest notes: real-site-1 got **1 new violation** after the merge (the only one in either run) and made 0 LLM calls, because contrast jobs are now one per colour pair and its 60-job cap filled with contrast fixes. w3c-bad-survey has more rejected attempts (35): the guard keeps refusing patches that carry its legacy inline handlers.
+
+**Beyond axe: the keyboard walk.** Every run now tabs through the page before and after the fixes and records stops with no accessible name (what a screen reader announces as just "link"). On the 3 demo pages (`--crawl 3 --vision`, evidence `runs/demo-site-v11-*.json`): **unnamed tab stops 44 → 4 of 131**, and all 131 stops are still there after the fixes; axe count **92 → 4**. [Client report for that run](https://ramah-replay.vercel.app/report.html).
+
+### v1.0 (first submission build)
+
 Measured — not estimated · 2026-12-19 · model `accounts/fireworks/routers/auto`
 
 | page | before | after | fixed | to review | needs human | rejected attempts | new | time (s) |
@@ -151,7 +179,8 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - Contrast fixes are rejected and marked "needs human" when the element's colours come from opacity or blending that a plain colour change cannot fix (both Story template contrast nodes in the test set).
 - Patches that keep an inline handler or `<script>` (common on legacy pages) are rejected by the script check and marked "needs human".
 - Ramah checks a single viewport. Pages behind a login are not supported. iframe and shadow-DOM targets are skipped.
-- `--crawl` follows links from the start page only (one level), and the live dashboard streams the first page; the other pages are in their `run.json` files.
+- `--crawl` follows same-origin links breadth first; the live dashboard streams the first page, the other pages are in their `run.json` files and the report.
+- The keyboard walk approximates the accessible name (aria-labelledby, aria-label, label, text, image alt, title); it is a check of what a user lands on, not a screen-reader test.
 - Each run is capped at 60 fix jobs, so very large pages keep a remainder (real-site-1 has 333 baseline nodes, so most stay unfixed by design).
 
 ## Roadmap (not built yet)
@@ -161,9 +190,11 @@ Ordered by value for the freelancers and agencies Ramah is for:
 1. Framework sources in repo mode (map a DOM fix back to JSX/Vue/PHP templates).
 2. Accept/reject per fix in the dashboard before the PR is opened.
 3. Contrast fixes for translucent text (adjust opacity or background, not only `color`).
-4. Second viewport (mobile) in verification.
+4. Verify desktop and mobile in the same run (today `--mobile` switches the whole run to a phone viewport).
 5. A labelled ground-truth set to report precision/recall of the fixes, not only "the violation is gone".
 6. A scheduled bot that re-checks a site weekly and opens a PR when something regresses.
+7. Multi-page dashboard (today the live dashboard streams the first crawled page; the report covers all of them).
+8. Faster verification (reuse browser contexts) so cached re-runs are fast, not only cheap.
 
 ## Credits
 
