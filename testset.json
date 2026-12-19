@@ -1,0 +1,8 @@
+[
+  { "name": "massively", "url": "https://ramah-demo-site.vercel.app/", "license": "CC BY 3.0", "attribution": "Massively by HTML5 UP (html5up.net, @ajlkn)", "demo": true },
+  { "name": "editorial", "url": "https://html5up.net/uploads/demos/editorial/", "license": "CC BY 3.0", "attribution": "Editorial by HTML5 UP (html5up.net, @ajlkn)" },
+  { "name": "story", "url": "https://html5up.net/uploads/demos/story/", "license": "CC BY 3.0", "attribution": "Story by HTML5 UP (html5up.net, @ajlkn)" },
+  { "name": "resume", "url": "https://startbootstrap.github.io/startbootstrap-resume/", "license": "MIT", "attribution": "Start Bootstrap Resume (startbootstrap.com)" },
+  { "name": "w3c-bad-survey", "url": "https://www.w3.org/WAI/demos/bad/before/survey.html", "license": "W3C WAI demo, scanned only", "attribution": "W3C WAI Before and After Demonstration (BAD)" },
+  { "name": "real-site-1", "url": "https://www.arngren.net/", "license": "public site, scanned only, anonymized in README", "attribution": "anonymized" }
+]

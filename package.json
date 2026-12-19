@@ -7,7 +7,9 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env --import tsx src/cli.ts",
     "test": "node --env-file-if-exists=.env --import tsx --test \"test/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "measure": "node --env-file-if-exists=.env --import tsx scripts/measure.ts",
+    "pages": "node --import tsx scripts/pages.ts"
   },
   "license": "MIT",
   "dependencies": {
