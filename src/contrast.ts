@@ -2,7 +2,8 @@ type Rgb = [number, number, number];
 
 function parseHex(color: string): Rgb {
   let h = color.trim().replace(/^#/, '').toLowerCase();
-  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  if (h.length === 3 || h.length === 4) h = h.slice(0, 3).split('').map((c) => c + c).join('');
+  if (h.length === 8) h = h.slice(0, 6);
   if (!/^[0-9a-f]{6}$/.test(h)) throw new Error(`unsupported color: ${color}`);
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }

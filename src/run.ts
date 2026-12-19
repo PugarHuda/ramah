@@ -1,0 +1,480 @@
+import { chromium, type Browser, type Page } from 'playwright';
+import { scanPage, nodeKey } from './scan.ts';
+import { groupJobs } from './group.ts';
+import { nearestPassingColor, parseRatio } from './contrast.ts';
+import { buildFixMessages, parseProposal, type Llm } from './llm.ts';
+import { applyFix, collectFacts, nodeContext, stripMarks } from './apply.ts';
+import { guard, scriptCheck, type Facts } from './guard.ts';
+import {
+  REVIEW_RULES,
+  type AppliedFix,
+  type Attempt,
+  type Impact,
+  type Job,
+  type JobResult,
+  type Metrics,
+  type RunEvent,
+  type RunJson,
+  type ViolationNode,
+} from './types.ts';
+
+export interface RunOptions {
+  url: string;
+  llm: Llm;
+  concurrency?: number; // default 5
+  maxJobs?: number; // default 60
+  maxRetries?: number; // default 2
+  onEvent?: (e: RunEvent) => void;
+}
+
+type DistributiveOmit<T, K extends PropertyKey> = T extends any ? Omit<T, K> : never;
+type EventInput = DistributiveOmit<RunEvent, 't'>;
+
+export async function pool<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const workerCount = Math.max(1, Math.min(n, items.length));
+  const workers = Array.from({ length: workerCount }, async () => {
+    for (;;) {
+      const i = next++;
+      if (i >= items.length) return;
+      results[i] = await fn(items[i]);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
+function countRules(nodes: ViolationNode[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const n of nodes) m.set(n.ruleId, (m.get(n.ruleId) ?? 0) + 1);
+  return m;
+}
+
+function injectBase(html: string, url: string): string {
+  const tag = `<base href="${url.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">`;
+  if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => m + tag);
+  if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, (m) => `${m}<head>${tag}</head>`);
+  return tag + html;
+}
+
+async function withPage<T>(browser: Browser, url: string, fn: (page: Page) => Promise<T>): Promise<T> {
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+    return await fn(page);
+  } finally {
+    await ctx.close();
+  }
+}
+
+export function computeMetrics(
+  baseline: ViolationNode[],
+  final: ViolationNode[],
+  jobs: JobResult[],
+  ms: number,
+): Metrics {
+  const baselineKeys = baseline.map(nodeKey);
+  const baselineSet = new Set(baselineKeys);
+  const finalKeys = final.map(nodeKey);
+  const finalSet = new Set(finalKeys);
+  const before = baseline.length;
+  const remaining = baselineKeys.filter((k) => finalSet.has(k)).length;
+  const fixed = before - remaining;
+  const toReview = baseline.filter(
+    (n) => !finalSet.has(nodeKey(n)) && REVIEW_RULES.includes(n.ruleId),
+  ).length;
+  const newViolations = finalKeys.filter((k) => !baselineSet.has(k)).length;
+  const rejectedAttempts = jobs.reduce(
+    (sum, j) => sum + j.attempts.filter((a) => a.rejected).length,
+    0,
+  );
+  const impacts: Impact[] = ['critical', 'serious', 'moderate', 'minor'];
+  const byImpact = {} as Record<Impact, { before: number; after: number }>;
+  for (const i of impacts) {
+    byImpact[i] = {
+      before: baseline.filter((n) => n.impact === i).length,
+      after: final.filter((n) => n.impact === i).length,
+    };
+  }
+  return { before, fixed, toReview, remaining, rejectedAttempts, newViolations, byImpact, ms };
+}
+
+export async function runUrl(opts: RunOptions): Promise<RunJson> {
+  const {
+    url,
+    llm,
+    concurrency = 5,
+    maxJobs = 60,
+    maxRetries = 2,
+    onEvent,
+  } = opts;
+  const startedAt = new Date().toISOString();
+  const t0 = Date.now();
+  const events: RunEvent[] = [];
+  const emit = (e: EventInput) => {
+    // Clone so later status mutations (downgrade / greedy merge) don't rewrite already-emitted events.
+    const ev = structuredClone({ t: Date.now() - t0, ...e }) as RunEvent;
+    events.push(ev);
+    onEvent?.(ev);
+  };
+
+  const browser = await chromium.launch();
+  try {
+    let baselineNodes: ViolationNode[] = [];
+    let beforeHtml = '';
+    let jobs: Job[] = [];
+    let immediate: JobResult[] = [];
+    const factsBefore = new Map<string, Facts[]>();
+    const contexts = new Map<string, string>();
+
+    const ctx = await browser.newContext();
+    try {
+      const page = await ctx.newPage();
+      await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+      baselineNodes = await scanPage(page);
+      beforeHtml = injectBase(await page.content(), url);
+      emit({ type: 'scan', target: url, nodes: baselineNodes });
+
+      const grouped = groupJobs(baselineNodes, maxJobs);
+      jobs = grouped.jobs;
+      let k = 0;
+      for (const n of grouped.unsupported) {
+        const r: JobResult = {
+          job: { id: `unsupported-${k++}`, ruleId: n.ruleId, nodes: [n] },
+          status: 'needs_human',
+          attempts: [],
+          reason: n.unsupported,
+        };
+        immediate.push(r);
+        emit({ type: 'done', result: r });
+      }
+      k = 0;
+      for (const n of grouped.overLimit) {
+        const r: JobResult = {
+          job: { id: `overlimit-${k++}`, ruleId: n.ruleId, nodes: [n] },
+          status: 'needs_human',
+          attempts: [],
+          reason: 'over job limit (--max-jobs)',
+        };
+        immediate.push(r);
+        emit({ type: 'done', result: r });
+      }
+
+      for (const job of jobs) {
+        const list: Facts[] = [];
+        for (const n of job.nodes) list.push(await collectFacts(page, n.target));
+        factsBefore.set(job.id, list);
+        contexts.set(job.id, await nodeContext(page, job.nodes[0].target));
+      }
+    } finally {
+      await ctx.close();
+    }
+
+    const baselineCounts = countRules(baselineNodes);
+
+    const verify = async (
+      job: Job,
+      fix: AppliedFix,
+      beforeFacts: Facts[],
+    ): Promise<{ ok: true } | { ok: false; reason: string }> => {
+      return withPage(browser, url, async (page) => {
+        for (let i = 0; i < job.nodes.length; i++) {
+          const ok = await applyFix(page, job.nodes[i].target, fix, `${job.id}-${i}`);
+          if (!ok) return { ok: false, reason: 'target not found' };
+        }
+        for (let i = 0; i < job.nodes.length; i++) {
+          const after = await collectFacts(page, job.nodes[i].target);
+          const reason = guard(beforeFacts[i], after);
+          if (reason) return { ok: false, reason };
+        }
+        const scan = await scanPage(page);
+        const counts = countRules(scan);
+        const base = baselineCounts.get(job.ruleId) ?? 0;
+        const now = counts.get(job.ruleId) ?? 0;
+        if (base - now < job.nodes.length) {
+          return { ok: false, reason: `rule ${job.ruleId} still failing` };
+        }
+        const risen: string[] = [];
+        for (const [r, c] of counts) if (c > (baselineCounts.get(r) ?? 0)) risen.push(r);
+        if (risen.length) return { ok: false, reason: `introduced new violations: ${risen.join(', ')}` };
+        return { ok: true };
+      });
+    };
+
+    const tryVerify = async (
+      job: Job,
+      fix: AppliedFix,
+      beforeFacts: Facts[],
+    ): Promise<{ ok: true } | { ok: false; reason: string }> => {
+      try {
+        return await verify(job, fix, beforeFacts);
+      } catch (e) {
+        return { ok: false, reason: `verify error: ${(e as Error).message}` };
+      }
+    };
+
+    const processJob = async (job: Job): Promise<JobResult> => {
+      emit({ type: 'working', jobId: job.id });
+      const attempts: Attempt[] = [];
+      const feedback: string[] = [];
+      const beforeFacts = factsBefore.get(job.id) ?? [];
+      const ctxText = contexts.get(job.id) ?? '';
+
+      const finish = (result: JobResult): JobResult => {
+        emit({ type: 'done', result });
+        return result;
+      };
+
+      if (job.ruleId === 'color-contrast') {
+        const d = job.nodes[0].data;
+        if (!d?.fgColor || !d?.bgColor || !d?.expectedContrastRatio) {
+          return finish({ job, status: 'needs_human', attempts, reason: 'color-contrast data missing' });
+        }
+        const start = Date.now();
+        let fix: AppliedFix;
+        try {
+          fix = {
+            kind: 'style',
+            color: nearestPassingColor(d.fgColor, d.bgColor, parseRatio(d.expectedContrastRatio)),
+          };
+        } catch (e) {
+          return finish({
+            job,
+            status: 'needs_human',
+            attempts,
+            reason: `contrast computation failed: ${(e as Error).message}`,
+          });
+        }
+        const v = await tryVerify(job, fix, beforeFacts);
+        const attempt: Attempt = {
+          n: 1,
+          model: 'deterministic',
+          ms: Date.now() - start,
+          fix,
+          explanation: `set color to ${fix.color}`,
+        };
+        if (!v.ok) attempt.rejected = v.reason;
+        attempts.push(attempt);
+        emit({ type: 'attempt', jobId: job.id, attempt });
+        if (v.ok) {
+          return finish({
+            job,
+            status: 'review',
+            attempts,
+            accepted: attempt,
+            reviewLabel: 'brand color changed: review',
+          });
+        }
+        return finish({ job, status: 'needs_human', attempts, reason: 'all attempts rejected' });
+      }
+
+      const maxAttempts = 1 + maxRetries;
+      for (let n = 1; n <= maxAttempts; n++) {
+        const start = Date.now();
+        let text = '';
+        let model = 'unknown';
+        try {
+          const res = await llm(buildFixMessages(job, ctxText, feedback));
+          text = res.text;
+          model = res.model || 'unknown';
+        } catch (e) {
+          const attempt: Attempt = {
+            n,
+            model,
+            ms: Date.now() - start,
+            rejected: `invalid response: ${(e as Error).message}`,
+          };
+          attempts.push(attempt);
+          emit({ type: 'attempt', jobId: job.id, attempt });
+          feedback.push(attempt.rejected!);
+          continue;
+        }
+
+        let prop;
+        try {
+          prop = parseProposal(text);
+        } catch (e) {
+          const attempt: Attempt = {
+            n,
+            model,
+            ms: Date.now() - start,
+            rejected: `invalid response: ${(e as Error).message}`,
+          };
+          attempts.push(attempt);
+          emit({ type: 'attempt', jobId: job.id, attempt });
+          feedback.push(attempt.rejected!);
+          continue;
+        }
+
+        if (prop.needs_human_reason) {
+          const attempt: Attempt = { n, model, ms: Date.now() - start, explanation: prop.explanation };
+          attempts.push(attempt);
+          emit({ type: 'attempt', jobId: job.id, attempt });
+          return finish({ job, status: 'needs_human', attempts, reason: prop.needs_human_reason });
+        }
+
+        const scriptReason = scriptCheck(prop.replacement_html);
+        if (scriptReason) {
+          const attempt: Attempt = {
+            n,
+            model,
+            ms: Date.now() - start,
+            explanation: prop.explanation,
+            rejected: scriptReason,
+          };
+          attempts.push(attempt);
+          emit({ type: 'attempt', jobId: job.id, attempt });
+          feedback.push(scriptReason);
+          continue;
+        }
+
+        const fix: AppliedFix = { kind: 'html', html: prop.replacement_html };
+        const v = await tryVerify(job, fix, beforeFacts);
+        const attempt: Attempt = {
+          n,
+          model,
+          ms: Date.now() - start,
+          fix,
+          explanation: prop.explanation,
+        };
+        if (!v.ok) {
+          attempt.rejected = v.reason;
+          attempts.push(attempt);
+          emit({ type: 'attempt', jobId: job.id, attempt });
+          feedback.push(v.reason);
+          continue;
+        }
+        attempts.push(attempt);
+        emit({ type: 'attempt', jobId: job.id, attempt });
+        const isReview = REVIEW_RULES.includes(job.ruleId);
+        const result: JobResult = {
+          job,
+          status: isReview ? 'review' : 'fixed',
+          attempts,
+          accepted: attempt,
+        };
+        if (isReview) result.reviewLabel = 'review suggested';
+        return finish(result);
+      }
+
+      return finish({ job, status: 'needs_human', attempts, reason: 'all attempts rejected' });
+    };
+
+    const processed = await pool(jobs, concurrency, processJob);
+    const results: JobResult[] = [...immediate, ...processed];
+
+    const accepted = results.filter(
+      (r) => r.accepted && (r.status === 'fixed' || r.status === 'review'),
+    );
+
+    let finalScan: ViolationNode[] = [];
+    let afterHtml = '';
+    {
+      const mergeCtx = await browser.newContext();
+      try {
+        const page = await mergeCtx.newPage();
+        await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+
+        const flatTargets = accepted.flatMap((r) => r.job.nodes.map((n) => n.target));
+        const depthArr: number[] = await page.evaluate((targets: string[]) => {
+          return targets.map((t) => {
+            const el = document.querySelector(t);
+            if (!el) return 9999;
+            let d = 0;
+            let p = el.parentElement;
+            while (p) {
+              d++;
+              p = p.parentElement;
+            }
+            return d;
+          });
+        }, flatTargets);
+        const jobDepth = new Map<JobResult, number>();
+        let di = 0;
+        for (const r of accepted) {
+          let d = 9999;
+          for (let i = 0; i < r.job.nodes.length; i++) d = Math.min(d, depthArr[di++]);
+          jobDepth.set(r, d);
+        }
+        const ordered = [...accepted].sort((a, b) => jobDepth.get(a)! - jobDepth.get(b)!);
+
+        const applyAll = async (p: Page, list: JobResult[]) => {
+          for (const r of list) {
+            for (let i = 0; i < r.job.nodes.length; i++) {
+              const ok = await applyFix(p, r.job.nodes[i].target, r.accepted!.fix!, `${r.job.id}-${i}`);
+              if (!ok && r.status !== 'needs_human') {
+                r.status = 'needs_human';
+                r.reason = 'target not found during merge';
+                delete r.reviewLabel;
+              }
+            }
+          }
+        };
+
+        await applyAll(page, ordered);
+        await stripMarks(page);
+        finalScan = await scanPage(page);
+        const counts = countRules(finalScan);
+        const anyRisen = [...counts].some(([r, c]) => c > (baselineCounts.get(r) ?? 0));
+
+        if (anyRisen) {
+          // ponytail: linear greedy instead of bisect; fine for ≤60 jobs
+          const kept: JobResult[] = [];
+          for (const candidate of ordered) {
+            await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+            await applyAll(page, [...kept, candidate]);
+            await stripMarks(page);
+            const scan = await scanPage(page);
+            const c = countRules(scan);
+            const risen = [...c].some(([r, n]) => n > (baselineCounts.get(r) ?? 0));
+            if (risen) {
+              candidate.status = 'needs_human';
+              candidate.reason = 'dropped during merge';
+              delete candidate.reviewLabel;
+            } else {
+              kept.push(candidate);
+            }
+          }
+          await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+          await applyAll(page, kept);
+          await stripMarks(page);
+          finalScan = await scanPage(page);
+        }
+
+        afterHtml = injectBase(await page.content(), url);
+      } finally {
+        await mergeCtx.close();
+      }
+    }
+
+    const finalKeys = new Set(finalScan.map(nodeKey));
+    for (const r of results) {
+      if (r.accepted && (r.status === 'fixed' || r.status === 'review')) {
+        if (r.job.nodes.some((n) => finalKeys.has(nodeKey(n)))) {
+          r.status = 'needs_human';
+          r.reason = 'still failing after merge';
+          delete r.reviewLabel;
+        }
+      }
+    }
+
+    const metrics = computeMetrics(baselineNodes, finalScan, results, Date.now() - t0);
+    emit({ type: 'final', metrics });
+
+    return {
+      version: 1,
+      mode: 'url',
+      target: url,
+      startedAt,
+      events,
+      jobs: results,
+      metrics,
+      beforeHtml,
+      afterHtml,
+    };
+  } finally {
+    await browser.close();
+  }
+}
