@@ -113,3 +113,25 @@ test('dashboard /events replays past events and streams new ones', async () => {
     await dash.close();
   }
 });
+
+test('dashboard shares reviewer verdicts over /reviews and persists them', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-rev-')), 'reviews.json');
+  const dash = await startDashboard({ port: 0, reviewsFile: file });
+  try {
+    const post = (body: unknown) =>
+      fetch(dash.url + '/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    assert.equal((await post({ jobId: 'link-name-1', verdict: 'accept', ruleId: 'link-name', model: 'm' })).status, 204);
+    assert.equal((await post({ jobId: 'bad id!', verdict: 'accept' })).status, 400);
+    assert.equal((await post({ jobId: 'x', verdict: 'maybe' })).status, 400);
+    const got = await (await fetch(dash.url + '/reviews')).json();
+    assert.equal(got['link-name-1'].verdict, 'accept');
+    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8'))['link-name-1'].ruleId, 'link-name');
+    assert.equal((await post({ jobId: 'link-name-1', verdict: null })).status, 204);
+    assert.equal(Object.keys(await (await fetch(dash.url + '/reviews')).json()).length, 0);
+  } finally {
+    await dash.close();
+  }
+});

@@ -140,9 +140,25 @@
   // Reviewer verdicts per job (kept in this browser), exported as decisions.json for `ramah apply` / `ramah precision`.
   let verdicts = {};
   const reviewKey = () => 'ramah-review:' + (run ? run.target + '|' + run.startedAt : '');
+  let reviewsFromServer = false;
   function loadVerdicts() {
     try { verdicts = JSON.parse(localStorage.getItem(reviewKey()) || '{}') || {}; } catch { verdicts = {}; }
     updateReviewCount();
+    // Shared reviews: /reviews on a live dashboard, reviews.json on a static replay.
+    fetch('reviews')
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((data) => (data && typeof data === 'object' ? data : fetch('reviews.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+      .then((data) => {
+        if (!data || typeof data !== 'object') return;
+        reviewsFromServer = true;
+        for (const [id, v] of Object.entries(data)) {
+          if (v && (v.verdict === 'accept' || v.verdict === 'reject')) verdicts[id] = v.verdict;
+        }
+        updateReviewCount();
+        renderJobs();
+      })
+      .catch(() => {});
   }
   function updateReviewCount() {
     const n = Object.keys(verdicts).length;
@@ -375,6 +391,12 @@
       if (verdicts[id] === v) delete verdicts[id];
       else verdicts[id] = v;
       try { localStorage.setItem(reviewKey(), JSON.stringify(verdicts)); } catch {}
+      const st = jobs.get(id);
+      fetch('reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jobId: id, verdict: verdicts[id] || null, ruleId: st && st.ruleId, model: st && st.model }),
+      }).catch(() => {});
       updateReviewCount();
       for (const b of vb.parentElement.querySelectorAll('button')) b.setAttribute('aria-pressed', String(verdicts[id] === b.getAttribute('data-verdict')));
       return;

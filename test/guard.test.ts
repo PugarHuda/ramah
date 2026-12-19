@@ -122,3 +122,13 @@ test('sourceEditCheck allows attribute/text edits and refuses added, swapped or 
   assert.ok(sourceEditCheck('<p>Open daily</p>', '<p>Open daily &lt;script&gt;</p>'), 'entity in text');
   assert.ok(sourceEditCheck('<p>Open daily</p>', '<p>Open daily \\u003cscript\\u003e</p>'), 'escape in text');
 });
+
+test('sourceEditCheck allows JSX hex-only style objects and rejects other JSX styles', async () => {
+  const { sourceEditCheck } = await import('../src/guard.ts');
+  const p = '<p className="muted">Open daily</p>';
+  assert.equal(sourceEditCheck(p, '<p className="muted" style={{ color: \'#595959\' }}>Open daily</p>'), null);
+  assert.equal(sourceEditCheck(p, '<p className="muted" style={{ color: \'#767676\', backgroundColor: \'#ffffff\' }}>Open daily</p>'), null);
+  assert.ok(sourceEditCheck(p, '<p className="muted" style={{ color: evil() }}>Open daily</p>'));
+  assert.ok(sourceEditCheck(p, '<p className="muted" style={{ backgroundImage: \'url(x)\' }}>Open daily</p>'));
+  assert.ok(sourceEditCheck(p, '<p className="muted" style={{ color: \'red\' }}>Open daily</p>'));
+});

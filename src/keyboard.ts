@@ -42,10 +42,16 @@ export async function keyboardAudit(page: Page, maxStops = 150): Promise<Keyboar
         .trim();
       return { path, named: name.length > 0, html: el.outerHTML.slice(0, 120) };
     });
-    if (!stop) continue;
+    if (!stop) break; // nothing focusable (the focus fell back to <body>)
     if (seen.has(stop.path)) break; // wrapped around
     seen.add(stop.path);
-    if (!stop.named) {
+    // Playwright's accessibility tree gives the real accessible name; fall back to the DOM heuristic.
+    const aria = await page
+      .locator(':focus')
+      .ariaSnapshot({ timeout: 400 })
+      .catch(() => '');
+    const ariaNamed = /"[^"]+"/.test(aria);
+    if (!ariaNamed && !stop.named) {
       unnamed++;
       if (unnamedExamples.length < 5) unnamedExamples.push(stop.html);
     }

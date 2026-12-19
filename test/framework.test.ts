@@ -110,3 +110,32 @@ test('runFramework reverts an edit that does not fix the violation', async () =>
     process.chdir(orig);
   }
 });
+
+test('runFramework edits the stylesheet for contrast and handles several URLs', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-fw-'));
+  fs.cpSync('test/fixtures/framework', dir, { recursive: true });
+  git(dir, ['init']);
+  git(dir, ['config', 'user.name', 'Ramah Test']);
+  git(dir, ['config', 'user.email', 'ramah@example.invalid']);
+  git(dir, ['add', '-A']);
+  git(dir, ['commit', '-m', 'initial']);
+  const port = await freePort();
+  const caller = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-caller-'));
+  const orig = process.cwd();
+  process.chdir(caller);
+  try {
+    const urls = [`http://127.0.0.1:${port}/`, `http://127.0.0.1:${port}/about`];
+    const run = await runFramework({ input: dir, serve: `node server.mjs ${port}`, url: urls[0], urls, llm: sourceLlm, reloadMs: 50 });
+    const contrast = run.jobs.find((j) => j.job.ruleId === 'color-contrast')!;
+    assert.ok(contrast?.accepted, `contrast: ${JSON.stringify(contrast)}`);
+    assert.equal(contrast.accepted!.model, 'deterministic');
+    assert.equal(contrast.accepted!.edit!.file, 'styles.css');
+    assert.equal(contrast.status, 'review');
+    const css = fs.readFileSync(path.join(dir, 'styles.css'), 'utf8');
+    assert.match(css, /color: #7[0-9a-f]{5}/i);
+    assert.equal(run.metrics.remaining + run.metrics.newViolations, 0);
+    assert.ok(run.jobs.some((j) => j.job.nodes[0].page?.endsWith('/about')));
+  } finally {
+    process.chdir(orig);
+  }
+});

@@ -7,14 +7,14 @@ import { runUrl, scanOnly, collectLinks, remainingAtOrAbove, IMPACTS } from './r
 import { runRepo } from './repo.ts';
 import { fireworksLlm, cachedLlm, type Llm } from './llm.ts';
 import { startDashboard } from './server.ts';
-import { reportHtml, reportMarkdown } from './report.ts';
+import { reportHtml, reportMarkdown, appendHistory, type HistoryPoint } from './report.ts';
 import { applyDecisions, parseDecisions, precision } from './decisions.ts';
 import { runFramework } from './framework.ts';
 import { DEFAULT_MODEL, type Impact, type Metrics, type RunJson } from './types.ts';
 
 const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurrency <n>] [--max-jobs <n>] [--no-open]
              [--only <rule,rule>] [--crawl <n>] [--vision] [--mobile|--both] [--cache] [--fail-on <impact>] [--dry-run]
-       ramah --repo <path|url> [--pr] [--vision] [--cache] [--fail-on <impact>]
+       ramah --repo <path|url> [--pr [--auto-merge]] [--vision] [--cache] [--fail-on <impact>]
        ramah --repo <path> --serve "<dev server cmd>" --url <page url> [--pr]   framework sources (JSX, Vue, PHP, templates)
        ramah replay <run.json> [more.json ...]
        ramah apply <repo-run.json> <decisions.json> [--pr]   keep only the fixes a reviewer accepted
@@ -27,17 +27,35 @@ const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurre
   --mobile           scan, fix and verify at a phone viewport (390×844, touch)
   --both             desktop run that also verifies every fix on mobile and reports mobile before/after
   --report <file>    write a standalone HTML report for the site owner
-  --summary-md <f>   write a Markdown summary (PR comment / CI job summary)`;
+  --summary-md <f>   write a Markdown summary (PR comment / CI job summary)
+  --history <file>   append this run to a history file and show the trend in the report
+  --pdf <file>       also write the HTML report as a PDF (Chromium print)`;
 
-function writeReports(runs: RunJson[], report?: string, summaryMd?: string): void {
+async function writeReports(runs: RunJson[], report?: string, summaryMd?: string, history?: string, pdf?: string): Promise<void> {
+  let points: HistoryPoint[] = [];
+  if (history) points = appendHistory(history, runs);
+  const html = report ? reportHtml(runs, 'Accessibility report', points) : '';
   for (const [file, text] of [
-    [report, () => reportHtml(runs)],
+    [report, () => html],
     [summaryMd, () => reportMarkdown(runs)],
   ] as const) {
     if (!file) continue;
     fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
     fs.writeFileSync(file, text());
     console.log(`wrote ${file}`);
+  }
+  if (pdf) {
+    const { chromium } = await import('playwright');
+    fs.mkdirSync(path.dirname(path.resolve(pdf)), { recursive: true });
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(html || reportHtml(runs, 'Accessibility report', points));
+      await page.pdf({ path: pdf, format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
+      console.log(`wrote ${pdf}`);
+    } finally {
+      await browser.close();
+    }
   }
 }
 
@@ -130,6 +148,7 @@ async function main(): Promise<void> {
     'no-open'?: boolean;
     repo?: string;
     pr?: boolean;
+    'auto-merge'?: boolean;
     only?: string;
     crawl?: string;
     vision?: boolean;
@@ -138,6 +157,9 @@ async function main(): Promise<void> {
     'dry-run'?: boolean;
     report?: string;
     'summary-md'?: string;
+    history?: string;
+    pdf?: string;
+    reviews?: string;
     mobile?: boolean;
     both?: boolean;
     serve?: string;
@@ -155,6 +177,7 @@ async function main(): Promise<void> {
         'no-open': { type: 'boolean' },
         repo: { type: 'string' },
         pr: { type: 'boolean' },
+        'auto-merge': { type: 'boolean' },
         only: { type: 'string' },
         crawl: { type: 'string' },
         vision: { type: 'boolean' },
@@ -163,6 +186,9 @@ async function main(): Promise<void> {
         'dry-run': { type: 'boolean' },
         report: { type: 'string' },
         'summary-md': { type: 'string' },
+        history: { type: 'string' },
+        pdf: { type: 'string' },
+        reviews: { type: 'string' },
         mobile: { type: 'boolean' },
         both: { type: 'boolean' },
         serve: { type: 'string' },
@@ -189,7 +215,7 @@ async function main(): Promise<void> {
         fail(`ramah: could not read ${file}: ${(e as Error).message}`, 1);
       }
     }
-    const dash = await startDashboard();
+    const dash = await startDashboard({ reviewsFile: values.reviews });
     dash.setRuns(saved);
     if (!values['no-open']) openBrowser(dash.url);
     console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
@@ -251,10 +277,12 @@ async function main(): Promise<void> {
     if ((values.serve === undefined) !== (values.url === undefined)) fail(`ramah: --serve and --url go together\n${USAGE}`, 2);
     let run;
     try {
+      const urls = values.url!.split(',').map((u) => u.trim()).filter(Boolean);
       run = values.serve ? await runFramework({
         input: values.repo,
         serve: values.serve,
-        url: values.url!,
+        url: urls[0],
+        urls,
         llm,
         vision: values.vision,
         pr: values.pr,
@@ -263,6 +291,7 @@ async function main(): Promise<void> {
         input: values.repo,
         llm,
         pr: values.pr,
+        autoMerge: values['auto-merge'],
         concurrency,
         vision: values.vision,
         onEvent: dash ? (e) => dash.emit(e) : undefined,
@@ -279,7 +308,7 @@ async function main(): Promise<void> {
     console.log(summary(run.metrics, out));
     if (run.usage) console.log(usageLine(run.usage));
     if (run.prUrl) console.log(`PR: ${run.prUrl}`);
-    writeReports([run], values.report, values['summary-md']);
+    await writeReports([run], values.report, values['summary-md'], values.history, values.pdf);
     if (!dash) gate(run.metrics, failOn);
     if (dash) {
       dash.setRun(run);
@@ -335,7 +364,7 @@ async function main(): Promise<void> {
 
   // With --no-open (CI, measure script) there is no dashboard and the CLI exits when the run ends.
   // ponytail: the dashboard streams the first page only; crawl runs are meant for CI and run.json files
-  const dash = values['no-open'] ? null : await startDashboard();
+  const dash = values['no-open'] ? null : await startDashboard({ reviewsFile: values.reviews });
   if (dash) {
     openBrowser(dash.url + '/?live=1');
     console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
@@ -386,7 +415,7 @@ async function main(): Promise<void> {
     allRuns.push(run);
   }
   if (pages.length > 1) console.log(`total: ${totals.before} → ${totals.after} violating nodes on ${pages.length} pages`);
-  writeReports(allRuns, values.report, values['summary-md']);
+  await writeReports(allRuns, values.report, values['summary-md'], values.history, values.pdf);
 
   if (dash) {
     if (firstRun) dash.setRuns(allRuns);

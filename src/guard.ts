@@ -72,9 +72,19 @@ function attrListCheck(ins: string): string | null {
     i += ws[0].length;
     if (i >= ins.length) break; // trailing whitespace
     first = false;
-    const m = /^([A-Za-z_:@\[(*#][\w:.\-\[\]]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'))?/.exec(ins.slice(i));
+    // quoted literal, or a JSX style object holding only hex colours: style={{ color: '#767676' }}
+    const m =
+      /^([A-Za-z_:@\[(*#][\w:.\-\[\]]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|(\{\{[^{}]*\}\})))?/.exec(ins.slice(i));
     if (!m) return 'edit adds something other than attributes';
     const name = m[1];
+    const jsxStyle = m[4] ?? '';
+    if (jsxStyle) {
+      if (!/^\{\{\s*((color|backgroundColor)\s*:\s*'(#[0-9a-f]{3,8})'\s*,?\s*)+\}\}$/i.test(jsxStyle)) {
+        return 'JSX style may only set color or backgroundColor to a hex value';
+      }
+      i += m[0].length;
+      continue;
+    }
     const value = m[2] ?? m[3] ?? '';
     if (BAD_ATTR_PREFIX.test(name) || name.includes(':')) return `attribute not allowed in a source edit: ${name}`;
     if (!SAFE_ATTR.test(name)) return `attribute not in the accessibility allowlist: ${name}`;
@@ -106,7 +116,8 @@ export function tagStateAt(s: string, pos: number): TagState {
   for (let i = 0; i < pos && i < s.length; i++) {
     const c = s[i];
     if (!inTag) {
-      if (c === '<') {
+      // a tag starts only when '<' is followed by a tag-name start character (HTML tokenizer rule)
+      if (c === '<' && /[A-Za-z/!?]/.test(s[i + 1] ?? '')) {
         inTag = true;
         attrName = '';
         afterEq = false;
@@ -122,6 +133,8 @@ export function tagStateAt(s: string, pos: number): TagState {
       continue;
     }
     if (c === '"' || c === "'") {
+      // a quoted value opens only right after '=' (whitespace allowed); a stray quote fails closed
+      if (!afterEq) return { inTag: true, quote: c, attr: '', valueStart: i + 1 };
       quote = c;
       attr = attrName;
       valueStart = i + 1;
@@ -180,9 +193,11 @@ function insideRawTextElement(s: string, pos: number): boolean {
 const MARKUP_SNIPPET = /^<[A-Za-z][\s\S]*>$/;
 
 function insertedCheck(ins: string, inTag: boolean, ctx: { search: string; replace: string; aPos: number; bPos: number }): string | null {
-  if (COMMENT_MARK.test(ins) || /<[?%]/.test(ins) || /\{[{%]/.test(ins)) return 'edit adds code to a source file';
+  if (COMMENT_MARK.test(ins) || /<[?%]/.test(ins)) return 'edit adds code to a source file';
   if (ins.trim() === '') return null;
+  // inside a tag the attribute parser decides (it knows the JSX hex-style object); anywhere else {{ / {% is code
   if (inTag) return attrListCheck(ins) ?? null;
+  if (/\{[{%]/.test(ins)) return 'edit adds code to a source file';
   // Text content only: the edit must be inside a markup element and outside <script>/<style>.
   if (!MARKUP_SNIPPET.test(ctx.search.trim()) || !MARKUP_SNIPPET.test(ctx.replace.trim())) {
     return 'text may only be added inside a markup element';
@@ -289,10 +304,16 @@ export function insideCode(s: string, pos: number): boolean {
   return false;
 }
 
+const JSX_HEX_STYLE = /^\{\{\s*((color|backgroundColor)\s*:\s*'(#[0-9a-f]{3,8})'\s*,?\s*)+\}\}$/i;
+
 export function sourceEditCheck(search: string, replace: string): string | null {
   if (search.length + replace.length > 4000) return 'edit too large for a source check';
   if (search === replace) return 'edit changes nothing';
   for (const h of charHunks(search, replace)) {
+    // a JSX style object that only holds hex colours (style={{ color: '#595959' }}) is an allowed attribute edit
+    const av0 = attrValueAt(search, h.aPos);
+    const bv0 = attrValueAt(replace, h.bPos);
+    if (av0 && bv0 && av0.name === 'style' && bv0.name === 'style' && JSX_HEX_STYLE.test(bv0.value)) continue;
     if (insideCode(search, h.aPos) || insideCode(replace, h.bPos)) return 'edit changes code inside an expression or template tag';
     // changing the text of an existing quoted attribute value (alt="Old" → alt="New") is a text edit;
     // only wording attributes qualify, never href/src/style/class or bindings

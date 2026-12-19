@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { JobResult, RunJson } from './types.ts';
 
 const esc = (s: string) =>
@@ -71,8 +73,41 @@ export function reportMarkdown(runs: RunJson[]): string {
   return lines.join('\n') + '\n';
 }
 
+export interface HistoryPoint { date: string; target: string; before: number; after: number; unnamedBefore?: number; unnamedAfter?: number; calls?: number }
+
+/** One summary point per run, for the trend section. */
+export function historyPoint(r: RunJson): HistoryPoint {
+  return {
+    date: r.startedAt.slice(0, 10),
+    target: r.target,
+    before: r.metrics.before,
+    after: after(r),
+    unnamedBefore: r.keyboard?.before.unnamed,
+    unnamedAfter: r.keyboard?.after.unnamed,
+    calls: r.usage?.calls,
+  };
+}
+
+/** Append points to a history file (same target+date replaces the earlier entry). */
+export function appendHistory(file: string, runs: RunJson[]): HistoryPoint[] {
+  let list: HistoryPoint[] = [];
+  try {
+    list = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!Array.isArray(list)) list = [];
+  } catch {}
+  for (const r of runs) {
+    const p = historyPoint(r);
+    const i = list.findIndex((x) => x.target === p.target && x.date === p.date);
+    if (i >= 0) list[i] = p;
+    else list.push(p);
+  }
+  fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(list, null, 2));
+  return list;
+}
+
 /** Standalone, accessible HTML report an agency can hand to a client. */
-export function reportHtml(runs: RunJson[], title = 'Accessibility report'): string {
+export function reportHtml(runs: RunJson[], title = 'Accessibility report', history: HistoryPoint[] = []): string {
   const t = totals(runs);
   const date = (runs[0]?.startedAt ?? new Date().toISOString()).slice(0, 10);
   const pct = t.before ? Math.round(((t.before - t.after) / t.before) * 100) : 100;
@@ -87,6 +122,20 @@ export function reportHtml(runs: RunJson[], title = 'Accessibility report'): str
         `<tr><th scope="row">${esc(r.target)}</th><td>${r.metrics.before}</td><td>${after(r)}</td><td>${r.metrics.fixed}</td><td>${r.metrics.toReview}</td><td>${r.metrics.remaining}</td><td>${r.keyboard ? `${r.keyboard.before.unnamed} → ${r.keyboard.after.unnamed}` : '–'}</td></tr>`,
     )
     .join('');
+  const trend =
+    history.length > 0
+      ? `<section><h2>History <span class="n">(${history.length} run${history.length === 1 ? '' : 's'})</span></h2>
+<table>
+<caption class="sub">Violating nodes before → after, newest last.</caption>
+<thead><tr><th scope="col">date</th><th scope="col">page</th><th scope="col">before</th><th scope="col">after</th><th scope="col">unnamed tab stops</th><th scope="col">LLM calls</th></tr></thead>
+<tbody>${history
+          .map(
+            (h) =>
+              `<tr><th scope="row">${esc(h.date)}</th><td>${esc(h.target)}</td><td>${h.before}</td><td>${h.after}</td><td>${h.unnamedBefore === undefined ? '–' : `${h.unnamedBefore} → ${h.unnamedAfter ?? '–'}`}</td><td>${h.calls ?? '–'}</td></tr>`,
+          )
+          .join('')}</tbody>
+</table></section>`
+      : '';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -125,6 +174,7 @@ export function reportHtml(runs: RunJson[], title = 'Accessibility report'): str
 <thead><tr><th scope="col">page</th><th scope="col">before</th><th scope="col">after</th><th scope="col">fixed</th><th scope="col">to review</th><th scope="col">needs human</th><th scope="col">unnamed tab stops</th></tr></thead>
 <tbody>${rows}</tbody>
 </table>
+${trend}
 ${section('Needs a person', all.filter((j) => j.status === 'needs_human'), (j) => esc(humanReason(j)))}
 ${section('Fixed, please review', all.filter((j) => j.status === 'review'), (j) => esc(j.reviewLabel ?? '') + (fixText(j) ? ': ' + esc(fixText(j)) : ''))}
 ${section('Fixed', all.filter((j) => j.status === 'fixed'), (j) => esc(fixText(j)))}

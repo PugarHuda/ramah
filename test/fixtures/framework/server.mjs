@@ -9,7 +9,12 @@ http
       res.writeHead(200, { 'Content-Type': 'image/png' });
       return res.end(fs.readFileSync(new URL('./photo.png', import.meta.url)));
     }
-    const html = render('./views/layout.tpl').replace('{{content}}', render('./views/home.tpl')).replace('{{footer}}', render('./components/Footer.tpl'));
+    if (req.url === '/styles.css') {
+      res.writeHead(200, { 'Content-Type': 'text/css' });
+      return res.end(fs.readFileSync(new URL('./styles.css', import.meta.url)));
+    }
+    const view = req.url === '/about' ? './views/about.tpl' : './views/home.tpl';
+    const html = render('./views/layout.tpl').replace('{{content}}', render(view)).replace('{{footer}}', render('./components/Footer.tpl'));
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(html);
   })

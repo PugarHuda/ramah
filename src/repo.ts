@@ -45,7 +45,7 @@ const MIME: Record<string, string> = {
 
 export function git(cwd: string, args: string[], allowFail = false): string {
   try {
-    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }).trim();
   } catch (e) {
     if (allowFail) return '';
     const stderr = String((e as any)?.stderr ?? '').trim();
@@ -244,6 +244,8 @@ export interface RepoOptions {
   input: string;
   llm: Llm;
   pr?: boolean;
+  /** With --pr: merge immediately, but only when every accepted fix is status "fixed" (none for review) and nothing remains. */
+  autoMerge?: boolean;
   concurrency?: number;
   vision?: boolean;
   onEvent?: (e: RunEvent) => void;
@@ -739,7 +741,20 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
     if (pr && !committed && metrics.before > 0) {
       throw new Error('nothing to commit; no PR created');
     }
-    if (pr && committed) await openPr({ dir, branch, remote, input, run, gh: opts.gh });
+    if (pr && committed) {
+      await openPr({ dir, branch, remote, input, run, gh: opts.gh });
+      const accepted = run.jobs.filter((j) => j.accepted && (j.status === 'fixed' || j.status === 'review'));
+      const clean = accepted.every((j) => j.status === 'fixed') && metrics.remaining === 0 && metrics.newViolations === 0;
+      if (opts.autoMerge && run.prUrl && clean) {
+        const runGh = opts.gh ?? ((args: string[]) => execFileSync('gh', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim());
+        try {
+          runGh(['pr', 'merge', branch, '--squash', '--delete-branch']);
+          run.merged = true;
+        } catch (e) {
+          run.mergeError = String((e as any)?.stderr ?? (e as Error).message).split('\n')[0];
+        }
+      }
+    }
 
     return run;
   } finally {
@@ -827,7 +842,7 @@ export async function openPr(o: { dir: string; branch: string; remote: string | 
   }
 
 // Find the stylesheet rule that sets `color` on the target and replace that value with `hex`.
-async function cssColorEdit(
+export async function cssColorEdit(
   browser: Browser,
   baseUrl: string,
   dir: string,

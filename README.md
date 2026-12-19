@@ -144,12 +144,28 @@ ramah <url>  ──►  Playwright + axe-core (WCAG A/AA tags)  ──►  basel
 
 ## How Nexus is used
 
-1. **Building.** All code in this repo was written in Claude Code routed through Nexus Auto (`nexus claude --model auto`). The Nexus dashboard on 19 Dec 2026, 15:10 UTC (the screenshots in the submission): Savings, last 7 days, **$1** spend compared to an estimated **$30** if everything had run on Claude Opus 5.5 (**$29 saved, 96.3%**) with a **94%** cache hit rate; Analytics → Usage, last 14 days, **78.68M tokens** routed across deepseek-v4p1-flash-1214, deepseek-v4p1-flash-1017, glm-5p3, glm-5p3-flash, kimi-k3p1-pro (open) and claude-opus-5-5 (closed). (An earlier reading the same morning was 69.89M tokens / $0.67; the dashboard kept accruing as the build continued.)
+1. **Building.** All code in this repo was written in Claude Code routed through Nexus Auto (`nexus claude --model auto`). The submitted screenshots (19 Dec 2026, 15:10 UTC) show: Savings, last 7 days, **$1** spend compared to an estimated **$30** on Claude Opus 5.5 (**$29 saved, 96.3%**) with a **94%** cache hit rate; Analytics → Usage, last 14 days, **78.68M tokens**. The same dashboard read on 20 Dec 2026: Usage **103.02M tokens** routed across deepseek-v4p1-flash-1214, deepseek-v4p1-flash-1017, glm-5p3, glm-5p3-flash, kimi-k3p1-pro (open) and claude-opus-5-5 (closed); Savings unchanged ($29 saved, 94%). (An earlier reading on 19 Dec morning was 69.89M tokens / $0.67; the dashboard kept accruing as the build continued.)
 2. **In the product.** Every fix request goes to `accounts/fireworks/routers/auto`, and the dashboard shows the model that actually served each fix (a "receipt"). Across the measured runs below, Nexus Auto served 61 accepted fixes with `deepseek-v4p1-flash-1214-ultrafast`, 1 with `deepseek-v4p1-flash-1214` and 3 with `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
 
 ## Measured results
 
-### v1.1, with `--vision` (current)
+### v1.2 (current)
+
+Measured — not estimated · 20 Dec 2026 · model `accounts/fireworks/routers/auto` · `--vision` · full output in [results-v12.md](results-v12.md), evidence `runs/*-v12.json`
+
+| page | before | after | fixed | to review | needs human | rejected attempts | new | time (s) | LLM calls | tokens in / out |
+|---|---|---|---|---|---|---|---|---|---|---|
+| massively | 31 | 1 | 30 | 14 | 1 | 3 | 0 | 40.4 | 18 | 11991 / 5606 |
+| editorial | 34 | 0 | 34 | 18 | 0 | 0 | 0 | 19.2 | 15 | 9585 / 4105 |
+| story | 32 | 1 | 31 | 2 | 1 | 1 | 0 | 64.5 | 27 | 16336 / 7429 |
+| resume | 16 | 0 | 16 | 12 | 0 | 0 | 0 | 12.0 | 1 | 1772 / 897 |
+| w3c-bad-survey | 44 | 15 | 29 | 11 | 15 | 35 | 0 | 39.5 | 57 | 42328 / 20378 |
+| real-site-1 | 333 | 264 | 70 | 66 | 263 | 0 | 1 | 149.8 | 0 | 0 / 0 |
+| **Total** | **490** | **281** | **210** | **123** | **280** | **39** | **1** | **325.5** | **118** | **82012 / 38415** |
+
+Compared with v1.1 (490 → 293): **210 fixed instead of 198**, 281 left instead of 293. Editorial and resume are now 0. Story dropped from 8 to 1 because its two disabled-looking buttons are handled (`aria-disabled`, WCAG 1.4.3) and its lazy thumbnails now reach the model as the real image files. Accepted jobs by receipt: 108 deterministic, 39 `+vision` (31 DeepSeek V4.1 Flash, 6 Kimi K3.1 Pro, 2 Claude Opus 5.5), 31 text-only. real-site-1 still shows 1 new violation (reported as-is).
+
+### v1.1, with `--vision`
 
 Measured — not estimated · 2026-12-19 · model `accounts/fireworks/routers/auto` · full output in [results-v11.md](results-v11.md), evidence `runs/*-v11.json`
 
@@ -195,6 +211,17 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 
 ### Roadmap items, measured (v1.2, 20 Dec 2026)
 
+- **Framework mode on a real React app** (Vite 6 + React 19, live Nexus Auto run, evidence `runs/framework-react-live.json`): `3 → 0` — all three fixes landed in `src/App.jsx`: `alt` written while looking at the photo (`+vision`: "Illustration of a sailboat on blue water with an orange sun in the sky"), `aria-label` on the email input, and `style={{ color: '#595959' }}` for the low-contrast paragraph. The JSX style object is the one expression form the source validator allows, and only with hex colours.
+- **Framework mode edits CSS for contrast** (deterministic, no model) and **handles several URLs per run** (`--url a,b`); `cssColorEdit` from repo mode is reused through the dev server.
+- **Shared reviews**: verdicts are posted to the dashboard's `/reviews` and saved with `--reviews <file>`, so reviewers share them instead of relying on one browser.
+- **Per-job verification cache**: the cache key is the rule counts + the job's node facts + the fix, not the whole page; a page edit elsewhere no longer invalidates every verdict.
+- **Narrower phones**: `--both` now also verifies every fix at 320 px.
+- **Sitemap**: `--crawl` also reads `/sitemap.xml`.
+- **Keyboard walk uses Playwright's accessibility tree** (`ariaSnapshot`) for the accessible name, with the DOM heuristic as fallback.
+- **Report history**: `--history <file>` appends each run and the report shows a History table (date, before → after, unnamed tab stops, LLM calls).
+- **PDF export**: `--pdf <file>` writes the report as an A4 PDF via Chromium print.
+- **Auto-merge (opt-in)**: `--pr --auto-merge` merges only when every accepted fix is status `fixed` (none for review), nothing remains, and no new violation appeared; otherwise it leaves the PR open.
+
 - **Verification cache.** Same page, `--vision --cache --both`, run twice (`runs/massively-both-cache-{1,2}.json`): **58.4 s → 13.0 s**, 0 LLM calls on the second run, identical result (31 → 1). The merge and the final scan always run, so a stale verdict cannot slip through.
 - **Desktop + mobile in one run** (`--both`): every fix is also applied at 390×844 and rejected if it makes anything worse there. Demo page: desktop 31 → 1, **mobile 27 → 1**.
 - **Translucent and "disabled" contrast.** Controls styled as disabled (`class="… disabled"`) get `aria-disabled="true"` (WCAG 1.4.3 exempts inactive controls), marked for review; translucent text gets the computed colour and `opacity: 1`, tried only after the colour alone was rejected (`test/fixtures/contrast.html`).
@@ -205,9 +232,9 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 ## Limits
 
 - **axe-core finds only part of accessibility.** Deque reports that automated tests catch about 57% of issues by volume ([Deque](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/)), and far fewer WCAG criteria can be checked automatically. Ramah is not a compliance certificate.
-- Framework mode maps an element to its source file by tokens. Markup assembled from data (a list rendered from JSON, a CMS field) is found only if a token appears in the source; otherwise the job is "needs human: could not find the source file". It edits one page URL per run, one job at a time (the dev server is shared), and relies on the server reloading changed files. It was exercised on a template-rendering fixture, not yet on a large React or Vue app.
+- Framework mode maps an element to its source file by tokens. Markup assembled from data (a list rendered from JSON, a CMS field) is found only if a token appears in the source; otherwise the job is "needs human: could not find the source file". Jobs run one at a time (the dev server is shared) and it relies on the server reloading changed files. Exercised on a template fixture and on a small Vite + React 19 app, not yet on a large app.
 - Alt text and contrast fixes are suggestions for a human to review.
-- Contrast fixes over background images or gradients are still "needs human"; translucent text and disabled-looking controls are handled (see above), but the 6-page table predates that change.
+- Contrast over background images or gradients is not seen at all: axe returns those as "incomplete" and Ramah scans violations only.
 - Patches that keep an inline handler or `<script>` (common on legacy pages) are rejected by the script check and marked "needs human".
 - Pages behind a login are not supported. iframe and shadow-DOM targets are skipped.
 - `--crawl` follows same-origin links breadth first; the live dashboard streams the first page, the other pages are in their `run.json` files and the report.
@@ -220,7 +247,8 @@ Every item from the previous roadmap is built (see "Roadmap items, measured" abo
 
 1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
 2. Publish a human-labelled precision set built with `ramah precision`.
-3. Contrast over background images and gradients.
+3. Contrast over background images and gradients: axe reports these as "incomplete", not violations, so Ramah does not see them yet; it would need to scan axe's incomplete results and verify a solid-background fallback.
+4. End-to-end test of the GitHub Action in repo mode on a real pull request (the `--pr` path itself is unit-tested and was run for real on the demo site).
 
 ## Credits
 

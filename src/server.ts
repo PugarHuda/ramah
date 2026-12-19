@@ -16,7 +16,20 @@ export interface Dashboard {
   close(): Promise<void>;
 }
 
-export async function startDashboard(opts: { port?: number } = {}): Promise<Dashboard> {
+export async function startDashboard(opts: { port?: number; reviewsFile?: string } = {}): Promise<Dashboard> {
+  // Reviewer verdicts per job id, shared by everyone who opens the dashboard and saved to disk when a file is given.
+  let reviews: Record<string, { verdict: 'accept' | 'reject'; ruleId?: string; model?: string }> = {};
+  if (opts.reviewsFile) {
+    try {
+      const saved = JSON.parse(fs.readFileSync(opts.reviewsFile, 'utf8'));
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) reviews = saved;
+    } catch {}
+  }
+  const saveReviews = () => {
+    if (!opts.reviewsFile) return;
+    fs.mkdirSync(path.dirname(path.resolve(opts.reviewsFile)), { recursive: true });
+    fs.writeFileSync(opts.reviewsFile, JSON.stringify(reviews, null, 2));
+  };
   const events: RunEvent[] = [];
   const clients = new Set<http.ServerResponse>();
   let runs: RunJson[] = [];
@@ -30,9 +43,42 @@ export async function startDashboard(opts: { port?: number } = {}): Promise<Dash
       return;
     }
     const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
+    if (pathname === '/reviews' && req.method === 'POST') {
+      let body = '';
+      req.on('data', (c) => {
+        body += c;
+        if (body.length > 100_000) req.destroy();
+      });
+      req.on('end', () => {
+        try {
+          const msg = JSON.parse(body);
+          if (!/^[\w.:-]{1,120}$/.test(String(msg.jobId ?? ''))) throw new Error('bad jobId');
+          if (msg.verdict !== 'accept' && msg.verdict !== 'reject' && msg.verdict !== null) throw new Error('bad verdict');
+          if (msg.verdict === null) delete reviews[msg.jobId];
+          else
+            reviews[msg.jobId] = {
+              verdict: msg.verdict,
+              ruleId: typeof msg.ruleId === 'string' ? msg.ruleId.slice(0, 60) : undefined,
+              model: typeof msg.model === 'string' ? msg.model.slice(0, 120) : undefined,
+            };
+          saveReviews();
+          res.writeHead(204);
+          res.end();
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: (e as Error).message }));
+        }
+      });
+      return;
+    }
     if (req.method !== 'GET') {
       res.writeHead(405, { 'Content-Type': 'text/plain' });
       res.end('method not allowed');
+      return;
+    }
+    if (pathname === '/reviews') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(reviews));
       return;
     }
     if (pathname === '/' || pathname === '/index.html') {

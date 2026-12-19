@@ -47,6 +47,7 @@ export function remainingAtOrAbove(m: Metrics, level: Impact): number {
 }
 
 export const MOBILE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+export const NARROW = { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 
 export function ruleFilter(only?: string[]): (n: ViolationNode) => boolean {
   if (!only?.length) return () => true;
@@ -60,6 +61,7 @@ export async function scanOnly(url: string, only?: string[], maxJobs = 60, mobil
   try {
     const page = await browser.newPage(mobile ? MOBILE : {});
     await gotoAndSettle(page, url);
+    await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
     const nodes = (await scanPage(page)).filter(ruleFilter(only));
     return { nodes, ...groupJobs(nodes, maxJobs) };
   } finally {
@@ -85,10 +87,21 @@ export async function collectLinks(url: string, max: number): Promise<string[]> 
       );
       found = sameOriginPages(url, [...found, ...hrefs], max);
     }
+    // sitemap.xml often lists pages no link on the start page reaches
+    if (found.length < max) {
+      const u = new URL(url);
+      const res = await page.request.get(`${u.origin}/sitemap.xml`, { timeout: 5000 }).catch(() => null);
+      if (res?.ok()) found = sameOriginPages(url, [...found, ...parseSitemap(await res.text())], max);
+    }
     return found;
   } finally {
     await browser.close();
   }
+}
+
+/** <loc> entries of a sitemap (and one level of <sitemapindex> is not followed: child sitemaps need a second fetch). */
+export function parseSitemap(xml: string): string[] {
+  return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1].replace(/&amp;/g, '&'));
 }
 
 export function sameOriginPages(start: string, hrefs: string[], max: number): string[] {
@@ -326,7 +339,11 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     // Counts cover every rule (not just --only) so a fix that breaks another rule is still rejected.
     const baselineCounts = countRules(allBaseline);
     let mobileBaseline: ViolationNode[] = [];
-    if (both) mobileBaseline = await withPage(browser, url, (p) => scanPage(p), MOBILE);
+    let narrowCounts = new Map<string, number>();
+    if (both) {
+      mobileBaseline = await withPage(browser, url, (p) => scanPage(p), MOBILE);
+      narrowCounts = countRules(await withPage(browser, url, (p) => scanPage(p), NARROW));
+    }
     const mobileCounts = countRules(mobileBaseline);
     let visionOk = vision;
 
@@ -370,11 +387,24 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
           MOBILE,
         );
         if (mobileRisen.length) return { ok: false, reason: `introduced new violations on mobile: ${mobileRisen.join(', ')}` };
+        // and at 320 px, the narrowest phone still in use
+        const narrowRisen = await withPage(
+          browser,
+          url,
+          async (np) => {
+            for (let i = 0; i < job.nodes.length; i++) await applyFix(np, job.nodes[i].target, fix, `${job.id}-${i}`);
+            await settle(np);
+            const c = countRules(await scanPage(np));
+            return [...c].filter(([r, n]) => n > (narrowCounts.get(r) ?? 0)).map(([r]) => r);
+          },
+          NARROW,
+        );
+        if (narrowRisen.length) return { ok: false, reason: `introduced new violations at 320px: ${narrowRisen.join(', ')}` };
         return { ok: true };
       }, ctxOpts);
     };
 
-    const pageHash = createHash('sha256').update(beforeHtml).update(JSON.stringify([ctxOpts, both])).digest('hex');
+    const countsKey = JSON.stringify([...baselineCounts].sort());
     if (opts.verifyCacheDir) fs.mkdirSync(opts.verifyCacheDir, { recursive: true });
 
     const tryVerify = async (
@@ -385,9 +415,10 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       const file = opts.verifyCacheDir
         ? path.join(
             opts.verifyCacheDir,
+            // Per job: the same fix on the same nodes against the same rule counts is the same question,
+            // even when unrelated page content changed. The merge and final scan always run fresh.
             createHash('sha256')
-              .update(pageHash)
-              .update(JSON.stringify([job.ruleId, job.nodes.map((n) => n.target), fix]))
+              .update(JSON.stringify([ctxOpts, both, countsKey, job.ruleId, job.nodes.map((n) => n.target), fix, beforeFacts]))
               .digest('hex') + '.json',
           )
         : null;
@@ -484,9 +515,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
           });
         }
         // Translucent text: the computed colour alone cannot pass; make it opaque too.
-        const tries: AppliedFix[] = translucent.has(job.id)
-          ? [fix, { ...fix, opacity: true }]
-          : [fix];
+        const tries: AppliedFix[] = translucent.has(job.id) ? [fix, { ...fix, opacity: true }] : [fix];
         for (const [i, f] of tries.entries()) {
           const v = await tryVerify(job, f, beforeFacts);
           const attempt: Attempt = {

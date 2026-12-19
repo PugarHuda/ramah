@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "mode": "repo",
+  "target": "C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/react-app",
+  "startedAt": "2026-12-19T17:14:33.562Z",
+  "events": [
+    {
+      "t": 989,
+      "type": "scan",
+      "target": "http://127.0.0.1:5199/",
+      "nodes": [
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "p",
+          "html": "<p class=\"muted\">Open daily 7am to 3pm</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#999999",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal"
+          },
+          "page": "http://127.0.0.1:5199/"
+        },
+        {
+          "ruleId": "image-alt",
+          "impact": "critical",
+          "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "target": "img",
+          "html": "<img class=\"hero-photo\" width=\"160\" height=\"100\" src=\"/photo.png\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+          "page": "http://127.0.0.1:5199/"
+        },
+        {
+          "ruleId": "label",
+          "impact": "critical",
+          "description": "Ensure every form element has a label",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "target": "#newsletter",
+          "html": "<input id=\"newsletter\" type=\"email\" name=\"newsletter_email\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+          "page": "http://127.0.0.1:5199/"
+        }
+      ]
+    },
+    {
+      "t": 1128,
+      "type": "working",
+      "jobId": "image-alt-0"
+    },
+    {
+      "t": 4111,
+      "type": "attempt",
+      "jobId": "image-alt-0",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2982,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" />",
+          "replace": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on blue water with an orange sun in the sky\" />",
+          "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users."
+      }
+    },
+    {
+      "t": 4111,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "image-alt-0",
+          "ruleId": "image-alt",
+          "nodes": [
+            {
+              "ruleId": "image-alt",
+              "impact": "critical",
+              "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+              "target": "img",
+              "html": "<img class=\"hero-photo\" width=\"160\" height=\"100\" src=\"/photo.png\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "page": "http://127.0.0.1:5199/"
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 2982,
+            "edit": {
+              "file": "src/App.jsx",
+              "search": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" />",
+              "replace": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on blue water with an orange sun in the sky\" />",
+              "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users.",
+              "confidence": "high",
+              "needs_human_reason": null
+            },
+            "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2982,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" />",
+            "replace": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on blue water with an orange sun in the sky\" />",
+            "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users."
+        },
+        "reviewLabel": "review suggested"
+      }
+    },
+    {
+      "t": 4112,
+      "type": "working",
+      "jobId": "label-1"
+    },
+    {
+      "t": 6810,
+      "type": "attempt",
+      "jobId": "label-1",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2698,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+          "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address\" />",
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+      }
+    },
+    {
+      "t": 6810,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "label-1",
+          "ruleId": "label",
+          "nodes": [
+            {
+              "ruleId": "label",
+              "impact": "critical",
+              "description": "Ensure every form element has a label",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+              "target": "#newsletter",
+              "html": "<input id=\"newsletter\" type=\"email\" name=\"newsletter_email\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "page": "http://127.0.0.1:5199/"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2698,
+            "edit": {
+              "file": "src/App.jsx",
+              "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+              "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address\" />",
+              "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+              "confidence": "high",
+              "needs_human_reason": null
+            },
+            "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2698,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+            "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address\" />",
+            "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+        }
+      }
+    },
+    {
+      "t": 6810,
+      "type": "working",
+      "jobId": "color-contrast-2"
+    },
+    {
+      "t": 9615,
+      "type": "attempt",
+      "jobId": "color-contrast-2",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2665,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<p className=\"muted\">Open daily 7am to 3pm</p>",
+          "replace": "<p className=\"muted\" style={{ color: '#595959' }}>Open daily 7am to 3pm</p>",
+          "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text."
+      }
+    },
+    {
+      "t": 9615,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-2",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "p",
+              "html": "<p class=\"muted\">Open daily 7am to 3pm</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#999999",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal"
+              },
+              "page": "http://127.0.0.1:5199/"
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2665,
+            "edit": {
+              "file": "src/App.jsx",
+              "search": "<p className=\"muted\">Open daily 7am to 3pm</p>",
+              "replace": "<p className=\"muted\" style={{ color: '#595959' }}>Open daily 7am to 3pm</p>",
+              "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text.",
+              "confidence": "high",
+              "needs_human_reason": null
+            },
+            "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2665,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<p className=\"muted\">Open daily 7am to 3pm</p>",
+            "replace": "<p className=\"muted\" style={{ color: '#595959' }}>Open daily 7am to 3pm</p>",
+            "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text."
+        },
+        "reviewLabel": "review suggested"
+      }
+    },
+    {
+      "t": 10344,
+      "type": "final",
+      "metrics": {
+        "before": 3,
+        "fixed": 3,
+        "toReview": 2,
+        "remaining": 0,
+        "rejectedAttempts": 0,
+        "newViolations": 0,
+        "byImpact": {
+          "critical": {
+            "before": 2,
+            "after": 0
+          },
+          "serious": {
+            "before": 1,
+            "after": 0
+          },
+          "moderate": {
+            "before": 0,
+            "after": 0
+          },
+          "minor": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "ms": 10344
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job": {
+        "id": "image-alt-0",
+        "ruleId": "image-alt",
+        "nodes": [
+          {
+            "ruleId": "image-alt",
+            "impact": "critical",
+            "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+            "target": "img",
+            "html": "<img class=\"hero-photo\" width=\"160\" height=\"100\" src=\"/photo.png\">",
+            "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+            "page": "http://127.0.0.1:5199/"
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2982,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" />",
+            "replace": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on blue water with an orange sun in the sky\" />",
+            "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2982,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" />",
+          "replace": "<img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on blue water with an orange sun in the sky\" />",
+          "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The hero image had no alt attribute. The screenshot shows a simple illustration of a sailboat on water with an orange sun, so a concise descriptive alt text is added to convey the image's content to screen reader users."
+      },
+      "reviewLabel": "review suggested"
+    },
+    {
+      "job": {
+        "id": "label-1",
+        "ruleId": "label",
+        "nodes": [
+          {
+            "ruleId": "label",
+            "impact": "critical",
+            "description": "Ensure every form element has a label",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+            "target": "#newsletter",
+            "html": "<input id=\"newsletter\" type=\"email\" name=\"newsletter_email\">",
+            "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+            "page": "http://127.0.0.1:5199/"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2698,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+            "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address\" />",
+            "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2698,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+          "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address\" />",
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+      }
+    },
+    {
+      "job": {
+        "id": "color-contrast-2",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "p",
+            "html": "<p class=\"muted\">Open daily 7am to 3pm</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#999999",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal"
+            },
+            "page": "http://127.0.0.1:5199/"
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2665,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<p className=\"muted\">Open daily 7am to 3pm</p>",
+            "replace": "<p className=\"muted\" style={{ color: '#595959' }}>Open daily 7am to 3pm</p>",
+            "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2665,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<p className=\"muted\">Open daily 7am to 3pm</p>",
+          "replace": "<p className=\"muted\" style={{ color: '#595959' }}>Open daily 7am to 3pm</p>",
+          "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The muted paragraph renders in #999999 on white (2.84:1 contrast), failing WCAG AA. Adding an inline color of #595959 (approximately 7:1 contrast on white) preserves the muted appearance while meeting the 4.5:1 threshold for normal-size text."
+      },
+      "reviewLabel": "review suggested"
+    }
+  ],
+  "metrics": {
+    "before": 3,
+    "fixed": 3,
+    "toReview": 2,
+    "remaining": 0,
+    "rejectedAttempts": 0,
+    "newViolations": 0,
+    "byImpact": {
+      "critical": {
+        "before": 2,
+        "after": 0
+      },
+      "serious": {
+        "before": 1,
+        "after": 0
+      },
+      "moderate": {
+        "before": 0,
+        "after": 0
+      },
+      "minor": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "ms": 10344
+  },
+  "beforeHtml": "<!DOCTYPE html><html lang=\"en\"><head>\n  <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\"\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n  <script type=\"module\" src=\"/@vite/client\"></script>\n<meta charset=\"utf-8\"><title>Harbour Café</title><style type=\"text/css\" data-vite-dev-id=\"C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/react-app/src/index.css\">body { background: #ffffff; font-family: sans-serif; }\n.muted { color: #999999; }\n</style></head>\n<body><div id=\"root\"><main><h1>Harbour Café</h1><img class=\"hero-photo\" width=\"160\" height=\"100\" src=\"/photo.png\"><p class=\"muted\">Open daily 7am to 3pm</p><form action=\"/subscribe\"><input id=\"newsletter\" type=\"email\" name=\"newsletter_email\"><button type=\"submit\">Join</button></form></main></div><script type=\"module\" src=\"/src/main.jsx?t=1797700471997\"></script>\n</body></html>",
+  "afterHtml": "<!DOCTYPE html><html lang=\"en\"><head>\n  <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\"\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n  <script type=\"module\" src=\"/@vite/client\"></script>\n<meta charset=\"utf-8\"><title>Harbour Café</title><style type=\"text/css\" data-vite-dev-id=\"C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/react-app/src/index.css\">body { background: #ffffff; font-family: sans-serif; }\n.muted { color: #999999; }\n</style></head>\n<body><div id=\"root\"><main><h1>Harbour Café</h1><img class=\"hero-photo\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on blue water with an orange sun in the sky\" src=\"/photo.png\"><p class=\"muted\" style=\"color: rgb(89, 89, 89);\">Open daily 7am to 3pm</p><form action=\"/subscribe\"><input id=\"newsletter\" aria-label=\"Email address\" type=\"email\" name=\"newsletter_email\"><button type=\"submit\">Join</button></form></main></div><script type=\"module\" src=\"/src/main.jsx?t=1797700481616\"></script>\n</body></html>",
+  "diff": "commit e77be6fdce4768b8e5fb63ed0907dbe90d5accd8\nAuthor: Pugar Huda Mantoro <hudapugar@gmail.com>\nDate:   Sun Dec 20 00:14:43 2026 +0700\n\n    ramah: fix 3 accessibility violations\n    \n    Co-Authored-By: Claude via Fireworks Nexus Auto\n---\n src/App.jsx | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)\n\ndiff --git a/src/App.jsx b/src/App.jsx\nindex e1d57cd..edc5fb7 100644\n--- a/src/App.jsx\n+++ b/src/App.jsx\n@@ -3,10 +3,10 @@ export default function App() {\n   return (\n     <main>\n       <h1>Harbour Café</h1>\n-      <img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" />\n-      <p className=\"muted\">Open daily 7am to 3pm</p>\n+      <img src=\"/photo.png\" className=\"hero-photo\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on blue water with an orange sun in the sky\" />\n+      <p className=\"muted\" style={{ color: '#595959' }}>Open daily 7am to 3pm</p>\n       <form action=\"/subscribe\">\n-        <input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />\n+        <input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address\" />\n         <button type=\"submit\">Join</button>\n       </form>\n     </main>",
+  "usage": {
+    "calls": 3,
+    "cachedCalls": 0,
+    "tokensIn": 2014,
+    "tokensOut": 879,
+    "byModel": {
+      "deepseek-v4p1-flash-1214-ultrafast": {
+        "calls": 3,
+        "tokensIn": 2014,
+        "tokensOut": 879
+      }
+    }
+  },
+  "repo": {
+    "dir": "..\\..\\..\\Users\\pc\\AppData\\Local\\Temp\\claude\\s\\083378679505\\scratchpad\\react-app",
+    "branch": "ramah/fixes-20261219",
+    "remote": null
+  }
+}

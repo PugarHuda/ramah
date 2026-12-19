@@ -1,0 +1,3320 @@
+{
+  "version": 1,
+  "mode": "url",
+  "target": "https://html5up.net/uploads/demos/editorial/",
+  "startedAt": "2026-12-19T16:50:50.278Z",
+  "events": [
+    {
+      "t": 2131,
+      "type": "scan",
+      "target": "https://html5up.net/uploads/demos/editorial/",
+      "nodes": [
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": ".logo",
+          "html": "<a href=\"index.html\" class=\"logo\"><strong>Editorial</strong> by HTML5 UP</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "11.3pt (15px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "header > p",
+          "html": "<p>A free and fully responsive site template</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "#banner > .content > p",
+          "html": "<p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": ".big",
+          "html": "<a href=\"#\" class=\"button big\">Learn More</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#f56a6a",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.0pt (10.6667px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(1) > .content > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(2) > .content > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(3) > .content > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(4) > .content > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": ".posts > article:nth-child(1) > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(1) > .actions > li > .button[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"button\">More</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#f56a6a",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.0pt (10.6667px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": ".posts > article:nth-child(2) > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": ".posts > article:nth-child(3) > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(3) > .actions > li > .button[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"button\">More</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#f56a6a",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.0pt (10.6667px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(4) > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(5) > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(5) > .actions > li > .button[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"button\">More</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#f56a6a",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.0pt (10.6667px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(6) > p",
+          "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#7f888f",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "10.0pt (13.3333px)",
+            "fontWeight": "normal"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "article:nth-child(6) > .actions > li > .button[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"button\">More</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#f56a6a",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "8.0pt (10.6667px)",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "ruleId": "html-has-lang",
+          "impact": "serious",
+          "description": "Ensure every HTML document has a lang attribute",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+          "target": "html",
+          "html": "<html>",
+          "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-twitter",
+          "html": "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-facebook-f",
+          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-snapchat-ghost",
+          "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\"><span class=\"label\">Snapchat</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-instagram",
+          "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".fa-medium-m",
+          "html": "<a href=\"#\" class=\"icon brands fa-medium-m\"><span class=\"label\">Medium</span></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".posts > article:nth-child(1) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic01.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".posts > article:nth-child(2) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".posts > article:nth-child(3) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": "article:nth-child(4) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": "article:nth-child(5) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": "article:nth-child(6) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".mini-posts > article:nth-child(1) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic07.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".mini-posts > article:nth-child(2) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "target": ".mini-posts > article:nth-child(3) > .image[href=\"#\"]",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"\"></a>",
+          "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "ruleId": "meta-viewport",
+          "impact": "moderate",
+          "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "target": "meta[name=\"viewport\"]",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+          "failureSummary": "Fix any of the following:\n  user-scalable=no on <meta> tag disables zooming on mobile devices"
+        }
+      ]
+    },
+    {
+      "t": 2980,
+      "type": "working",
+      "jobId": "color-contrast-0"
+    },
+    {
+      "t": 2981,
+      "type": "working",
+      "jobId": "color-contrast-1"
+    },
+    {
+      "t": 2981,
+      "type": "working",
+      "jobId": "color-contrast-2"
+    },
+    {
+      "t": 2981,
+      "type": "working",
+      "jobId": "color-contrast-3"
+    },
+    {
+      "t": 2981,
+      "type": "working",
+      "jobId": "color-contrast-4"
+    },
+    {
+      "t": 5162,
+      "type": "attempt",
+      "jobId": "color-contrast-2",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2181,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      }
+    },
+    {
+      "t": 5162,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-2",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "#banner > .content > p",
+              "html": "<p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 2181,
+            "fix": {
+              "kind": "style",
+              "color": "#6d767d"
+            },
+            "explanation": "set color to #6d767d"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2181,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 5162,
+      "type": "working",
+      "jobId": "color-contrast-5"
+    },
+    {
+      "t": 5198,
+      "type": "attempt",
+      "jobId": "color-contrast-4",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2217,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      }
+    },
+    {
+      "t": 5198,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-4",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(1) > .content > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(2) > .content > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(3) > .content > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(4) > .content > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": ".posts > article:nth-child(1) > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": ".posts > article:nth-child(2) > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": ".posts > article:nth-child(3) > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(4) > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(5) > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(6) > p",
+              "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 2217,
+            "fix": {
+              "kind": "style",
+              "color": "#6d767d"
+            },
+            "explanation": "set color to #6d767d"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2217,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 5198,
+      "type": "working",
+      "jobId": "html-has-lang-6"
+    },
+    {
+      "t": 5432,
+      "type": "attempt",
+      "jobId": "color-contrast-3",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2451,
+        "fix": {
+          "kind": "style",
+          "color": "#e91010"
+        },
+        "explanation": "set color to #e91010"
+      }
+    },
+    {
+      "t": 5432,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-3",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": ".big",
+              "html": "<a href=\"#\" class=\"button big\">Learn More</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#f56a6a",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.0pt (10.6667px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 2451,
+            "fix": {
+              "kind": "style",
+              "color": "#e91010"
+            },
+            "explanation": "set color to #e91010"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2451,
+          "fix": {
+            "kind": "style",
+            "color": "#e91010"
+          },
+          "explanation": "set color to #e91010"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 5432,
+      "type": "working",
+      "jobId": "link-name-7"
+    },
+    {
+      "t": 5435,
+      "type": "attempt",
+      "jobId": "color-contrast-1",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2454,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      }
+    },
+    {
+      "t": 5435,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-1",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "header > p",
+              "html": "<p>A free and fully responsive site template</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 2454,
+            "fix": {
+              "kind": "style",
+              "color": "#6d767d"
+            },
+            "explanation": "set color to #6d767d"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2454,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 5435,
+      "type": "working",
+      "jobId": "link-name-8"
+    },
+    {
+      "t": 5437,
+      "type": "attempt",
+      "jobId": "color-contrast-0",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2456,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      }
+    },
+    {
+      "t": 5437,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-0",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": ".logo",
+              "html": "<a href=\"index.html\" class=\"logo\"><strong>Editorial</strong> by HTML5 UP</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#7f888f",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 2456,
+            "fix": {
+              "kind": "style",
+              "color": "#6d767d"
+            },
+            "explanation": "set color to #6d767d"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2456,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 5437,
+      "type": "working",
+      "jobId": "link-name-9"
+    },
+    {
+      "t": 7207,
+      "type": "attempt",
+      "jobId": "color-contrast-5",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2045,
+        "fix": {
+          "kind": "style",
+          "color": "#e91010"
+        },
+        "explanation": "set color to #e91010"
+      }
+    },
+    {
+      "t": 7207,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-5",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(1) > .actions > li > .button[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"button\">More</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#f56a6a",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.0pt (10.6667px)",
+                "fontWeight": "bold"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(3) > .actions > li > .button[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"button\">More</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#f56a6a",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.0pt (10.6667px)",
+                "fontWeight": "bold"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(5) > .actions > li > .button[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"button\">More</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#f56a6a",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.0pt (10.6667px)",
+                "fontWeight": "bold"
+              }
+            },
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "article:nth-child(6) > .actions > li > .button[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"button\">More</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#f56a6a",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "8.0pt (10.6667px)",
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 2045,
+            "fix": {
+              "kind": "style",
+              "color": "#e91010"
+            },
+            "explanation": "set color to #e91010"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2045,
+          "fix": {
+            "kind": "style",
+            "color": "#e91010"
+          },
+          "explanation": "set color to #e91010"
+        },
+        "reviewLabel": "brand color changed: review"
+      }
+    },
+    {
+      "t": 7207,
+      "type": "working",
+      "jobId": "link-name-10"
+    },
+    {
+      "t": 8221,
+      "type": "attempt",
+      "jobId": "link-name-8",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2786,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the stylesheet hides (display: none), so it is not exposed to screen readers and the icon-only link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible icon and the existing markup/text unchanged."
+      }
+    },
+    {
+      "t": 8221,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-8",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-facebook-f",
+              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2786,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+            },
+            "explanation": "The link's only text lives in a <span class=\"label\"> that the stylesheet hides (display: none), so it is not exposed to screen readers and the icon-only link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible icon and the existing markup/text unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2786,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the stylesheet hides (display: none), so it is not exposed to screen readers and the icon-only link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible icon and the existing markup/text unchanged."
+        }
+      }
+    },
+    {
+      "t": 8221,
+      "type": "working",
+      "jobId": "link-name-11"
+    },
+    {
+      "t": 8273,
+      "type": "attempt",
+      "jobId": "link-name-7",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2841,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree, leaving the icon-only link without an accessible name. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible markup and text unchanged."
+      }
+    },
+    {
+      "t": 8273,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-7",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-twitter",
+              "html": "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2841,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+            },
+            "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree, leaving the icon-only link without an accessible name. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible markup and text unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2841,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree, leaving the icon-only link without an accessible name. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible markup and text unchanged."
+        }
+      }
+    },
+    {
+      "t": 8273,
+      "type": "working",
+      "jobId": "link-name-12"
+    },
+    {
+      "t": 8275,
+      "type": "attempt",
+      "jobId": "link-name-9",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2838,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\" aria-label=\"Snapchat\"><span class=\"label\">Snapchat</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides from the accessibility tree (display:none/text-indent), so the anchor has no discernible name. Adding aria-label=\"Snapchat\" gives the link an accessible name while leaving the visible icon and the existing span text untouched."
+      }
+    },
+    {
+      "t": 8275,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-9",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-snapchat-ghost",
+              "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\"><span class=\"label\">Snapchat</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2838,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\" aria-label=\"Snapchat\"><span class=\"label\">Snapchat</span></a>"
+            },
+            "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides from the accessibility tree (display:none/text-indent), so the anchor has no discernible name. Adding aria-label=\"Snapchat\" gives the link an accessible name while leaving the visible icon and the existing span text untouched."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2838,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\" aria-label=\"Snapchat\"><span class=\"label\">Snapchat</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides from the accessibility tree (display:none/text-indent), so the anchor has no discernible name. Adding aria-label=\"Snapchat\" gives the link an accessible name while leaving the visible icon and the existing span text untouched."
+        }
+      }
+    },
+    {
+      "t": 8275,
+      "type": "working",
+      "jobId": "link-name-13"
+    },
+    {
+      "t": 8809,
+      "type": "attempt",
+      "jobId": "html-has-lang-6",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 3611,
+        "fix": {
+          "kind": "html",
+          "html": "<html lang=\"en\">"
+        },
+        "explanation": "Added lang=\"en\" to the <html> element, since the page's visible content (title, headings, and body copy) is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+      }
+    },
+    {
+      "t": 8809,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "html-has-lang-6",
+          "ruleId": "html-has-lang",
+          "nodes": [
+            {
+              "ruleId": "html-has-lang",
+              "impact": "serious",
+              "description": "Ensure every HTML document has a lang attribute",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+              "target": "html",
+              "html": "<html>",
+              "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 3611,
+            "fix": {
+              "kind": "html",
+              "html": "<html lang=\"en\">"
+            },
+            "explanation": "Added lang=\"en\" to the <html> element, since the page's visible content (title, headings, and body copy) is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 3611,
+          "fix": {
+            "kind": "html",
+            "html": "<html lang=\"en\">"
+          },
+          "explanation": "Added lang=\"en\" to the <html> element, since the page's visible content (title, headings, and body copy) is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+        }
+      }
+    },
+    {
+      "t": 8809,
+      "type": "working",
+      "jobId": "link-name-14"
+    },
+    {
+      "t": 10211,
+      "type": "attempt",
+      "jobId": "link-name-10",
+      "attempt": {
+        "n": 1,
+        "model": "glm-5p3",
+        "ms": 3004,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+        },
+        "explanation": "The .label span is visually hidden by the site's CSS (common in this template), leaving the link without accessible text. Adding aria-label=\"Instagram\" provides a discernible name while keeping the visible markup unchanged."
+      }
+    },
+    {
+      "t": 10211,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-10",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-instagram",
+              "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "glm-5p3",
+            "ms": 3004,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+            },
+            "explanation": "The .label span is visually hidden by the site's CSS (common in this template), leaving the link without accessible text. Adding aria-label=\"Instagram\" provides a discernible name while keeping the visible markup unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "glm-5p3",
+          "ms": 3004,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+          },
+          "explanation": "The .label span is visually hidden by the site's CSS (common in this template), leaving the link without accessible text. Adding aria-label=\"Instagram\" provides a discernible name while keeping the visible markup unchanged."
+        }
+      }
+    },
+    {
+      "t": 10211,
+      "type": "working",
+      "jobId": "link-name-15"
+    },
+    {
+      "t": 10772,
+      "type": "attempt",
+      "jobId": "link-name-11",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2551,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-medium-m\" aria-label=\"Medium\"><span class=\"label\">Medium</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet hides with display:none, so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Medium\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+      }
+    },
+    {
+      "t": 10772,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-11",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".fa-medium-m",
+              "html": "<a href=\"#\" class=\"icon brands fa-medium-m\"><span class=\"label\">Medium</span></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2551,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"icon brands fa-medium-m\" aria-label=\"Medium\"><span class=\"label\">Medium</span></a>"
+            },
+            "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet hides with display:none, so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Medium\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2551,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-medium-m\" aria-label=\"Medium\"><span class=\"label\">Medium</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet hides with display:none, so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Medium\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+        }
+      }
+    },
+    {
+      "t": 10772,
+      "type": "working",
+      "jobId": "link-name-16"
+    },
+    {
+      "t": 11049,
+      "type": "attempt",
+      "jobId": "link-name-13",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2774,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"Craft supplies on a blue work surface, including rolls of washi tape, a rotary cutter, red-handled scissors, a craft knife, and a cutting mat\"></a>"
+        },
+        "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Adding descriptive alt text to the image gives the link discernible text that screen readers announce, while keeping the visible content unchanged."
+      }
+    },
+    {
+      "t": 11049,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-13",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".posts > article:nth-child(2) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 2774,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"Craft supplies on a blue work surface, including rolls of washi tape, a rotary cutter, red-handled scissors, a craft knife, and a cutting mat\"></a>"
+            },
+            "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Adding descriptive alt text to the image gives the link discernible text that screen readers announce, while keeping the visible content unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2774,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"Craft supplies on a blue work surface, including rolls of washi tape, a rotary cutter, red-handled scissors, a craft knife, and a cutting mat\"></a>"
+          },
+          "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Adding descriptive alt text to the image gives the link discernible text that screen readers announce, while keeping the visible content unchanged."
+        }
+      }
+    },
+    {
+      "t": 11049,
+      "type": "working",
+      "jobId": "link-name-17"
+    },
+    {
+      "t": 11848,
+      "type": "attempt",
+      "jobId": "link-name-14",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 3039,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"Woman in sunglasses and a floral dress standing in front of a green vintage van\"></a>"
+        },
+        "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Adding descriptive alt text to the image gives the link discernible text for screen readers while keeping the visible content unchanged."
+      }
+    },
+    {
+      "t": 11848,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-14",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".posts > article:nth-child(3) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 3039,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"Woman in sunglasses and a floral dress standing in front of a green vintage van\"></a>"
+            },
+            "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Adding descriptive alt text to the image gives the link discernible text for screen readers while keeping the visible content unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 3039,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"Woman in sunglasses and a floral dress standing in front of a green vintage van\"></a>"
+          },
+          "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Adding descriptive alt text to the image gives the link discernible text for screen readers while keeping the visible content unchanged."
+        }
+      }
+    },
+    {
+      "t": 11848,
+      "type": "working",
+      "jobId": "link-name-18"
+    },
+    {
+      "t": 11926,
+      "type": "attempt",
+      "jobId": "link-name-12",
+      "attempt": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 3653,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\" aria-label=\"Interdum aenean\"><img src=\"images/pic01.jpg\" alt=\"Woman in a dark wide-brimmed hat looking to the side\"></a>"
+        },
+        "explanation": "Added an aria-label matching the article heading so the link has a discernible accessible name, and replaced the empty alt attribute with a concise description of the meaningful image."
+      }
+    },
+    {
+      "t": 11927,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-12",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".posts > article:nth-child(1) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic01.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "kimi-k3p1-pro-ultrafast +vision",
+            "ms": 3653,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\" aria-label=\"Interdum aenean\"><img src=\"images/pic01.jpg\" alt=\"Woman in a dark wide-brimmed hat looking to the side\"></a>"
+            },
+            "explanation": "Added an aria-label matching the article heading so the link has a discernible accessible name, and replaced the empty alt attribute with a concise description of the meaningful image."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 3653,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\" aria-label=\"Interdum aenean\"><img src=\"images/pic01.jpg\" alt=\"Woman in a dark wide-brimmed hat looking to the side\"></a>"
+          },
+          "explanation": "Added an aria-label matching the article heading so the link has a discernible accessible name, and replaced the empty alt attribute with a concise description of the meaningful image."
+        }
+      }
+    },
+    {
+      "t": 11927,
+      "type": "working",
+      "jobId": "link-name-19"
+    },
+    {
+      "t": 14746,
+      "type": "attempt",
+      "jobId": "link-name-16",
+      "attempt": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 3974,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"Profile portrait of a man wearing glasses and a dark wide-brimmed hat\"></a>"
+        },
+        "explanation": "Added a descriptive image alternative based on the screenshot. The alt text supplies an accessible name for the image-only link while leaving all visible text unchanged."
+      }
+    },
+    {
+      "t": 14746,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-16",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "article:nth-child(5) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "kimi-k3p1-pro-ultrafast +vision",
+            "ms": 3974,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"Profile portrait of a man wearing glasses and a dark wide-brimmed hat\"></a>"
+            },
+            "explanation": "Added a descriptive image alternative based on the screenshot. The alt text supplies an accessible name for the image-only link while leaving all visible text unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 3974,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"Profile portrait of a man wearing glasses and a dark wide-brimmed hat\"></a>"
+          },
+          "explanation": "Added a descriptive image alternative based on the screenshot. The alt text supplies an accessible name for the image-only link while leaving all visible text unchanged."
+        }
+      }
+    },
+    {
+      "t": 14746,
+      "type": "working",
+      "jobId": "link-name-20"
+    },
+    {
+      "t": 14752,
+      "type": "attempt",
+      "jobId": "link-name-15",
+      "attempt": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 4541,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"A blond person wearing sunglasses sits cross-legged on a rooftop with a city skyline behind them\"></a>"
+        },
+        "explanation": "Replaced the empty alt attribute with a concise description of the meaningful photo. The image's alternative text now provides the link with a discernible accessible name."
+      }
+    },
+    {
+      "t": 14752,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-15",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "article:nth-child(4) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "kimi-k3p1-pro-ultrafast +vision",
+            "ms": 4541,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"A blond person wearing sunglasses sits cross-legged on a rooftop with a city skyline behind them\"></a>"
+            },
+            "explanation": "Replaced the empty alt attribute with a concise description of the meaningful photo. The image's alternative text now provides the link with a discernible accessible name."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 4541,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"A blond person wearing sunglasses sits cross-legged on a rooftop with a city skyline behind them\"></a>"
+          },
+          "explanation": "Replaced the empty alt attribute with a concise description of the meaningful photo. The image's alternative text now provides the link with a discernible accessible name."
+        }
+      }
+    },
+    {
+      "t": 14752,
+      "type": "working",
+      "jobId": "meta-viewport-21"
+    },
+    {
+      "t": 14788,
+      "type": "attempt",
+      "jobId": "link-name-18",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2940,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\" aria-label=\"View photo of a brown bear\"><img src=\"images/pic07.jpg\" alt=\"Close-up of a brown bear's face\"></a>"
+        },
+        "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Added an aria-label to the link describing its purpose and gave the meaningful image a descriptive alt text based on the screenshot (a brown bear's face). Visible content is unchanged."
+      }
+    },
+    {
+      "t": 14788,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-18",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".mini-posts > article:nth-child(1) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic07.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 2940,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\" aria-label=\"View photo of a brown bear\"><img src=\"images/pic07.jpg\" alt=\"Close-up of a brown bear's face\"></a>"
+            },
+            "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Added an aria-label to the link describing its purpose and gave the meaningful image a descriptive alt text based on the screenshot (a brown bear's face). Visible content is unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2940,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\" aria-label=\"View photo of a brown bear\"><img src=\"images/pic07.jpg\" alt=\"Close-up of a brown bear's face\"></a>"
+          },
+          "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Added an aria-label to the link describing its purpose and gave the meaningful image a descriptive alt text based on the screenshot (a brown bear's face). Visible content is unchanged."
+        }
+      }
+    },
+    {
+      "t": 14912,
+      "type": "attempt",
+      "jobId": "link-name-17",
+      "attempt": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 3863,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"Vintage folding camera on a wooden surface\"></a>"
+        },
+        "explanation": "Added a descriptive text alternative to the meaningful image, which also provides the link with a discernible accessible name."
+      }
+    },
+    {
+      "t": 14912,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-17",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": "article:nth-child(6) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "kimi-k3p1-pro-ultrafast +vision",
+            "ms": 3863,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"Vintage folding camera on a wooden surface\"></a>"
+            },
+            "explanation": "Added a descriptive text alternative to the meaningful image, which also provides the link with a discernible accessible name."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 3863,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"Vintage folding camera on a wooden surface\"></a>"
+          },
+          "explanation": "Added a descriptive text alternative to the meaningful image, which also provides the link with a discernible accessible name."
+        }
+      }
+    },
+    {
+      "t": 14997,
+      "type": "attempt",
+      "jobId": "link-name-19",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 3070,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"Rocky mountain peak lit by warm sunlight against a pale sky\"></a>"
+        },
+        "explanation": "The link contains only an image whose alt text was empty, leaving it with no accessible name. Adding descriptive alt text to the image gives the link a discernible name for screen readers while keeping the visible content unchanged."
+      }
+    },
+    {
+      "t": 14997,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-19",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".mini-posts > article:nth-child(2) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 3070,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"Rocky mountain peak lit by warm sunlight against a pale sky\"></a>"
+            },
+            "explanation": "The link contains only an image whose alt text was empty, leaving it with no accessible name. Adding descriptive alt text to the image gives the link a discernible name for screen readers while keeping the visible content unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 3070,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"Rocky mountain peak lit by warm sunlight against a pale sky\"></a>"
+          },
+          "explanation": "The link contains only an image whose alt text was empty, leaving it with no accessible name. Adding descriptive alt text to the image gives the link a discernible name for screen readers while keeping the visible content unchanged."
+        }
+      }
+    },
+    {
+      "t": 16097,
+      "type": "attempt",
+      "jobId": "meta-viewport-21",
+      "attempt": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1345,
+        "fix": {
+          "kind": "html",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        },
+        "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+      }
+    },
+    {
+      "t": 16097,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "meta-viewport-21",
+          "ruleId": "meta-viewport",
+          "nodes": [
+            {
+              "ruleId": "meta-viewport",
+              "impact": "moderate",
+              "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+              "failureSummary": "Fix any of the following:\n  user-scalable=no on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deterministic",
+            "ms": 1345,
+            "fix": {
+              "kind": "html",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+            },
+            "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1345,
+          "fix": {
+            "kind": "html",
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          },
+          "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+        }
+      }
+    },
+    {
+      "t": 17503,
+      "type": "attempt",
+      "jobId": "link-name-20",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2757,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"Person typing on a laptop at a wooden desk\"></a>"
+        },
+        "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Giving the image descriptive alt text provides the link with discernible text for screen readers while keeping the visible content unchanged."
+      }
+    },
+    {
+      "t": 17503,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "link-name-20",
+          "ruleId": "link-name",
+          "nodes": [
+            {
+              "ruleId": "link-name",
+              "impact": "serious",
+              "description": "Ensure links have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+              "target": ".mini-posts > article:nth-child(3) > .image[href=\"#\"]",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"\"></a>",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 2757,
+            "fix": {
+              "kind": "html",
+              "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"Person typing on a laptop at a wooden desk\"></a>"
+            },
+            "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Giving the image descriptive alt text provides the link with discernible text for screen readers while keeping the visible content unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2757,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"Person typing on a laptop at a wooden desk\"></a>"
+          },
+          "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Giving the image descriptive alt text provides the link with discernible text for screen readers while keeping the visible content unchanged."
+        }
+      }
+    },
+    {
+      "t": 19215,
+      "type": "final",
+      "metrics": {
+        "before": 34,
+        "fixed": 34,
+        "toReview": 18,
+        "remaining": 0,
+        "rejectedAttempts": 0,
+        "newViolations": 0,
+        "byImpact": {
+          "critical": {
+            "before": 0,
+            "after": 0
+          },
+          "serious": {
+            "before": 33,
+            "after": 0
+          },
+          "moderate": {
+            "before": 1,
+            "after": 0
+          },
+          "minor": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "ms": 19215
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job": {
+        "id": "color-contrast-0",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": ".logo",
+            "html": "<a href=\"index.html\" class=\"logo\"><strong>Editorial</strong> by HTML5 UP</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "11.3pt (15px)",
+              "fontWeight": "normal"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2456,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2456,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-1",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "header > p",
+            "html": "<p>A free and fully responsive site template</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2454,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2454,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-2",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "#banner > .content > p",
+            "html": "<p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2181,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2181,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-3",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": ".big",
+            "html": "<a href=\"#\" class=\"button big\">Learn More</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#f56a6a",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.0pt (10.6667px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2451,
+          "fix": {
+            "kind": "style",
+            "color": "#e91010"
+          },
+          "explanation": "set color to #e91010"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2451,
+        "fix": {
+          "kind": "style",
+          "color": "#e91010"
+        },
+        "explanation": "set color to #e91010"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-4",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(1) > .content > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(2) > .content > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(3) > .content > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(4) > .content > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": ".posts > article:nth-child(1) > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": ".posts > article:nth-child(2) > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": ".posts > article:nth-child(3) > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(4) > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(5) > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(6) > p",
+            "html": "<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.6 (foreground color: #7f888f, background color: #ffffff, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#7f888f",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "10.0pt (13.3333px)",
+              "fontWeight": "normal"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2217,
+          "fix": {
+            "kind": "style",
+            "color": "#6d767d"
+          },
+          "explanation": "set color to #6d767d"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2217,
+        "fix": {
+          "kind": "style",
+          "color": "#6d767d"
+        },
+        "explanation": "set color to #6d767d"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "color-contrast-5",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(1) > .actions > li > .button[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"button\">More</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#f56a6a",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.0pt (10.6667px)",
+              "fontWeight": "bold"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(3) > .actions > li > .button[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"button\">More</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#f56a6a",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.0pt (10.6667px)",
+              "fontWeight": "bold"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(5) > .actions > li > .button[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"button\">More</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#f56a6a",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.0pt (10.6667px)",
+              "fontWeight": "bold"
+            }
+          },
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "article:nth-child(6) > .actions > li > .button[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"button\">More</a>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #f56a6a, background color: #ffffff, font size: 8.0pt (10.6667px), font weight: bold). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#f56a6a",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "8.0pt (10.6667px)",
+              "fontWeight": "bold"
+            }
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 2045,
+          "fix": {
+            "kind": "style",
+            "color": "#e91010"
+          },
+          "explanation": "set color to #e91010"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 2045,
+        "fix": {
+          "kind": "style",
+          "color": "#e91010"
+        },
+        "explanation": "set color to #e91010"
+      },
+      "reviewLabel": "brand color changed: review"
+    },
+    {
+      "job": {
+        "id": "html-has-lang-6",
+        "ruleId": "html-has-lang",
+        "nodes": [
+          {
+            "ruleId": "html-has-lang",
+            "impact": "serious",
+            "description": "Ensure every HTML document has a lang attribute",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "target": "html",
+            "html": "<html>",
+            "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 3611,
+          "fix": {
+            "kind": "html",
+            "html": "<html lang=\"en\">"
+          },
+          "explanation": "Added lang=\"en\" to the <html> element, since the page's visible content (title, headings, and body copy) is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 3611,
+        "fix": {
+          "kind": "html",
+          "html": "<html lang=\"en\">"
+        },
+        "explanation": "Added lang=\"en\" to the <html> element, since the page's visible content (title, headings, and body copy) is written in English. This satisfies the html-has-lang rule and lets assistive technology select the correct pronunciation rules."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-7",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-twitter",
+            "html": "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2841,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+          },
+          "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree, leaving the icon-only link without an accessible name. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible markup and text unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2841,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a>"
+        },
+        "explanation": "The inner <span class=\"label\"> is visually hidden by the template's CSS (display: none), so it contributes no text to the accessibility tree, leaving the icon-only link without an accessible name. Adding aria-label=\"Twitter\" gives the link a discernible name while keeping the visible markup and text unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-8",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-facebook-f",
+            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2786,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the stylesheet hides (display: none), so it is not exposed to screen readers and the icon-only link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible icon and the existing markup/text unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2786,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the stylesheet hides (display: none), so it is not exposed to screen readers and the icon-only link has no accessible name. Adding aria-label=\"Facebook\" gives the link a discernible name while keeping the visible icon and the existing markup/text unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-9",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-snapchat-ghost",
+            "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\"><span class=\"label\">Snapchat</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2838,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\" aria-label=\"Snapchat\"><span class=\"label\">Snapchat</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides from the accessibility tree (display:none/text-indent), so the anchor has no discernible name. Adding aria-label=\"Snapchat\" gives the link an accessible name while leaving the visible icon and the existing span text untouched."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2838,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\" aria-label=\"Snapchat\"><span class=\"label\">Snapchat</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the template's CSS hides from the accessibility tree (display:none/text-indent), so the anchor has no discernible name. Adding aria-label=\"Snapchat\" gives the link an accessible name while leaving the visible icon and the existing span text untouched."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-10",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-instagram",
+            "html": "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "glm-5p3",
+          "ms": 3004,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+          },
+          "explanation": "The .label span is visually hidden by the site's CSS (common in this template), leaving the link without accessible text. Adding aria-label=\"Instagram\" provides a discernible name while keeping the visible markup unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "glm-5p3",
+        "ms": 3004,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a>"
+        },
+        "explanation": "The .label span is visually hidden by the site's CSS (common in this template), leaving the link without accessible text. Adding aria-label=\"Instagram\" provides a discernible name while keeping the visible markup unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-11",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".fa-medium-m",
+            "html": "<a href=\"#\" class=\"icon brands fa-medium-m\"><span class=\"label\">Medium</span></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2551,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"icon brands fa-medium-m\" aria-label=\"Medium\"><span class=\"label\">Medium</span></a>"
+          },
+          "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet hides with display:none, so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Medium\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2551,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"icon brands fa-medium-m\" aria-label=\"Medium\"><span class=\"label\">Medium</span></a>"
+        },
+        "explanation": "The link's only text lives in a <span class=\"label\"> that the icon-font stylesheet hides with display:none, so it contributes nothing to the accessible name and the link is announced as empty. Adding aria-label=\"Medium\" gives the link a discernible name while leaving the visible icon and markup unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-12",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".posts > article:nth-child(1) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic01.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 3653,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\" aria-label=\"Interdum aenean\"><img src=\"images/pic01.jpg\" alt=\"Woman in a dark wide-brimmed hat looking to the side\"></a>"
+          },
+          "explanation": "Added an aria-label matching the article heading so the link has a discernible accessible name, and replaced the empty alt attribute with a concise description of the meaningful image."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 3653,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\" aria-label=\"Interdum aenean\"><img src=\"images/pic01.jpg\" alt=\"Woman in a dark wide-brimmed hat looking to the side\"></a>"
+        },
+        "explanation": "Added an aria-label matching the article heading so the link has a discernible accessible name, and replaced the empty alt attribute with a concise description of the meaningful image."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-13",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".posts > article:nth-child(2) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2774,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"Craft supplies on a blue work surface, including rolls of washi tape, a rotary cutter, red-handled scissors, a craft knife, and a cutting mat\"></a>"
+          },
+          "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Adding descriptive alt text to the image gives the link discernible text that screen readers announce, while keeping the visible content unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2774,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"Craft supplies on a blue work surface, including rolls of washi tape, a rotary cutter, red-handled scissors, a craft knife, and a cutting mat\"></a>"
+        },
+        "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Adding descriptive alt text to the image gives the link discernible text that screen readers announce, while keeping the visible content unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-14",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".posts > article:nth-child(3) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 3039,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"Woman in sunglasses and a floral dress standing in front of a green vintage van\"></a>"
+          },
+          "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Adding descriptive alt text to the image gives the link discernible text for screen readers while keeping the visible content unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 3039,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"Woman in sunglasses and a floral dress standing in front of a green vintage van\"></a>"
+        },
+        "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Adding descriptive alt text to the image gives the link discernible text for screen readers while keeping the visible content unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-15",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": "article:nth-child(4) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 4541,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"A blond person wearing sunglasses sits cross-legged on a rooftop with a city skyline behind them\"></a>"
+          },
+          "explanation": "Replaced the empty alt attribute with a concise description of the meaningful photo. The image's alternative text now provides the link with a discernible accessible name."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 4541,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"A blond person wearing sunglasses sits cross-legged on a rooftop with a city skyline behind them\"></a>"
+        },
+        "explanation": "Replaced the empty alt attribute with a concise description of the meaningful photo. The image's alternative text now provides the link with a discernible accessible name."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-16",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": "article:nth-child(5) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 3974,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"Profile portrait of a man wearing glasses and a dark wide-brimmed hat\"></a>"
+          },
+          "explanation": "Added a descriptive image alternative based on the screenshot. The alt text supplies an accessible name for the image-only link while leaving all visible text unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 3974,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"Profile portrait of a man wearing glasses and a dark wide-brimmed hat\"></a>"
+        },
+        "explanation": "Added a descriptive image alternative based on the screenshot. The alt text supplies an accessible name for the image-only link while leaving all visible text unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-17",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": "article:nth-child(6) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "kimi-k3p1-pro-ultrafast +vision",
+          "ms": 3863,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"Vintage folding camera on a wooden surface\"></a>"
+          },
+          "explanation": "Added a descriptive text alternative to the meaningful image, which also provides the link with a discernible accessible name."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "kimi-k3p1-pro-ultrafast +vision",
+        "ms": 3863,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"Vintage folding camera on a wooden surface\"></a>"
+        },
+        "explanation": "Added a descriptive text alternative to the meaningful image, which also provides the link with a discernible accessible name."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-18",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".mini-posts > article:nth-child(1) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic07.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2940,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\" aria-label=\"View photo of a brown bear\"><img src=\"images/pic07.jpg\" alt=\"Close-up of a brown bear's face\"></a>"
+          },
+          "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Added an aria-label to the link describing its purpose and gave the meaningful image a descriptive alt text based on the screenshot (a brown bear's face). Visible content is unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2940,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\" aria-label=\"View photo of a brown bear\"><img src=\"images/pic07.jpg\" alt=\"Close-up of a brown bear's face\"></a>"
+        },
+        "explanation": "The link contains only an image with an empty alt, so it has no accessible name. Added an aria-label to the link describing its purpose and gave the meaningful image a descriptive alt text based on the screenshot (a brown bear's face). Visible content is unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-19",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".mini-posts > article:nth-child(2) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 3070,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"Rocky mountain peak lit by warm sunlight against a pale sky\"></a>"
+          },
+          "explanation": "The link contains only an image whose alt text was empty, leaving it with no accessible name. Adding descriptive alt text to the image gives the link a discernible name for screen readers while keeping the visible content unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 3070,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"Rocky mountain peak lit by warm sunlight against a pale sky\"></a>"
+        },
+        "explanation": "The link contains only an image whose alt text was empty, leaving it with no accessible name. Adding descriptive alt text to the image gives the link a discernible name for screen readers while keeping the visible content unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "link-name-20",
+        "ruleId": "link-name",
+        "nodes": [
+          {
+            "ruleId": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "target": ".mini-posts > article:nth-child(3) > .image[href=\"#\"]",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"\"></a>",
+            "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2757,
+          "fix": {
+            "kind": "html",
+            "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"Person typing on a laptop at a wooden desk\"></a>"
+          },
+          "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Giving the image descriptive alt text provides the link with discernible text for screen readers while keeping the visible content unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2757,
+        "fix": {
+          "kind": "html",
+          "html": "<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"Person typing on a laptop at a wooden desk\"></a>"
+        },
+        "explanation": "The link contained only an image with an empty alt attribute, so it had no accessible name. Giving the image descriptive alt text provides the link with discernible text for screen readers while keeping the visible content unchanged."
+      }
+    },
+    {
+      "job": {
+        "id": "meta-viewport-21",
+        "ruleId": "meta-viewport",
+        "nodes": [
+          {
+            "ruleId": "meta-viewport",
+            "impact": "moderate",
+            "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+            "target": "meta[name=\"viewport\"]",
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+            "failureSummary": "Fix any of the following:\n  user-scalable=no on <meta> tag disables zooming on mobile devices"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deterministic",
+          "ms": 1345,
+          "fix": {
+            "kind": "html",
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          },
+          "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deterministic",
+        "ms": 1345,
+        "fix": {
+          "kind": "html",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        },
+        "explanation": "allow zoom: removed user-scalable=no / low maximum-scale"
+      }
+    }
+  ],
+  "metrics": {
+    "before": 34,
+    "fixed": 34,
+    "toReview": 18,
+    "remaining": 0,
+    "rejectedAttempts": 0,
+    "newViolations": 0,
+    "byImpact": {
+      "critical": {
+        "before": 0,
+        "after": 0
+      },
+      "serious": {
+        "before": 33,
+        "after": 0
+      },
+      "moderate": {
+        "before": 1,
+        "after": 0
+      },
+      "minor": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "ms": 19215
+  },
+  "beforeHtml": "<!DOCTYPE html><html><head><base href=\"https://html5up.net/uploads/demos/editorial/\">\n\t\t<title>Editorial by HTML5 UP</title>\n\t\t<meta charset=\"utf-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">\n\t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\">\n\t</head>\n\t<body class=\"\">\n\n\t\t<!-- Wrapper -->\n\t\t\t<div id=\"wrapper\">\n\n\t\t\t\t<!-- Main -->\n\t\t\t\t\t<div id=\"main\">\n\t\t\t\t\t\t<div class=\"inner\">\n\n\t\t\t\t\t\t\t<!-- Header -->\n\t\t\t\t\t\t\t\t<header id=\"header\">\n\t\t\t\t\t\t\t\t\t<a href=\"index.html\" class=\"logo\"><strong>Editorial</strong> by HTML5 UP</a>\n\t\t\t\t\t\t\t\t\t<ul class=\"icons\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-snapchat-ghost\"><span class=\"label\">Snapchat</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-medium-m\"><span class=\"label\">Medium</span></a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</header>\n\n\t\t\t\t\t\t\t<!-- Banner -->\n\t\t\t\t\t\t\t\t<section id=\"banner\">\n\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t\t<h1>Hi, I’m Editorial<br>\n\t\t\t\t\t\t\t\t\t\t\tby HTML5 UP</h1>\n\t\t\t\t\t\t\t\t\t\t\t<p>A free and fully responsive site template</p>\n\t\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim ullamcorper eu. Proin aliquam facilisis ante interdum congue. Integer mollis, nisl amet convallis, porttitor magna ullamcorper, amet egestas mauris. Ut magna finibus nisi nec lacinia. Nam maximus erat id euismod egestas. Pellentesque sapien ac quam. Lorem ipsum dolor sit nullam.</p>\n\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button big\">Learn More</a></li>\n\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<span class=\"image object\">\n\t\t\t\t\t\t\t\t\t\t<img src=\"images/pic10.jpg\" alt=\"\">\n\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Erat lacinia</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<div class=\"features\">\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon fa-gem\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Portitor ullamcorper</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon solid fa-paper-plane\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Sapien veroeros</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon solid fa-rocket\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Quam lorem ipsum</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon solid fa-signal\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Sed magna finibus</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Ipsum sed dolor</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<div class=\"posts\">\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic01.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Interdum aenean</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Nulla amet dolore</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Tempus ullamcorper</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Sed etiam facilis</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Feugiat lorem aenean</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Amet varius aliquam</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Sidebar -->\n\t\t\t\t\t<div id=\"sidebar\" class=\"inactive\">\n\t\t\t\t\t\t<div class=\"inner\">\n\n\t\t\t\t\t\t\t<!-- Search -->\n\t\t\t\t\t\t\t\t<section id=\"search\" class=\"alt\">\n\t\t\t\t\t\t\t\t\t<form method=\"post\" action=\"#\">\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"query\" id=\"query\" placeholder=\"Search\">\n\t\t\t\t\t\t\t\t\t</form>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Menu -->\n\t\t\t\t\t\t\t\t<nav id=\"menu\">\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Menu</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"index.html\">Homepage</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"generic.html\">Generic</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"elements.html\">Elements</a></li>\n\t\t\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"opener\">Submenu</span>\n\t\t\t\t\t\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Lorem Dolor</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Ipsum Adipiscing</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Tempus Magna</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Feugiat Veroeros</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Etiam Dolore</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Adipiscing</a></li>\n\t\t\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"opener\">Another Submenu</span>\n\t\t\t\t\t\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Lorem Dolor</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Ipsum Adipiscing</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Tempus Magna</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Feugiat Veroeros</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Maximus Erat</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Sapien Mauris</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Amet Lacinia</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</nav>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Ante interdum</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<div class=\"mini-posts\">\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic07.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Get in touch</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<p>Sed varius enim lorem ullamcorper dolore aliquam aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin sed aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"contact\">\n\t\t\t\t\t\t\t\t\t\t<li class=\"icon solid fa-envelope\"><a href=\"#\">information@untitled.tld</a></li>\n\t\t\t\t\t\t\t\t\t\t<li class=\"icon solid fa-phone\">(000) 000-0000</li>\n\t\t\t\t\t\t\t\t\t\t<li class=\"icon solid fa-home\">1234 Somewhere Road #8254<br>\n\t\t\t\t\t\t\t\t\t\tNashville, TN 00000-0000</li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Footer -->\n\t\t\t\t\t\t\t\t<footer id=\"footer\">\n\t\t\t\t\t\t\t\t\t<p class=\"copyright\">© Untitled. All rights reserved. Demo Images: <a href=\"https://unsplash.com\">Unsplash</a>. Design: <a href=\"https://html5up.net\">HTML5 UP</a>.</p>\n\t\t\t\t\t\t\t\t</footer>\n\n\t\t\t\t\t\t</div>\n\t\t\t\t\t<a href=\"#sidebar\" class=\"toggle\">Toggle</a></div>\n\n\t\t\t</div>\n\n\t\t<!-- Scripts -->\n\t\t\t<script src=\"assets/js/jquery.min.js\"></script>\n\t\t\t<script src=\"assets/js/browser.min.js\"></script>\n\t\t\t<script src=\"assets/js/breakpoints.min.js\"></script>\n\t\t\t<script src=\"assets/js/util.js\"></script>\n\t\t\t<script src=\"assets/js/main.js\"></script>\n\n\t<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092\" integrity=\"sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==\" data-cf-beacon=\"{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;94c63b3dde9346af869de07b85bb7aa1&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}\" crossorigin=\"anonymous\"></script>\n\n</body></html>",
+  "afterHtml": "<!DOCTYPE html><html lang=\"en\"><head><base href=\"https://html5up.net/uploads/demos/editorial/\">\n\t\t<title>Editorial by HTML5 UP</title>\n\t\t<meta charset=\"utf-8\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\">\n\t</head>\n\t<body class=\"\">\n\n\t\t<!-- Wrapper -->\n\t\t\t<div id=\"wrapper\">\n\n\t\t\t\t<!-- Main -->\n\t\t\t\t\t<div id=\"main\">\n\t\t\t\t\t\t<div class=\"inner\">\n\n\t\t\t\t\t\t\t<!-- Header -->\n\t\t\t\t\t\t\t\t<header id=\"header\">\n\t\t\t\t\t\t\t\t\t<a href=\"index.html\" class=\"logo\" style=\"color: rgb(109, 118, 125) !important;\"><strong>Editorial</strong> by HTML5 UP</a>\n\t\t\t\t\t\t\t\t\t<ul class=\"icons\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-twitter\" aria-label=\"Twitter\"><span class=\"label\">Twitter</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-facebook-f\" aria-label=\"Facebook\"><span class=\"label\">Facebook</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-snapchat-ghost\" aria-label=\"Snapchat\"><span class=\"label\">Snapchat</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-instagram\" aria-label=\"Instagram\"><span class=\"label\">Instagram</span></a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"icon brands fa-medium-m\" aria-label=\"Medium\"><span class=\"label\">Medium</span></a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</header>\n\n\t\t\t\t\t\t\t<!-- Banner -->\n\t\t\t\t\t\t\t\t<section id=\"banner\">\n\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t<header>\n\t\t\t\t\t\t\t\t\t\t\t<h1>Hi, I’m Editorial<br>\n\t\t\t\t\t\t\t\t\t\t\tby HTML5 UP</h1>\n\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">A free and fully responsive site template</p>\n\t\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim ullamcorper eu. Proin aliquam facilisis ante interdum congue. Integer mollis, nisl amet convallis, porttitor magna ullamcorper, amet egestas mauris. Ut magna finibus nisi nec lacinia. Nam maximus erat id euismod egestas. Pellentesque sapien ac quam. Lorem ipsum dolor sit nullam.</p>\n\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button big\" style=\"color: rgb(233, 16, 16) !important;\">Learn More</a></li>\n\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<span class=\"image object\">\n\t\t\t\t\t\t\t\t\t\t<img src=\"images/pic10.jpg\" alt=\"\">\n\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Erat lacinia</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<div class=\"features\">\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon fa-gem\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Portitor ullamcorper</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon solid fa-paper-plane\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Sapien veroeros</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon solid fa-rocket\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Quam lorem ipsum</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"icon solid fa-signal\"></span>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"content\">\n\t\t\t\t\t\t\t\t\t\t\t\t<h3>Sed magna finibus</h3>\n\t\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Ipsum sed dolor</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<div class=\"posts\">\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\" aria-label=\"Interdum aenean\"><img src=\"images/pic01.jpg\" alt=\"Woman in a dark wide-brimmed hat looking to the side\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Interdum aenean</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\" style=\"color: rgb(233, 16, 16) !important;\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic02.jpg\" alt=\"Craft supplies on a blue work surface, including rolls of washi tape, a rotary cutter, red-handled scissors, a craft knife, and a cutting mat\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Nulla amet dolore</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic03.jpg\" alt=\"Woman in sunglasses and a floral dress standing in front of a green vintage van\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Tempus ullamcorper</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\" style=\"color: rgb(233, 16, 16) !important;\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic04.jpg\" alt=\"A blond person wearing sunglasses sits cross-legged on a rooftop with a city skyline behind them\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Sed etiam facilis</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic05.jpg\" alt=\"Profile portrait of a man wearing glasses and a dark wide-brimmed hat\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Feugiat lorem aenean</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\" style=\"color: rgb(233, 16, 16) !important;\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic06.jpg\" alt=\"Vintage folding camera on a wooden surface\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<h3>Amet varius aliquam</h3>\n\t\t\t\t\t\t\t\t\t\t\t<p style=\"color: rgb(109, 118, 125) !important;\">Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\" style=\"color: rgb(233, 16, 16) !important;\">More</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\n\t\t\t\t<!-- Sidebar -->\n\t\t\t\t\t<div id=\"sidebar\" class=\"inactive\">\n\t\t\t\t\t\t<div class=\"inner\">\n\n\t\t\t\t\t\t\t<!-- Search -->\n\t\t\t\t\t\t\t\t<section id=\"search\" class=\"alt\">\n\t\t\t\t\t\t\t\t\t<form method=\"post\" action=\"#\">\n\t\t\t\t\t\t\t\t\t\t<input type=\"text\" name=\"query\" id=\"query\" placeholder=\"Search\">\n\t\t\t\t\t\t\t\t\t</form>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Menu -->\n\t\t\t\t\t\t\t\t<nav id=\"menu\">\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Menu</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"index.html\">Homepage</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"generic.html\">Generic</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"elements.html\">Elements</a></li>\n\t\t\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"opener\">Submenu</span>\n\t\t\t\t\t\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Lorem Dolor</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Ipsum Adipiscing</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Tempus Magna</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Feugiat Veroeros</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Etiam Dolore</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Adipiscing</a></li>\n\t\t\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"opener\">Another Submenu</span>\n\t\t\t\t\t\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Lorem Dolor</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Ipsum Adipiscing</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Tempus Magna</a></li>\n\t\t\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Feugiat Veroeros</a></li>\n\t\t\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Maximus Erat</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Sapien Mauris</a></li>\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\">Amet Lacinia</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</nav>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Ante interdum</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<div class=\"mini-posts\">\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\" aria-label=\"View photo of a brown bear\"><img src=\"images/pic07.jpg\" alt=\"Close-up of a brown bear's face\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic08.jpg\" alt=\"Rocky mountain peak lit by warm sunlight against a pale sky\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t\t<article>\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"#\" class=\"image\"><img src=\"images/pic09.jpg\" alt=\"Person typing on a laptop at a wooden desk\"></a>\n\t\t\t\t\t\t\t\t\t\t\t<p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore aliquam.</p>\n\t\t\t\t\t\t\t\t\t\t</article>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<ul class=\"actions\">\n\t\t\t\t\t\t\t\t\t\t<li><a href=\"#\" class=\"button\">More</a></li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Section -->\n\t\t\t\t\t\t\t\t<section>\n\t\t\t\t\t\t\t\t\t<header class=\"major\">\n\t\t\t\t\t\t\t\t\t\t<h2>Get in touch</h2>\n\t\t\t\t\t\t\t\t\t</header>\n\t\t\t\t\t\t\t\t\t<p>Sed varius enim lorem ullamcorper dolore aliquam aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin sed aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>\n\t\t\t\t\t\t\t\t\t<ul class=\"contact\">\n\t\t\t\t\t\t\t\t\t\t<li class=\"icon solid fa-envelope\"><a href=\"#\">information@untitled.tld</a></li>\n\t\t\t\t\t\t\t\t\t\t<li class=\"icon solid fa-phone\">(000) 000-0000</li>\n\t\t\t\t\t\t\t\t\t\t<li class=\"icon solid fa-home\">1234 Somewhere Road #8254<br>\n\t\t\t\t\t\t\t\t\t\tNashville, TN 00000-0000</li>\n\t\t\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t\t\t</section>\n\n\t\t\t\t\t\t\t<!-- Footer -->\n\t\t\t\t\t\t\t\t<footer id=\"footer\">\n\t\t\t\t\t\t\t\t\t<p class=\"copyright\">© Untitled. All rights reserved. Demo Images: <a href=\"https://unsplash.com\">Unsplash</a>. Design: <a href=\"https://html5up.net\">HTML5 UP</a>.</p>\n\t\t\t\t\t\t\t\t</footer>\n\n\t\t\t\t\t\t</div>\n\t\t\t\t\t<a href=\"#sidebar\" class=\"toggle\">Toggle</a></div>\n\n\t\t\t</div>\n\n\t\t<!-- Scripts -->\n\t\t\t<script src=\"assets/js/jquery.min.js\"></script>\n\t\t\t<script src=\"assets/js/browser.min.js\"></script>\n\t\t\t<script src=\"assets/js/breakpoints.min.js\"></script>\n\t\t\t<script src=\"assets/js/util.js\"></script>\n\t\t\t<script src=\"assets/js/main.js\"></script>\n\n\t<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092\" integrity=\"sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==\" data-cf-beacon=\"{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;94c63b3dde9346af869de07b85bb7aa1&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}\" crossorigin=\"anonymous\"></script>\n\n</body></html>",
+  "usage": {
+    "calls": 15,
+    "cachedCalls": 0,
+    "tokensIn": 9585,
+    "tokensOut": 4105,
+    "byModel": {
+      "deepseek-v4p1-flash-1214-ultrafast": {
+        "calls": 10,
+        "tokensIn": 6110,
+        "tokensOut": 2427
+      },
+      "glm-5p3": {
+        "calls": 1,
+        "tokensIn": 379,
+        "tokensOut": 121
+      },
+      "kimi-k3p1-pro-ultrafast": {
+        "calls": 4,
+        "tokensIn": 3096,
+        "tokensOut": 1557
+      }
+    }
+  },
+  "keyboard": {
+    "before": {
+      "stops": 36,
+      "unnamed": 15,
+      "unnamedExamples": [
+        "<a href=\"#\" class=\"icon brands fa-twitter\"><span class=\"label\">Twitter</span></a>",
+        "<a href=\"#\" class=\"icon brands fa-facebook-f\"><span class=\"label\">Facebook</span></a>",
+        "<a href=\"#\" class=\"icon brands fa-snapchat-ghost\"><span class=\"label\">Snapchat</span></a>",
+        "<a href=\"#\" class=\"icon brands fa-instagram\"><span class=\"label\">Instagram</span></a>",
+        "<a href=\"#\" class=\"icon brands fa-medium-m\"><span class=\"label\">Medium</span></a>"
+      ]
+    },
+    "after": {
+      "stops": 36,
+      "unnamed": 1,
+      "unnamedExamples": [
+        "<input type=\"text\" name=\"query\" id=\"query\" placeholder=\"Search\">"
+      ]
+    }
+  }
+}
