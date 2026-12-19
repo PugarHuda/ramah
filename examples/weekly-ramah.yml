@@ -1,6 +1,8 @@
 # Copy to .github/workflows/ in a static site's repo. Every Monday Ramah re-checks the site,
 # fixes what it can, verifies every fix and opens a PR (branch ramah/fixes-<date>) for a human to review.
 # A clean site passes without a PR; the job fails only if serious violations remain unfixed.
+# Repo setting once: Settings -> Actions -> General -> Workflow permissions ->
+# "Allow GitHub Actions to create and approve pull requests" (the PR is opened with the workflow token).
 name: weekly accessibility check
 on:
   schedule:

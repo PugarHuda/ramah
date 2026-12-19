@@ -71,7 +71,7 @@ npx tsx src/cli.ts https://ramah-demo-site.vercel.app/ --dry-run --crawl 4
     fireworks-api-key: ${{ secrets.FIREWORKS_API_KEY }}
 ```
 
-Set `dry-run: 'true'` for a scan-only gate without a key. On pull requests the action posts a summary comment (before → after per page, unnamed tab stops, what needs a human, which model wrote each fix); the `run.json` files and the HTML report are uploaded as the `ramah-runs` artifact. Ramah's own [CI](.github/workflows/ci.yml) runs the tests and gates its replay site with this action.
+Repo mode (`repo: .`) needs the repository setting **Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests"** (the PR is opened with the workflow token) and `permissions: contents: write, pull-requests: write` in the workflow, as in [`examples/weekly-ramah.yml`](examples/weekly-ramah.yml). Set `dry-run: 'true'` for a scan-only gate without a key. On pull requests the action posts a summary comment (before → after per page, unnamed tab stops, what needs a human, which model wrote each fix); the `run.json` files and the HTML report are uploaded as the `ramah-runs` artifact. Ramah's own [CI](.github/workflows/ci.yml) runs the tests and gates its replay site with this action.
 
 Repo mode edits the site's files, re-verifies them, commits to `ramah/fixes-<date>` and writes `ramah.patch`. With `--pr`, it also opens a pull request (this needs push rights; Ramah never forks):
 
