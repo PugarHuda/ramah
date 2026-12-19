@@ -91,4 +91,20 @@ test('sourceEditCheck allows attribute/text edits and refuses added, swapped or 
   assert.ok(sourceEditCheck('<div>x</div>', '<div role="presentation">x</div>'), 'must be rejected');
   assert.ok(sourceEditCheck('<button class="t">', '<button class="t" hidden>'), 'must be rejected');
   assert.ok(sourceEditCheck('<a href="/">', '<a href="/" aria-label="x" onclick="y">'), 'must be rejected');
+
+  // text insertions outside markup or inside script/style are refused
+  assert.ok(sourceEditCheck('<script>var a = 1;</script>', '<script>var a = 1; steal();</script>'), 'script text');
+  assert.ok(sourceEditCheck('<style>.a{color:red}</style>', '<style>.a{color:red;background:url(x)}</style>'), 'style text');
+  assert.ok(sourceEditCheck('const a = "x"', 'const a = "x"; steal()'), 'non-markup text');
+  assert.ok(sourceEditCheck('<p>Open daily</p>', '<p>Open daily; steal()</p>'), 'code punctuation in text');
+  // entity-encoded and whitespace-split javascript: in attribute values
+  assert.ok(sourceEditCheck('<img src="a.png" alt="Old">', '<img src="a.png" alt="java&#115;cript:alert(1)">'), 'encoded js');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" title="java\tscript:alert(1)">'), 'split js');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" aria-label="x" style="background:url(javascript:alert(1))">'), 'url js');
+  // resource-swapping attributes are not in the allowlist and cannot be re-valued
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" src="https://evil.test/x.js">'), 'src');
+  assert.ok(sourceEditCheck('<button type="button">x</button>', '<button type="submit">x</button>'), 'type swap');
+  assert.ok(sourceEditCheck('<a href="/a">x</a>', '<a href="/b">x</a>'), 'href swap');
+  assert.equal(sourceEditCheck('<p>Open daily</p>', '<p>Open daily 7am</p>'), null, 'plain text is allowed');
+  assert.equal(sourceEditCheck('<img src="a.png" alt="Old">', '<img src="a.png" alt="Bakery at sunrise">'), null, 'alt reword is allowed');
 });

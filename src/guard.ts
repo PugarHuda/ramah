@@ -32,9 +32,33 @@ export function guard(before: Facts, after: Facts): string | null {
 // An accessibility edit only adds attributes (from an allowlist, with literal values) or plain text.
 // Everything else in the element must stay byte-identical, so no code can be added, swapped or un-commented.
 
-const SAFE_ATTR = /^(aria-[a-z-]+|alt|title|lang|role|for|htmlFor|id|tabindex|tabIndex|class|className|rel|target|width|height|loading|decoding|autocomplete|type|name|placeholder|href|src|style|xml:lang|dir)$/;
+// Accessibility attributes only: no href/src/type/name/target/class, so a "fix" cannot swap resources or scripts.
+const SAFE_ATTR = /^(aria-[a-z-]+|alt|title|lang|role|for|htmlFor|tabindex|tabIndex|placeholder|style|xml:lang|dir)$/;
+// Existing attribute values that may be re-worded (text edits): never URLs, styles or bindings.
+const EDITABLE_VALUE_ATTR = /^(alt|title|aria-[a-z-]+|placeholder|lang|dir)$/i;
 const BAD_ATTR_PREFIX = /^(:|@|\[|\(|\*|#|x-|hx-|v-|ng-|on)/i;
-const BAD_VALUE = /javascript:|data:text\/html|url\s*\(|expression\s*\(/i;
+const BAD_VALUE = /javascript:|vbscript:|data:text\/html|url\s*\(|expression\s*\(|@import|behavior\s*:/i;
+
+/** Lowercase and decode entities / strip control chars and whitespace, so "java&#115;cript:" is caught. */
+export function normalizeForCheck(v: string): string {
+  return v
+    .replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);?/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&(colon|tab|newline|sol|bsol);/gi, (_, n: string) => {
+      const map: Record<string, string> = { colon: ':', tab: '\t', newline: '\n', sol: '/', bsol: '\\' };
+      return map[n.toLowerCase()] ?? '';
+    })
+    .replace(/[\u0000-\u0020\u007f]+/g, '')
+    .toLowerCase();
+}
+
+function valueCheck(name: string, value: string): string | null {
+  const norm = normalizeForCheck(value);
+  if (BAD_VALUE.test(norm)) return `unsafe value for ${name}`;
+  if (/[<>{}`]/.test(value) || /\$\(/.test(value) || /\{[{%]/.test(value)) return `code in the value of ${name}`;
+  if (name === 'style' && /[<>{};]/.test(value.replace(/\s*;\s*$/, ''))) return 'unsafe style value';
+  return null;
+}
 const FORBIDDEN_DELETED = /[<>{}`$=()]|<\?|<%|<!--|\/\*|\*\/|\/\//;
 const COMMENT_MARK = /<!--|-->|\/\*|\*\/|\{\{--/;
 
@@ -53,12 +77,11 @@ function attrListCheck(ins: string): string | null {
     const value = m[2] ?? m[3] ?? '';
     if (BAD_ATTR_PREFIX.test(name) || name.includes(':')) return `attribute not allowed in a source edit: ${name}`;
     if (!SAFE_ATTR.test(name)) return `attribute not in the accessibility allowlist: ${name}`;
-    if (BAD_VALUE.test(value)) return `unsafe value for ${name}`;
+    const vc = valueCheck(name, value);
+    if (vc) return vc;
     if (name === 'alt' && value.trim() === '') return 'empty alt on a meaningful image';
     if (name === 'aria-hidden' && value.trim() === 'true') return 'aria-hidden added';
     if (name === 'role' && /^(presentation|none)$/i.test(value.trim())) return 'presentation role added';
-    if (name === 'style' && /[<>{};]/.test(value.replace(/\s*;\s*$/, ''))) return 'unsafe style value';
-    if (/[<>{}`]/.test(value) || /\$\(/.test(value)) return `code in the value of ${name}`;
     i += m[0].length;
   }
   return null;
@@ -72,25 +95,59 @@ function insideTag(s: string, pos: number): boolean {
   return lt > gt;
 }
 
-/** True when `pos` is inside a quoted attribute value of the tag it sits in. */
-function insideAttrValue(s: string, pos: number): boolean {
-  if (!insideTag(s, pos)) return false;
+/** Name of the attribute whose quoted value contains `pos` (null when not inside one). */
+function attrValueAt(s: string, pos: number): { name: string; value: string } | null {
+  if (!insideTag(s, pos)) return null;
   const start = s.lastIndexOf('<', pos - 1);
+  const head = s.slice(start + 1, pos);
+  // last attribute with an opening quote that is not closed before pos
+  const m = /([A-Za-z_:@\[(*#][\w:.\-\[\]]*)\s*=\s*("|')/.exec(head.slice(head.lastIndexOf('>') + 1));
   let quote = '';
-  for (let i = start + 1; i < pos; i++) {
-    const c = s[i];
+  let qStart = -1;
+  let name = '';
+  for (let i = 0; i < head.length; i++) {
+    const c = head[i];
     if (quote) {
-      if (c === quote) quote = '';
-    } else if (c === '"' || c === "'") quote = c;
+      if (c === quote) {
+        quote = '';
+        name = '';
+      }
+    } else if (c === '"' || c === "'") {
+      const before = head.slice(0, i).match(/([A-Za-z_:@\[(*#][\w:.\-\[\]]*)\s*=\s*$/);
+      quote = c;
+      qStart = i;
+      name = before ? before[1] : '';
+    }
   }
-  return quote !== '';
+  if (!quote || !name) return null;
+  const end = s.indexOf(quote, pos);
+  return { name, value: s.slice(qStart + 1, end < 0 ? s.length : end) };
 }
 
-function insertedCheck(ins: string, inTag: boolean): string | null {
+/** True when `pos` sits inside a <script> or <style> element (text there is code, not content). */
+function insideRawTextElement(s: string, pos: number): boolean {
+  const before = s.slice(0, pos).toLowerCase();
+  const open = Math.max(before.lastIndexOf('<script'), before.lastIndexOf('<style'));
+  if (open < 0) return false;
+  const tag = before.startsWith('<script', open) ? '</script' : '</style';
+  return before.lastIndexOf(tag) < open;
+}
+
+const MARKUP_SNIPPET = /^<[A-Za-z][\s\S]*>$/;
+
+function insertedCheck(ins: string, inTag: boolean, ctx: { search: string; replace: string; aPos: number; bPos: number }): string | null {
   if (COMMENT_MARK.test(ins) || /<[?%]/.test(ins) || /\{[{%]/.test(ins)) return 'edit adds code to a source file';
   if (ins.trim() === '') return null;
   if (inTag) return attrListCheck(ins) ?? null;
-  if (/[<>{}`]|\$\(|javascript:/i.test(ins)) return 'edit adds code to a source file';
+  // Text content only: the edit must be inside a markup element and outside <script>/<style>.
+  if (!MARKUP_SNIPPET.test(ctx.search.trim()) || !MARKUP_SNIPPET.test(ctx.replace.trim())) {
+    return 'text may only be added inside a markup element';
+  }
+  if (insideRawTextElement(ctx.search, ctx.aPos) || insideRawTextElement(ctx.replace, ctx.bPos)) {
+    return 'edit touches a script or style block';
+  }
+  // Plain words and punctuation only: no code characters at all in text insertions.
+  if (/[<>{}`$\\/=();|]|javascript:|<!--|-->/i.test(ins)) return 'edit adds code to a source file';
   return null;
 }
 
@@ -191,18 +248,28 @@ export function sourceEditCheck(search: string, replace: string): string | null 
   if (search === replace) return 'edit changes nothing';
   for (const h of charHunks(search, replace)) {
     if (insideCode(search, h.aPos) || insideCode(replace, h.bPos)) return 'edit changes code inside an expression or template tag';
-    // changing the text of an existing quoted attribute value (alt="Old" → alt="New") is a text edit
-    const inValue = insideAttrValue(search, h.aPos) && insideAttrValue(replace, h.bPos);
-    if (inValue) {
-      const bad = /[<>{}`$()=]|<!--|-->|\/\*|\*\/|\/\/|javascript:/i;
-      if (bad.test(h.del) || bad.test(h.ins)) return 'edit changes code in an attribute value';
+    // changing the text of an existing quoted attribute value (alt="Old" → alt="New") is a text edit;
+    // only wording attributes qualify, never href/src/style/class or bindings
+    const av = attrValueAt(search, h.aPos);
+    const bv = attrValueAt(replace, h.bPos);
+    if (av && bv && av.name === bv.name && EDITABLE_VALUE_ATTR.test(av.name)) {
+      const bad = /[<>{}`$()=\\]|<!--|-->|\/\*|\*\/|\/\//;
+      const norm = normalizeForCheck(h.del + h.ins);
+      if (bad.test(h.del) || bad.test(h.ins) || BAD_VALUE.test(norm) || /javascript:/.test(norm)) {
+        return 'edit changes code in an attribute value';
+      }
       continue;
     }
     if (h.del) {
       if (COMMENT_MARK.test(h.del) || FORBIDDEN_DELETED.test(h.del)) return 'edit removes or changes code in a source file';
     }
     if (h.ins) {
-      const r = insertedCheck(h.ins, insideTag(replace, h.bPos) || (h.aPos > 0 && insideTag(search, h.aPos)));
+      const r = insertedCheck(h.ins, insideTag(replace, h.bPos) || (h.aPos > 0 && insideTag(search, h.aPos)), {
+        search,
+        replace,
+        aPos: h.aPos,
+        bPos: h.bPos,
+      });
       if (r) return r;
     }
   }
