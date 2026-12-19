@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runUrl } from './run.ts';
 import { fireworksLlm } from './llm.ts';
+import { startDashboard } from './server.ts';
 import { DEFAULT_MODEL } from './types.ts';
 
 const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurrency <n>] [--max-jobs <n>] [--no-open]
@@ -91,7 +92,17 @@ async function main(): Promise<void> {
 
   if (first === 'replay') {
     if (!second) fail(`ramah: missing run.json for replay\n${USAGE}`, 2);
-    fail('ramah: replay not implemented yet', 1);
+    let saved;
+    try {
+      saved = JSON.parse(fs.readFileSync(second, 'utf8'));
+    } catch (e) {
+      fail(`ramah: could not read ${second}: ${(e as Error).message}`, 1);
+    }
+    const dash = await startDashboard();
+    dash.setRun(saved);
+    if (!values['no-open']) openBrowser(dash.url);
+    console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
+    await new Promise(() => {});
   }
 
   if (values.repo !== undefined) {
@@ -111,6 +122,13 @@ async function main(): Promise<void> {
   const out = values.out ?? defaultOut(target);
   const llm = fireworksLlm({ model: values.model ?? DEFAULT_MODEL });
 
+  // With --no-open (CI, measure script) there is no dashboard and the CLI exits when the run ends.
+  const dash = values['no-open'] ? null : await startDashboard();
+  if (dash) {
+    openBrowser(dash.url + '/?live=1');
+    console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
+  }
+
   let run;
   try {
     run = await runUrl({
@@ -118,8 +136,10 @@ async function main(): Promise<void> {
       llm,
       concurrency,
       maxJobs,
+      onEvent: dash ? (e) => dash.emit(e) : undefined,
     });
   } catch (e) {
+    await dash?.close();
     const reason = String((e as Error)?.message ?? e).split('\n')[0].trim();
     fail(`ramah: could not load ${target}: ${reason}`, 1);
   }
@@ -132,6 +152,11 @@ async function main(): Promise<void> {
   console.log(
     `${m.before} → ${after} violating nodes · fixed ${m.fixed} (${m.toReview} to review) · needs human ${m.remaining} · rejected attempts ${m.rejectedAttempts} · run.json: ${out}`,
   );
+
+  if (dash) {
+    dash.setRun(run);
+    await new Promise(() => {});
+  }
 }
 
 main().catch((e) => fail(`ramah: ${(e as Error)?.message ?? e}`, 1));

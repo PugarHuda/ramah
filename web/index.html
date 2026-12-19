@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramah — accessibility fixes, verified</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel-2: #1d212a; --line: #2a2f3a;
+    --text: #e6e9ef; --muted: #8b93a3; --accent: #7cc4ff;
+    --ok: #4ade80; --warn: #fbbf24; --bad: #f87171; --info: #93c5fd;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  header {
+    padding: 14px 22px 12px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: .02em; }
+  #target { color: var(--muted); font-family: var(--mono); font-size: 13px; word-break: break-all; }
+  .mode { margin-left: auto; font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+  .stats { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; margin-top: 10px; }
+  .stat { display: flex; align-items: baseline; gap: 6px; }
+  .stat .label { color: var(--muted); font-size: 13px; }
+  .stat .num { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .num.small { font-size: 17px; font-weight: 600; }
+  .big-before { color: var(--bad); }
+  .big-after { color: var(--ok); }
+  .arrow { color: var(--muted); font-size: 20px; }
+  #fixed { color: var(--ok); } #review { color: var(--warn); } #needs-human { color: var(--bad); }
+  #rejected { color: var(--info); } #new { color: var(--warn); }
+  .impacts { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .impacts b { color: var(--text); font-weight: 600; font-family: var(--mono); }
+  main { flex: 1; display: grid; grid-template-columns: minmax(480px, 1fr) minmax(520px, 1.25fr); min-height: 0; }
+  #jobs { overflow: auto; padding: 10px 14px 24px; border-right: 1px solid var(--line); }
+  .job { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; background: var(--panel); }
+  .job .row { display: grid; grid-template-columns: 150px 130px minmax(150px, 1fr) 240px 56px; gap: 8px; align-items: center; padding: 9px 12px; cursor: pointer; }
+  .job .rule { font-family: var(--mono); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .job .rule::before { content: "● "; }
+  .job[data-status="fixed"] .rule::before, .job[data-status="review"] .rule::before { color: var(--ok); }
+  .job[data-status="needs_human"] .rule::before { color: var(--bad); }
+  .job[data-status="working"] .rule::before { color: var(--info); }
+  .job .target { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .job .status { font-size: 13px; word-break: break-word; }
+  .job[data-status="fixed"] .status { color: var(--ok); }
+  .job[data-status="review"] .status { color: var(--warn); }
+  .job[data-status="needs_human"] .status { color: var(--bad); }
+  .job[data-status="working"] .status { color: var(--info); }
+  .job .rej { color: var(--bad); font-size: 12px; margin-left: 6px; }
+  .job .model { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .job .ms { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; }
+  .job .detail { display: none; border-top: 1px solid var(--line); padding: 10px 12px 12px; background: var(--panel-2); }
+  .job.open .detail { display: block; }
+  .attempt { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+  .attempt:last-child { border-bottom: 0; margin-bottom: 0; }
+  .attempt .head { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .attempt .head .rejected { color: var(--bad); font-weight: 600; }
+  .attempt .explain { font-size: 13px; margin: 4px 0; }
+  .attempt .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .attempt .cols .cap { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  pre { margin: 2px 0 0; padding: 7px 8px; background: #0c0e12; border: 1px solid var(--line); border-radius: 6px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow: auto; }
+  #preview { display: flex; flex-direction: column; min-height: 0; }
+  .tabs { display: flex; gap: 4px; padding: 8px 12px 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .tabs button { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: 0; padding: 7px 14px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 14px; }
+  .tabs button.active { color: var(--text); background: var(--panel-2); border-color: var(--line); }
+  .pane { flex: 1; min-height: 0; display: none; background: #fff; }
+  .pane.active { display: block; }
+  .pane iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  #pane-diff { overflow: auto; background: var(--bg); padding: 12px; }
+  #diff { max-height: none; white-space: pre; }
+  .empty { color: var(--muted); padding: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Ramah</h1>
+    <span id="target"></span>
+    <span class="mode" id="mode">replay</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="label">Violating nodes</span>
+      <span class="num big-before" id="before">–</span><span class="arrow">→</span><span class="num big-after" id="after">–</span>
+    </div>
+    <div class="stat"><span class="label">fixed</span><span class="num small" id="fixed">0</span>
+      <span class="label">(<span id="review">0</span> to review)</span></div>
+    <div class="stat"><span class="label">needs human</span><span class="num small" id="needs-human">0</span></div>
+    <div class="stat"><span class="label">rejected attempts</span><span class="num small" id="rejected">0</span></div>
+    <div class="stat"><span class="label">new</span><span class="num small" id="new">0</span></div>
+  </div>
+  <div class="impacts">
+    <span>critical <b id="impact-critical">–</b></span>
+    <span>serious <b id="impact-serious">–</b></span>
+    <span>moderate <b id="impact-moderate">–</b></span>
+    <span>minor <b id="impact-minor">–</b></span>
+  </div>
+</header>
+<main>
+  <section id="jobs"><div class="empty" id="jobs-empty">Waiting for scan…</div></section>
+  <section id="preview">
+    <nav class="tabs">
+      <button data-tab="before">Before</button>
+      <button data-tab="after" class="active">After</button>
+      <button data-tab="diff">Diff</button>
+    </nav>
+    <div class="pane" id="pane-before"><iframe id="frame-before" sandbox="" title="Before"></iframe></div>
+    <div class="pane active" id="pane-after"><iframe id="frame-after" sandbox="" title="After"></iframe></div>
+    <div class="pane" id="pane-diff"><pre id="diff"></pre></div>
+  </section>
+</main>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const live = params.get('live') === '1';
+  const speed = Number(params.get('speed')) > 0 ? Number(params.get('speed')) : 2;
+
+  let run = null;               // RunJson once known
+  const jobIndex = new Map();   // jobId -> order
+  const jobs = new Map();       // jobId -> state
+  let rejectedCount = 0;
+
+  if (live) $('mode').textContent = 'live';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function jobState(id) {
+    let st = jobs.get(id);
+    if (!st) {
+      st = { id, ruleId: '', target: '', status: 'working', reason: '', reviewLabel: '', attempts: [], beforeHtml: '', model: '', ms: 0 };
+      jobs.set(id, st);
+    }
+    return st;
+  }
+
+  function absorbResult(result) {
+    const st = jobState(result.job.id);
+    st.ruleId = result.job.ruleId;
+    st.target = result.job.nodes.map((n) => n.target).join(', ');
+    st.beforeHtml = result.job.nodes.map((n) => n.html).join('\n');
+    st.status = result.status;
+    st.reason = result.reason || '';
+    st.reviewLabel = result.reviewLabel || '';
+    if (result.accepted) {
+      st.model = result.accepted.model || st.model;
+      st.ms = result.accepted.ms;
+    } else if (result.attempts.length) {
+      const last = result.attempts[result.attempts.length - 1];
+      st.model = last.model || st.model;
+      st.ms = result.attempts.reduce((a, b) => a + (b.ms || 0), 0);
+    }
+    st.attempts = result.attempts || st.attempts;
+  }
+
+  function statusHtml(st) {
+    if (st.status === 'fixed') return '✓ fixed';
+    if (st.status === 'review') return '⚠ review: ' + esc(st.reviewLabel || 'review suggested');
+    if (st.status === 'needs_human') return '✗ ' + esc(st.reason || 'needs human');
+    return '… working';
+  }
+
+  function afterOf(a) {
+    if (!a) return '';
+    if (a.fix) {
+      if (a.fix.kind === 'html') return a.fix.html;
+      if (a.fix.kind === 'style') return 'color: ' + a.fix.color;
+    }
+    if (a.edit) return 'file: ' + a.edit.file + '\nsearch:\n' + a.edit.search + '\nreplace:\n' + a.edit.replace;
+    return '';
+  }
+
+  function renderJob(st) {
+    const rejects = st.attempts.filter((a) => a.rejected);
+    const rejHtml = rejects.map((a) => '<div class="rej">✗ rejected: ' + esc(a.rejected) + '</div>').join('');
+    const attemptsHtml = st.attempts.map((a) => {
+      const before = st.beforeHtml;
+      const after = afterOf(a);
+      return '<div class="attempt">' +
+        '<div class="head">attempt ' + (Number(a.n) || 0) + ' · ' + esc(a.model || '') + ' · ' + (Number(a.ms) || 0) + ' ms' +
+        (a.rejected ? ' · <span class="rejected">✗ rejected: ' + esc(a.rejected) + '</span>' : ' · ✓ accepted') + '</div>' +
+        (a.explanation ? '<div class="explain">' + esc(a.explanation) + '</div>' : '') +
+        '<div class="cols"><div><div class="cap">before</div><pre>' + esc(before) + '</pre></div>' +
+        '<div><div class="cap">after</div><pre>' + esc(after) + '</pre></div></div>' +
+        '</div>';
+    }).join('');
+    return '<div class="job" data-status="' + esc(st.status) + '" data-rule="' + esc(st.ruleId) + '" data-job="' + esc(st.id) + '">' +
+      '<div class="row">' +
+        '<span class="rule">' + esc(st.ruleId || st.id) + '</span>' +
+        '<span class="target">' + esc(st.target) + '</span>' +
+        '<span class="status">' + statusHtml(st) + rejHtml + '</span>' +
+        '<span class="model" title="' + esc(st.model) + '">' + esc(st.model) + '</span>' +
+        '<span class="ms">' + (st.ms ? (st.ms / 1000).toFixed(1) + 's' : '') + '</span>' +
+      '</div>' +
+      '<div class="detail">' +
+        (st.status === 'needs_human' && st.reason ? '<div class="explain"><b>Needs human:</b> ' + esc(st.reason) + '</div>' : '') +
+        (attemptsHtml || '<span class="empty">no attempts yet</span>') + '</div>' +
+    '</div>';
+  }
+
+  function renderJobs() {
+    const box = $('jobs');
+    const list = [...jobs.values()].sort((a, b) => {
+      const ia = jobIndex.has(a.id) ? jobIndex.get(a.id) : 1e9;
+      const ib = jobIndex.has(b.id) ? jobIndex.get(b.id) : 1e9;
+      return ia - ib;
+    });
+    const openIds = new Set([...box.querySelectorAll('.job.open')].map((el) => el.getAttribute('data-job')));
+    box.innerHTML = list.map(renderJob).join('') || '<div class="empty">No violations found.</div>';
+    for (const el of box.querySelectorAll('.job')) {
+      if (openIds.has(el.getAttribute('data-job'))) el.classList.add('open');
+    }
+  }
+
+  function setCountsFromJobs() {
+    let fixed = 0, review = 0, nh = 0;
+    for (const st of jobs.values()) {
+      if (st.status === 'fixed') fixed++;
+      else if (st.status === 'review') review++;
+      else if (st.status === 'needs_human') nh++;
+    }
+    // node-based numbers are only exact at final; these are a live running count of jobs
+    $('fixed').textContent = String(fixed + review);
+    $('review').textContent = String(review);
+    $('needs-human').textContent = String(nh);
+  }
+
+  function apply(ev) {
+    if (ev.type === 'scan') {
+      $('target').textContent = ev.target;
+      $('before').textContent = String(ev.nodes.length);
+      renderJobs();
+    } else if (ev.type === 'working') {
+      const st = jobState(ev.jobId);
+      if (st.status === 'working') renderJobs();
+    } else if (ev.type === 'attempt') {
+      const st = jobState(ev.jobId);
+      st.attempts.push(ev.attempt);
+      if (ev.attempt.model) st.model = ev.attempt.model;
+      st.ms = st.attempts.reduce((a, b) => a + (b.ms || 0), 0);
+      if (ev.attempt.rejected) rejectedCount++;
+      $('rejected').textContent = String(rejectedCount);
+      renderJobs();
+    } else if (ev.type === 'done') {
+      absorbResult(ev.result);
+      setCountsFromJobs();
+      renderJobs();
+    } else if (ev.type === 'final') {
+      showMetrics(ev.metrics);
+    }
+  }
+
+  function showMetrics(m) {
+    $('before').textContent = String(m.before);
+    $('after').textContent = String(m.remaining + m.newViolations);
+    $('fixed').textContent = String(m.fixed);
+    $('review').textContent = String(m.toReview);
+    $('needs-human').textContent = String(m.remaining);
+    $('rejected').textContent = String(m.rejectedAttempts);
+    $('new').textContent = String(m.newViolations);
+    for (const k of ['critical', 'serious', 'moderate', 'minor']) {
+      const v = m.byImpact && m.byImpact[k];
+      $('impact-' + k).textContent = v ? v.before + '→' + v.after : '–';
+    }
+  }
+
+  function setRunData(r) {
+    run = r;
+    if (r.target) $('target').textContent = r.target;
+    r.jobs.forEach((j, i) => {
+      jobIndex.set(j.job.id, i);
+      const st = jobState(j.job.id);
+      absorbResult(j);
+    });
+    $('frame-before').srcdoc = r.beforeHtml || '';
+    $('frame-after').srcdoc = r.afterHtml || '';
+    let diff = r.diff || '';
+    if (!diff) {
+      diff = r.jobs.filter((j) => j.accepted).map((j) => {
+        const n = j.job.nodes[0];
+        return '### ' + j.job.ruleId + ' · ' + n.target + '\n- ' + n.html + '\n+ ' + afterOf(j.accepted);
+      }).join('\n\n');
+    }
+    $('diff').textContent = diff;
+    renderJobs();
+  }
+
+  // tabs
+  document.querySelectorAll('.tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b === btn));
+      const tab = btn.getAttribute('data-tab');
+      for (const id of ['before', 'after', 'diff']) {
+        $('pane-' + id).classList.toggle('active', id === tab);
+      }
+    });
+  });
+  // expand rows
+  $('jobs').addEventListener('click', (e) => {
+    const row = e.target.closest('.job .row');
+    if (row) row.parentElement.classList.toggle('open');
+  });
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  async function replay() {
+    const r = await fetch('run.json');
+    if (!r.ok) throw new Error('run.json not available');
+    const data = await r.json();
+    setRunData(data);
+    for (let i = 0; i < data.events.length; i++) {
+      if (i > 0) {
+        const gap = Math.min(1500, Math.max(0, data.events[i].t - data.events[i - 1].t) / speed);
+        if (gap > 0) await sleep(gap);
+      }
+      apply(data.events[i]);
+    }
+  }
+
+  async function liveRun() {
+    const seen = new Set();
+    const es = new EventSource('events');
+    let done = false;
+    es.onmessage = async (msg) => {
+      if (seen.has(msg.data)) return;
+      seen.add(msg.data);
+      let ev;
+      try { ev = JSON.parse(msg.data); } catch { return; }
+      apply(ev);
+      if (ev.type === 'final' && !done) {
+        done = true;
+        es.close();
+        for (let i = 0; i < 20; i++) {
+          const r = await fetch('run.json');
+          if (r.ok) { setRunData(await r.json()); showMetrics(ev.metrics); break; }
+          await sleep(250);
+        }
+      }
+    };
+  }
+
+  (live ? liveRun() : replay()).catch((e) => {
+    $('jobs').innerHTML = '<div class="empty">Could not load run: ' + esc(e.message) + '</div>';
+  });
+})();
+</script>
+</body>
+</html>
