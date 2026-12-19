@@ -4,3 +4,4 @@ node_modules
 ramah.patch
 .vercel
 reports/
+test/fixtures/react-app/node_modules/

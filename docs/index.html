@@ -75,6 +75,8 @@
   .export, .verdict button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font: inherit; cursor: pointer; }
   .verdict { margin: 8px 0; display: flex; gap: 8px; align-items: center; }
   .verdict button[aria-pressed="true"] { border-color: #7cc4ff; background: #1d3a52; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  label.export:focus-within { outline: 2px solid #7cc4ff; outline-offset: 2px; }
   .receipt { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
   .receipt b { color: var(--text); }
   .tabs button.active { color: var(--text); background: var(--panel-2); border-color: var(--line); }
@@ -93,6 +95,7 @@
     <span id="target"></span>
     <span class="mode" id="mode">replay</span>
     <button type="button" class="export" id="export-review" hidden>Export review (<span id="review-count">0</span>)</button>
+    <label class="export" id="import-review-label" hidden>Import review<input type="file" id="import-review" accept="application/json,.json" class="visually-hidden"></label>
     <span class="pages" id="pages-box" hidden><label for="page-select">Page</label> <select id="page-select"></select></span>
   </div>
   <div class="stats">
@@ -140,14 +143,31 @@
   // Reviewer verdicts per job (kept in this browser), exported as decisions.json for `ramah apply` / `ramah precision`.
   let verdicts = {};
   const reviewKey = () => 'ramah-review:' + (run ? run.target + '|' + run.startedAt : '');
+  let reviewsFromServer = false;
   function loadVerdicts() {
     try { verdicts = JSON.parse(localStorage.getItem(reviewKey()) || '{}') || {}; } catch { verdicts = {}; }
     updateReviewCount();
+    // Shared reviews: /reviews on a live dashboard, reviews.json on a static replay.
+    fetch('reviews')
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((data) => (data && typeof data === 'object' ? data : fetch('reviews.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+      .then((data) => {
+        if (!data || typeof data !== 'object') return;
+        reviewsFromServer = true;
+        for (const [id, v] of Object.entries(data)) {
+          if (v && (v.verdict === 'accept' || v.verdict === 'reject')) verdicts[id] = v.verdict;
+        }
+        updateReviewCount();
+        renderJobs();
+      })
+      .catch(() => {});
   }
   function updateReviewCount() {
     const n = Object.keys(verdicts).length;
     $('review-count').textContent = String(n);
     $('export-review').hidden = !run;
+    $('import-review-label').hidden = !run;
   }
 
   if (live) $('mode').textContent = 'live';
@@ -375,12 +395,37 @@
       if (verdicts[id] === v) delete verdicts[id];
       else verdicts[id] = v;
       try { localStorage.setItem(reviewKey(), JSON.stringify(verdicts)); } catch {}
+      const st = jobs.get(id);
+      fetch('reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jobId: id, verdict: verdicts[id] || null, ruleId: st && st.ruleId, model: st && st.model }),
+      }).catch(() => {});
       updateReviewCount();
       for (const b of vb.parentElement.querySelectorAll('button')) b.setAttribute('aria-pressed', String(verdicts[id] === b.getAttribute('data-verdict')));
       return;
     }
     const row = e.target.closest('.job .row');
     if (row) toggleRow(row);
+  });
+  // Import a decisions.json (from another reviewer or a CI artifact) into this browser's review.
+  $('import-review').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !run) return;
+    try {
+      const d = JSON.parse(await file.text());
+      if (d.version !== 1 || typeof d.decisions !== 'object') throw new Error('not a Ramah decisions file');
+      if (d.target !== run.target || d.startedAt !== run.startedAt) throw new Error('these decisions belong to a different run');
+      for (const [id, v] of Object.entries(d.decisions)) {
+        if (jobs.has(id) && v && (v.verdict === 'accept' || v.verdict === 'reject')) verdicts[id] = v.verdict;
+      }
+      try { localStorage.setItem(reviewKey(), JSON.stringify(verdicts)); } catch {}
+      updateReviewCount();
+      renderJobs();
+    } catch (err) {
+      alert('Could not import: ' + err.message);
+    }
+    e.target.value = '';
   });
   $('export-review').addEventListener('click', () => {
     if (!run) return;

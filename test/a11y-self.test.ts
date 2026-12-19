@@ -84,3 +84,30 @@ test('dashboard receipt does not render HTML from a crafted run.json', async () 
     await dash.close();
   }
 });
+
+test('badge and history: badge reflects totals, report shows the trend table', async () => {
+  const { badgeSvg, reportHtml, appendHistory } = await import('../src/report.ts');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const sample = JSON.parse(fs.readFileSync('test/fixtures/run.sample.json', 'utf8')) as RunJson;
+  const svg = badgeSvg([sample]);
+  assert.match(svg, new RegExp(`${sample.metrics.before} → ${sample.metrics.remaining + sample.metrics.newViolations}`));
+  assert.match(svg, /role="img"/);
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-hist-')), 'history.json');
+  appendHistory(file, [sample]);
+  const later = { ...sample, startedAt: '2026-12-27T06:00:00.000Z' };
+  const points = appendHistory(file, [later]);
+  assert.equal(points.length, 2);
+  assert.equal(appendHistory(file, [later]).length, 2, 'same target + date replaces');
+  const html = reportHtml([later], 'Report', points);
+  assert.match(html, /History/);
+  assert.match(html, /2026-12-27/);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent(html);
+    assert.deepEqual((await scanPage(page)).map((n) => n.ruleId), []);
+  } finally {
+    await browser.close();
+  }
+});

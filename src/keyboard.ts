@@ -4,6 +4,7 @@ export interface KeyboardAudit {
   stops: number; // distinct elements reached with Tab
   unnamed: number; // of those, how many have no accessible name (a screen reader says only "link"/"button")
   unnamedExamples: string[];
+  order?: string[]; // focus order (element paths), to detect fixes that reorder the tab sequence
 }
 
 /**
@@ -56,5 +57,5 @@ export async function keyboardAudit(page: Page, maxStops = 150): Promise<Keyboar
       if (unnamedExamples.length < 5) unnamedExamples.push(stop.html);
     }
   }
-  return { stops: seen.size, unnamed, unnamedExamples };
+  return { stops: seen.size, unnamed, unnamedExamples, order: [...seen] };
 }

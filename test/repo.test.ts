@@ -396,8 +396,9 @@ test('runRepo with --pr pushes and opens a PR when gh reports WRITE', async () =
     const heads = git(site, ['ls-remote', '--heads', 'origin']);
     const branch = heads.match(/refs\/heads\/(ramah\/fixes-\d{8})/)?.[1];
     assert.ok(branch, `expected pushed branch, got: ${heads}`);
-    assert.equal(calls.length, 2);
+    // repo view, pr create, then housekeeping: label create, pr edit --add-label, pr list
     assert.deepEqual(calls[1].slice(0, 2), ['pr', 'create']);
+    assert.deepEqual(calls.slice(2).map((c) => c.slice(0, 2).join(' ')), ['label create', 'pr edit', 'pr list']);
     const arg = (flag: string) => calls[1][calls[1].indexOf(flag) + 1];
     assert.equal(arg('--head'), branch);
     assert.equal(arg('--base'), base);
@@ -503,10 +504,16 @@ test('runRepo --pr on an already clean site succeeds without a PR (scheduled bot
   process.chdir(caller);
   try {
     const calls: string[][] = [];
-    const run = await runRepo({ input: dir, llm: fakeRepoLlm(), pr: true, gh: (a) => (calls.push(a), '') });
+    const gh = (a: string[]) => {
+      calls.push(a);
+      if (a[0] === 'pr' && a[1] === 'list') return JSON.stringify([{ number: 7, headRefName: 'ramah/fixes-20261201' }, { number: 9, headRefName: 'feature/x' }]);
+      return '';
+    };
+    const run = await runRepo({ input: dir, llm: fakeRepoLlm(), pr: true, gh });
     assert.equal(run.metrics.before, 0);
     assert.equal(run.prUrl, undefined);
     assert.equal(calls.filter((a) => a[0] === 'pr' && a[1] === 'create').length, 0);
+    assert.deepEqual(run.closedPrs, [7], 'old Ramah PR closed, unrelated PR left alone');
   } finally {
     process.chdir(orig);
   }
@@ -541,4 +548,21 @@ test('applyDecisions reverts rejected fixes, re-scans and amends the commit', as
   } finally {
     process.chdir(orig);
   }
+});
+
+test('closeRamahPrs closes superseded Ramah PRs only', async () => {
+  const { closeRamahPrs } = await import('../src/repo.ts');
+  const calls: string[][] = [];
+  const gh = (a: string[]) => {
+    calls.push(a);
+    if (a[1] === 'list') return JSON.stringify([
+      { number: 1, headRefName: 'ramah/fixes-20261201' },
+      { number: 2, headRefName: 'ramah/fixes-20261220' },
+      { number: 3, headRefName: 'main-fix' },
+    ]);
+    return '';
+  };
+  assert.deepEqual(closeRamahPrs(gh, 'o/r', 'ramah/fixes-20261220', 'Superseded by #2'), [1]);
+  const close = calls.find((a) => a[1] === 'close')!;
+  assert.deepEqual(close.slice(0, 5), ['pr', 'close', '1', '--comment', 'Superseded by #2']);
 });

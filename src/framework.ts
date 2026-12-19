@@ -51,16 +51,38 @@ export function sourceTokens(html: string): string[] {
   return [...new Set(tokens)];
 }
 
-/** Rank source files by how many of the element's tokens they contain (rarer tokens weigh more). */
-export function rankSources(files: { path: string; text: string }[], tokens: string[]): { path: string; score: number }[] {
-  const df = new Map(tokens.map((t) => [t, files.filter((f) => f.text.includes(t)).length]));
+/**
+ * Rank source files by how many of the element's tokens they contain (rarer tokens weigh more).
+ * Context tokens (from the parent element: sibling text, classes) break ties when the same component
+ * markup appears in several files, and only count in files that already match the element itself.
+ */
+export function rankSources(
+  files: { path: string; text: string }[],
+  tokens: string[],
+  context: string[] = [],
+): { path: string; score: number }[] {
+  const all = [...new Set([...tokens, ...context])];
+  const df = new Map(all.map((t) => [t, files.filter((f) => f.text.includes(t)).length]));
+  const ctx = context.filter((t) => !tokens.includes(t));
   return files
-    .map((f) => ({
-      path: f.path,
-      score: tokens.reduce((s, t) => (f.text.includes(t) ? s + 1 / (df.get(t) || 1) : s), 0),
-    }))
+    .map((f) => {
+      const own = tokens.reduce((s, t) => (f.text.includes(t) ? s + 1 / (df.get(t) || 1) : s), 0);
+      const extra = own > 0 ? ctx.reduce((s, t) => (f.text.includes(t) ? s + 0.3 / (df.get(t) || 1) : s), 0) : 0;
+      return { path: f.path, score: own + extra };
+    })
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score);
+}
+
+/** Tokens of the parent element without the element's own markup: nearby text and classes. */
+export function contextTokens(parentHtml: string, ownHtml: string): string[] {
+  const rest = parentHtml.replace(ownHtml, ' ');
+  const out = new Set<string>();
+  for (const m of rest.matchAll(/class(?:Name)?\s*=\s*"([^"]+)"/g)) for (const c of m[1].split(/\s+/)) if (c.length >= 3) out.add(c);
+  for (const m of rest.matchAll(/\sid\s*=\s*"([^"]+)"/g)) out.add(m[1]);
+  const text = rest.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  for (const piece of text.split(/(?<=[.!?])\s+|\s{2,}/)) if (piece.trim().length >= 4) out.add(piece.trim().slice(0, 60));
+  return [...out];
 }
 
 function syntaxHint(file: string): string {
@@ -70,6 +92,14 @@ function syntaxHint(file: string): string {
   if (ext === '.svelte') return 'This is a Svelte component: edit its markup.';
   if (ext === '.php') return 'This is a PHP template: edit the HTML part, keep PHP code intact.';
   return `This is a ${ext.slice(1)} template: keep template tags intact and edit the markup.`;
+}
+
+function hintFor(job: { ruleId: string; nodes: ViolationNode[] }, file: string): string {
+  const tw = /\b(text|bg)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/;
+  if (job.ruleId === 'color-contrast' && tw.test(job.nodes[0].html)) {
+    return syntaxHint(file) + ' The element uses Tailwind colour utilities: swap the colour utility in className (for example text-gray-400 to text-gray-700) instead of adding a style.';
+  }
+  return syntaxHint(file);
 }
 
 async function waitForServer(url: string, ms: number, child?: ChildProcess): Promise<void> {
@@ -166,6 +196,23 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
       const { jobs, overLimit, unsupported } = groupJobs(base.nodes, maxJobs);
       for (const j of jobs) j.id = `${j.ruleId}-${jobSeq++}`;
       const images = new Map<string, string>();
+      // parent markup per job: tie-breaker for the source mapping
+      const parents = new Map<string, string>();
+      {
+        const cp = await browser.newPage();
+        await cp.goto(pageUrl, { waitUntil: 'load' }).catch(() => {});
+        await cp.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+        for (const j of jobs) {
+          const html = await cp
+            .evaluate((t) => {
+              const el = document.querySelector(t);
+              return (el?.parentElement?.outerHTML ?? '').slice(0, 3000);
+            }, j.nodes[0].target)
+            .catch(() => '');
+          parents.set(j.id, html);
+        }
+        await cp.close();
+      }
       if (opts.vision) {
         const vp = await browser.newPage();
         await vp.goto(pageUrl, { waitUntil: 'load' });
@@ -239,7 +286,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
         const ranked =
           job.nodes[0].target === 'html' || job.ruleId === 'document-title'
             ? files.filter((f) => /<html[\s>]/i.test(f.text)).map((f) => ({ path: f.path, score: 1 }))
-            : rankSources(files, sourceTokens(job.nodes[0].html));
+            : rankSources(files, sourceTokens(job.nodes[0].html), contextTokens(parents.get(job.id) ?? '', job.nodes[0].html));
         if (!ranked.length) {
           finish({ job, status: 'needs_human', attempts, reason: 'could not find the source file that renders this element' });
           continue;
@@ -258,12 +305,12 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
             let usedImage = !!image;
             let res;
             try {
-              res = await llm(buildRepoMessages(job, file, original, feedback, syntaxHint(file), image));
+              res = await llm(buildRepoMessages(job, file, original, feedback, hintFor(job, file), image));
             } catch (e) {
               if (!image) throw e;
               usedImage = false;
               // the routed model refused this image: retry this call as text only
-              res = await llm(buildRepoMessages(job, file, original, feedback, syntaxHint(file)));
+              res = await llm(buildRepoMessages(job, file, original, feedback, hintFor(job, file)));
             }
             model = (res.model || 'unknown') + (usedImage ? ' +vision' : '');
             const edit = parseRepoEdit(res.text);

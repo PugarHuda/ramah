@@ -45,7 +45,10 @@ npm start -- https://ramah-demo-site.vercel.app/
 | `--vision` | attach a screenshot of the element to alt-text jobs (and links that wrap an image); falls back to text if the routed model refuses images |
 | `--cache` | reuse identical LLM answers and verification verdicts from `.ramah/`; receipts say `(cached)` |
 | `--mobile` | scan, fix and verify at a phone viewport (390×844, touch) |
-| `--both` | desktop run that also verifies every fix at the phone viewport and reports mobile before → after |
+| `--both` | desktop run that also verifies every fix at 390 px and 320 px and reports mobile before → after |
+| `--incomplete` | also fix contrast axe could not decide (text over images/gradients) with a proven solid background |
+| `--history <file>`, `--pdf <file>`, `--badge <file.svg>` | trend table in the report, A4 PDF, status badge |
+| `--pr --auto-merge` | merge only when every fix is `fixed` (none for review) and nothing is left |
 | `--report <file.html>` | standalone, accessible HTML report for the site owner |
 | `--summary-md <file>` | Markdown summary (the GitHub Action posts it as a PR comment) |
 | `--max-jobs <n>`, `--concurrency <n>`, `--model <id>` | job cap (default 60), parallel agents (default 5), model (default `accounts/fireworks/routers/auto`) |
@@ -209,6 +212,18 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - Re-run with `--cache`: all 16 model answers came from the cache (`(cached)` receipts), 0 new LLM calls. Verification still runs in full, so the run is not much faster; the saving is tokens.
 - **Ramah audits itself.** `test/a11y-self.test.ts` replays a run in the dashboard, opens a row and switches tab using only the keyboard, then runs axe on the dashboard: 0 violations. Rows are `role="button"` with `aria-expanded`, the preview uses the WAI-ARIA tabs pattern (arrow keys), and focus is always visible.
 
+### v1.3 additions (20 Dec 2026)
+
+- **Contrast axe cannot decide** (`--incomplete`): text over images, gradients or overlapping content is returned by axe as "incomplete", not as a violation, so most tools never touch it. Ramah collects those nodes, tries an opaque white then black background with the nearest passing text colour, and accepts only when axe can now decide and passes the node with nothing new failing (`test/fixtures/gradient.html`: axe reports 0 violations; Ramah resolves 1 of 1).
+- **Larger React app** (live Nexus Auto run, `runs/framework-react-multi-live.json`): two components render the same `<img className="card-img">`, only one without `alt`. Ramah maps each element by its own tokens and, on a tie, by its parent's text ("Our team" vs "Our menu"): `4 → 0`, the alt and link fixes landed in `src/components/Card.jsx`, the label and contrast in `src/App.jsx`, `Menu.jsx` untouched. The same app runs in CI (`react-e2e` job, real Vite dev server, fake model).
+- **Tailwind**: a contrast fix may swap colour utilities in `className` (`text-gray-400` → `text-gray-700`, `text-[#595959]`); the validator allows only colour utilities, never `hidden`, `sr-only` or `opacity-0`.
+- **Bot housekeeping** (pattern from Renovate/Dependabot): the PR gets an `accessibility` label, older `ramah/fixes-*` PRs are closed as superseded, and a run on a clean site closes the open Ramah PRs.
+- **GitHub Action** keeps run history between scheduled runs (`actions/cache`), and uploads the HTML report, a PDF and a status badge with the `run.json` files.
+- **`--badge <file.svg>`**: `a11y | 31 → 1` badge for the site's README (green when nothing is left).
+- **Replay**: "Import review" loads a `decisions.json` from another reviewer or a CI artifact.
+- **Keyboard walk** also checks the tab order did not change (`keyboard.after.orderChanged`).
+- **Crawl** follows `<sitemapindex>` child sitemaps; the verification cache key includes each node's markup.
+
 ### Roadmap items, measured (v1.2, 20 Dec 2026)
 
 - **Framework mode on a real React app** (Vite 6 + React 19, live Nexus Auto run, evidence `runs/framework-react-live.json`): `3 → 0` — all three fixes landed in `src/App.jsx`: `alt` written while looking at the photo (`+vision`: "Illustration of a sailboat on blue water with an orange sun in the sky"), `aria-label` on the email input, and `style={{ color: '#595959' }}` for the low-contrast paragraph. The JSX style object is the one expression form the source validator allows, and only with hex colours.
@@ -234,7 +249,7 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - **axe-core finds only part of accessibility.** Deque reports that automated tests catch about 57% of issues by volume ([Deque](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/)), and far fewer WCAG criteria can be checked automatically. Ramah is not a compliance certificate.
 - Framework mode maps an element to its source file by tokens. Markup assembled from data (a list rendered from JSON, a CMS field) is found only if a token appears in the source; otherwise the job is "needs human: could not find the source file". Jobs run one at a time (the dev server is shared) and it relies on the server reloading changed files. Exercised on a template fixture and on a small Vite + React 19 app, not yet on a large app.
 - Alt text and contrast fixes are suggestions for a human to review.
-- Contrast over background images or gradients is not seen at all: axe returns those as "incomplete" and Ramah scans violations only.
+- Contrast over background images or gradients is handled only with `--incomplete`, and only by adding a solid background behind the text (always marked for review: it changes the design).
 - Patches that keep an inline handler or `<script>` (common on legacy pages) are rejected by the script check and marked "needs human".
 - Pages behind a login are not supported. iframe and shadow-DOM targets are skipped.
 - `--crawl` follows same-origin links breadth first; the live dashboard streams the first page, the other pages are in their `run.json` files and the report.
@@ -247,8 +262,8 @@ Every item from the previous roadmap is built (see "Roadmap items, measured" abo
 
 1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
 2. Publish a human-labelled precision set built with `ramah precision`.
-3. Contrast over background images and gradients: axe reports these as "incomplete", not violations, so Ramah does not see them yet; it would need to scan axe's incomplete results and verify a solid-background fallback.
-4. End-to-end test of the GitHub Action in repo mode on a real pull request (the `--pr` path itself is unit-tested and was run for real on the demo site).
+3. End-to-end test of the GitHub Action in repo mode on a real pull request (the `--pr` path, labels and superseding are unit-tested with a mocked `gh`, and `--pr` ran for real on the demo site).
+4. Framework mode with one dev server per worker, so large apps are not fixed one job at a time.
 
 ## Credits
 

@@ -132,3 +132,15 @@ test('sourceEditCheck allows JSX hex-only style objects and rejects other JSX st
   assert.ok(sourceEditCheck(p, '<p className="muted" style={{ backgroundImage: \'url(x)\' }}>Open daily</p>'));
   assert.ok(sourceEditCheck(p, '<p className="muted" style={{ color: \'red\' }}>Open daily</p>'));
 });
+
+test('sourceEditCheck allows Tailwind colour-utility swaps in className and nothing else', async () => {
+  const { sourceEditCheck } = await import('../src/guard.ts');
+  const p = '<p className="mt-2 text-sm text-gray-400">Open daily</p>';
+  assert.equal(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-700">Open daily</p>'), null);
+  assert.equal(sourceEditCheck(p, '<p className="mt-2 text-sm text-[#595959]">Open daily</p>'), null);
+  assert.equal(sourceEditCheck('<a class="bg-blue-300 text-white">Go</a>', '<a class="bg-blue-700 text-white">Go</a>'), null);
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-400 hidden">Open daily</p>'), 'hidden is not a colour');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm sr-only">Open daily</p>'), 'sr-only would hide it');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-400 opacity-0">Open daily</p>'), 'opacity-0 hides');
+  assert.ok(sourceEditCheck(p, '<p className={cls}>Open daily</p>'), 'expression');
+});

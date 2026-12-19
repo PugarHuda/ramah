@@ -57,3 +57,39 @@ export function normalizeAxe(results: any): ViolationNode[] {
 export function nodeKey(n: ViolationNode): string {
   return `${n.ruleId}|${n.target}`;
 }
+
+/**
+ * Contrast that axe could not decide because the text sits on an image, a gradient or overlapping content
+ * ("incomplete" results). Ramah can resolve these by giving the text a solid background it is proven against.
+ */
+export async function scanIncompleteContrast(page: Page): Promise<ViolationNode[]> {
+  const script = await page.addScriptTag({ content: axe.source });
+  try {
+    const results = await page.evaluate(() =>
+      (window as any).axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['incomplete'] }),
+    );
+    const out: ViolationNode[] = [];
+    for (const v of results?.incomplete ?? []) {
+      for (const n of v.nodes ?? []) {
+        const d = n.any?.[0]?.data ?? {};
+        if (!['bgImage', 'bgGradient', 'bgOverlap'].includes(d.messageKey)) continue;
+        const target: unknown[] = Array.isArray(n.target) ? n.target : [];
+        if (target.length !== 1 || Array.isArray(target[0])) continue;
+        out.push({
+          ruleId: 'color-contrast',
+          impact: (v.impact ?? 'serious') as Impact,
+          description: v.description ?? '',
+          helpUrl: v.helpUrl ?? '',
+          target: String(target[0]),
+          html: n.html ?? '',
+          failureSummary: n.any?.[0]?.message ?? '',
+          data: { expectedContrastRatio: d.expectedContrastRatio, fontSize: d.fontSize, fontWeight: d.fontWeight },
+          incomplete: d.messageKey,
+        });
+      }
+    }
+    return out;
+  } finally {
+    await script.evaluate((el) => el.parentNode?.removeChild(el)).catch(() => {});
+  }
+}

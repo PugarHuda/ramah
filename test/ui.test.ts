@@ -100,3 +100,27 @@ test('reviewer marks fixes correct/wrong and exports decisions.json', async () =
     await dash.close();
   }
 });
+
+test('replay imports a decisions.json from another reviewer', async () => {
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const dash = await startDashboard({ port: 0 });
+  const browser = await chromium.launch();
+  try {
+    dash.setRun(sample);
+    const page = await browser.newPage();
+    await page.goto(dash.url + '/?speed=50');
+    await page.waitForFunction(() => !(document.querySelector('#import-review-label') as HTMLElement).hidden);
+    const accepted = sample.jobs.find((j) => j.accepted && (j.status === 'fixed' || j.status === 'review'))!;
+    await page.waitForFunction((id) => !!document.querySelector(`.job[data-job="${id}"]`), accepted.job.id);
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-imp-')), 'decisions.json');
+    fs.writeFileSync(file, JSON.stringify({ version: 1, target: sample.target, startedAt: sample.startedAt, decisions: { [accepted.job.id]: { verdict: 'reject', ruleId: accepted.job.ruleId, model: 'm' } } }));
+    await page.setInputFiles('#import-review', file);
+    await page.waitForFunction(() => (document.querySelector('#review-count')?.textContent ?? '') === '1');
+    await page.locator(`.job[data-job="${accepted.job.id}"] .row`).click();
+    assert.equal(await page.locator(`.job[data-job="${accepted.job.id}"] [data-verdict="reject"]`).getAttribute('aria-pressed'), 'true');
+  } finally {
+    await browser.close();
+    await dash.close();
+  }
+});

@@ -1,0 +1,4 @@
+{ "name": "ramah-react-fixture", "private": true, "type": "module",
+  "scripts": { "dev": "vite --strictPort --host 127.0.0.1" },
+  "dependencies": { "react": "19.1.0", "react-dom": "19.1.0" },
+  "devDependencies": { "vite": "6.3.5", "@vitejs/plugin-react": "4.4.1" } }

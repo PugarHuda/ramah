@@ -16,6 +16,20 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
       - run: npm test
+  # Framework mode on a real Vite + React 19 app (fake model, real dev server and browser)
+  react-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: test/fixtures/react-app
+      - run: npx playwright install --with-deps chromium
+      - run: node --import tsx --test test/framework-react.test.ts
   # Ramah gating itself: its own dashboard fixture and the action in dry-run mode.
   self-gate:
     runs-on: ubuntu-latest

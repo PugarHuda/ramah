@@ -186,3 +186,20 @@ ${section('Fixed', all.filter((j) => j.status === 'fixed'), (j) => esc(fixText(j
 </html>
 `;
 }
+
+/** Shields-style SVG badge: "a11y | 31 → 1" (green when nothing is left, amber otherwise). */
+export function badgeSvg(runs: RunJson[]): string {
+  const t = totals(runs);
+  const left = 'a11y';
+  const right = `${t.before} → ${t.after}`;
+  const color = t.after === 0 ? '#2e8540' : t.after <= Math.max(1, t.before * 0.1) ? '#b36b00' : '#c0392b';
+  const w = (s: string) => Math.round(s.length * 6.6 + 12);
+  const lw = w(left);
+  const rw = w(right);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${esc(left)}: ${esc(right)} violating nodes">
+<title>${esc(left)}: ${esc(right)} violating nodes (Ramah, axe-core WCAG A/AA)</title>
+<rect width="${lw}" height="20" fill="#555"/><rect x="${lw}" width="${rw}" height="20" fill="${color}"/>
+<g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+<text x="${lw / 2}" y="14">${esc(left)}</text><text x="${lw + rw / 2}" y="14">${esc(right)}</text></g></svg>
+`;
+}

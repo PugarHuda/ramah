@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import { rankSources, runFramework, sourceTokens } from '../src/framework.ts';
+import { contextTokens, rankSources, runFramework, sourceTokens } from '../src/framework.ts';
 import { msgText, type Llm } from '../src/llm.ts';
 
 const git = (cwd: string, args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -138,4 +138,20 @@ test('runFramework edits the stylesheet for contrast and handles several URLs', 
   } finally {
     process.chdir(orig);
   }
+});
+
+test('context tokens pick the right component when the element markup repeats across files', () => {
+  const own = '<img src="/card.png" class="card-img">';
+  const files = [
+    { path: 'src/components/TeamCard.jsx', text: '<section><h2>Our team</h2><img src="/card.png" className="card-img" /></section>' },
+    { path: 'src/components/MenuCard.jsx', text: '<section><h2>Our menu</h2><img src="/card.png" className="card-img" /></section>' },
+    { path: 'src/App.jsx', text: '<TeamCard /><MenuCard />' },
+  ];
+  const tokens = sourceTokens(own);
+  // without context the two cards tie
+  const plain = rankSources(files, tokens);
+  assert.equal(plain[0].score, plain[1].score);
+  const ctx = contextTokens('<section><h2>Our menu</h2><img src="/card.png" class="card-img"></section>', own);
+  assert.ok(ctx.includes('Our menu'));
+  assert.equal(rankSources(files, tokens, ctx)[0].path, 'src/components/MenuCard.jsx');
 });

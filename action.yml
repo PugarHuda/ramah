@@ -42,6 +42,12 @@ runs:
       run: |
         npm ci --no-audit --no-fund
         npx playwright install --with-deps chromium
+    # run history survives between scheduled runs, so the report can show the trend
+    - uses: actions/cache/restore@v4
+      with:
+        path: ${{ github.action_path }}/.ramah/history.json
+        key: ramah-history-${{ github.repository }}-${{ github.run_id }}
+        restore-keys: ramah-history-${{ github.repository }}-
     - shell: bash
       env:
         FIREWORKS_API_KEY: ${{ inputs.fireworks-api-key }}
@@ -77,7 +83,7 @@ runs:
         summary="$RUNNER_TEMP/ramah-summary.md"
         mkdir -p reports
         set +e
-        node --import tsx src/cli.ts "$@" "${flags[@]}" --summary-md "$summary" --report reports/ramah-report.html "${extra[@]}"
+        node --import tsx src/cli.ts "$@" "${flags[@]}" --summary-md "$summary" --report reports/ramah-report.html --pdf reports/ramah-report.pdf --badge reports/ramah-badge.svg --history .ramah/history.json "${extra[@]}"
         code=$?
         set -e
         if [ -f "$summary" ]; then
@@ -88,10 +94,17 @@ runs:
         fi
         exit $code
     - if: always() && inputs.dry-run != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ github.action_path }}/.ramah/history.json
+        key: ramah-history-${{ github.repository }}-${{ github.run_id }}
+    - if: always() && inputs.dry-run != 'true'
       uses: actions/upload-artifact@v4
       with:
         name: ramah-runs
         path: |
           ${{ github.action_path }}/runs/*.json
           ${{ github.action_path }}/reports/ramah-report.html
+          ${{ github.action_path }}/reports/ramah-report.pdf
+          ${{ github.action_path }}/reports/ramah-badge.svg
         if-no-files-found: ignore

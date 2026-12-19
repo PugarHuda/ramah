@@ -304,6 +304,10 @@ export function insideCode(s: string, pos: number): boolean {
   return false;
 }
 
+// text-gray-700, bg-white, dark:text-slate-200, hover:bg-blue-600, text-[#595959], text-opacity-90
+const TAILWIND_COLOR =
+  /^((dark|hover|focus|focus-visible|active|disabled|group-hover|md|lg|sm|xl):)*(text|bg|border|placeholder|decoration)-((inherit|current|transparent|black|white)|((slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|[1-9]00|950))|(\[#[0-9a-fA-F]{3,8}\])|(opacity-(0|5|[1-9]0|[1-9]5|100)))(\/(\d{1,3}))?$/;
+
 const JSX_HEX_STYLE = /^\{\{\s*((color|backgroundColor)\s*:\s*'(#[0-9a-f]{3,8})'\s*,?\s*)+\}\}$/i;
 
 export function sourceEditCheck(search: string, replace: string): string | null {
@@ -319,6 +323,15 @@ export function sourceEditCheck(search: string, replace: string): string | null 
     // only wording attributes qualify, never href/src/style/class or bindings
     const av = attrValueAt(search, h.aPos);
     const bv = attrValueAt(replace, h.bPos);
+    // Tailwind and similar utility CSS: swapping colour utilities in class/className (text-gray-400 → text-gray-700)
+    if (av && bv && av.name === bv.name && /^(class|className)$/.test(av.name)) {
+      const before = new Set(av.value.split(/\s+/).filter(Boolean));
+      const after = new Set(bv.value.split(/\s+/).filter(Boolean));
+      const removed = [...before].filter((c) => !after.has(c));
+      const added = [...after].filter((c) => !before.has(c));
+      if ((removed.length || added.length) && [...removed, ...added].every((c) => TAILWIND_COLOR.test(c))) continue;
+      return 'class changes are limited to colour utilities';
+    }
     if (av && bv && av.name === bv.name && EDITABLE_VALUE_ATTR.test(av.name)) {
       const bad = /[<>{}`$()=\\]|<!--|-->|\/\*|\*\/|\/\//;
       const norm = normalizeForCheck(h.del + h.ins);

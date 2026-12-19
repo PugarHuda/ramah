@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { runUrl, sameOriginPages, remainingAtOrAbove, ruleFilter, scanOnly } from '../src/run.ts';
+import { runUrl, sameOriginPages, remainingAtOrAbove, ruleFilter, scanOnly, parseSitemap } from '../src/run.ts';
 import { cachedLlm, msgText, type Llm } from '../src/llm.ts';
 import { groupJobs } from '../src/group.ts';
 import type { Metrics, ViolationNode } from '../src/types.ts';
@@ -131,6 +131,7 @@ test('keyboard audit: unnamed tab stops before fixes are named after', async () 
   assert.ok(run.keyboard!.before.unnamed >= 2, `unnamed before ${run.keyboard!.before.unnamed}`);
   assert.equal(run.keyboard!.after.stops, run.keyboard!.before.stops, 'fixes keep every tab stop');
   assert.equal(run.keyboard!.after.unnamed, 0, JSON.stringify(run.keyboard!.after.unnamedExamples));
+  assert.equal(run.keyboard!.after.orderChanged, false, 'fixes keep the tab order');
 });
 
 test('contrast: disabled-looking controls get aria-disabled, translucent text gets colour + opacity', async () => {
@@ -173,4 +174,25 @@ test('--both verifies on mobile too and reports mobile before/after', async () =
   assert.ok(run.mobile!.before >= 3, `mobile before ${run.mobile!.before}`);
   assert.equal(run.mobile!.after, 0);
   assert.equal(run.metrics.remaining + run.metrics.newViolations, 0);
+});
+
+test('parseSitemap reads urlset and sitemapindex locations', () => {
+  assert.deepEqual(parseSitemap('<urlset><url><loc> https://a.test/x?a=1&amp;b=2 </loc></url><url><loc>https://a.test/y</loc></url></urlset>'), ['https://a.test/x?a=1&b=2', 'https://a.test/y']);
+  assert.deepEqual(parseSitemap('<sitemapindex><sitemap><loc>https://a.test/s1.xml</loc></sitemap></sitemapindex>'), ['https://a.test/s1.xml']);
+});
+
+test('--incomplete resolves contrast axe could not decide (text over a gradient) with a solid background', async () => {
+  const noLlm: Llm = async () => {
+    throw new Error('no model');
+  };
+  const url = pathToFileURL('test/fixtures/gradient.html').href;
+  const plain = await runUrl({ url, llm: noLlm });
+  assert.equal(plain.metrics.before, 0, 'axe reports no violation: the gradient case is "incomplete"');
+  const run = await runUrl({ url, llm: noLlm, incomplete: true });
+  assert.deepEqual(run.incomplete, { found: 1, resolved: 1 });
+  const j = run.jobs.find((x) => x.job.id.startsWith('incomplete-contrast'))!;
+  assert.equal(j.status, 'review');
+  assert.equal((j.accepted!.fix as { background?: string }).background, '#ffffff');
+  assert.match(run.afterHtml, /background-color: (#ffffff|rgb\(255, 255, 255\)) !important/);
+  assert.equal(run.metrics.newViolations, 0);
 });

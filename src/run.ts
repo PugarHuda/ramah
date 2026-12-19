@@ -2,7 +2,7 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { scanPage, nodeKey } from './scan.ts';
+import { scanPage, scanIncompleteContrast, nodeKey } from './scan.ts';
 import { groupJobs } from './group.ts';
 import { nearestPassingColor, parseRatio } from './contrast.ts';
 import { buildFixMessages, parseProposal, metered, type Llm } from './llm.ts';
@@ -35,6 +35,7 @@ export interface RunOptions {
   vision?: boolean; // attach an element screenshot to alt-text jobs
   mobile?: boolean; // scan, fix and verify at a phone viewport (390×844, touch)
   both?: boolean; // also verify every fix at the phone viewport and report mobile before/after
+  incomplete?: boolean; // also resolve contrast axe could not decide (text over images/gradients)
   verifyCacheDir?: string; // reuse verify verdicts for an identical page + fix (the merge still re-checks)
   onEvent?: (e: RunEvent) => void;
 }
@@ -91,7 +92,20 @@ export async function collectLinks(url: string, max: number): Promise<string[]> 
     if (found.length < max) {
       const u = new URL(url);
       const res = await page.request.get(`${u.origin}/sitemap.xml`, { timeout: 5000 }).catch(() => null);
-      if (res?.ok()) found = sameOriginPages(url, [...found, ...parseSitemap(await res.text())], max);
+      if (res?.ok()) {
+        const xml = await res.text();
+        let locs = parseSitemap(xml);
+        // <sitemapindex>: follow the child sitemaps one level
+        if (/<sitemapindex/i.test(xml)) {
+          const child: string[] = [];
+          for (const sm of locs.slice(0, 10)) {
+            const r = await page.request.get(sm, { timeout: 5000 }).catch(() => null);
+            if (r?.ok()) child.push(...parseSitemap(await r.text()));
+          }
+          locs = child;
+        }
+        found = sameOriginPages(url, [...found, ...locs], max);
+      }
     }
     return found;
   } finally {
@@ -99,7 +113,7 @@ export async function collectLinks(url: string, max: number): Promise<string[]> 
   }
 }
 
-/** <loc> entries of a sitemap (and one level of <sitemapindex> is not followed: child sitemaps need a second fetch). */
+/** <loc> entries of a sitemap or a sitemap index. */
 export function parseSitemap(xml: string): string[] {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1].replace(/&amp;/g, '&'));
 }
@@ -243,6 +257,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     vision = false,
     mobile = false,
     both = false,
+    incomplete = false,
     onEvent,
   } = opts;
   const ctxOpts = mobile ? MOBILE : {};
@@ -270,6 +285,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     const images = new Map<string, string>();
     const translucent = new Set<string>();
     let pageTitle = '';
+    let incompleteNodes: { node: ViolationNode; fg: string }[] = [];
     let keyboardBefore: KeyboardSummary = { stops: 0, unnamed: 0, unnamedExamples: [] };
     let keyboardAfter: KeyboardSummary = keyboardBefore;
 
@@ -280,6 +296,20 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       allBaseline = await scanPage(page);
       keyboardBefore = await keyboardAudit(page);
       baselineNodes = allBaseline.filter(keep);
+      if (incomplete) {
+        for (const node of await scanIncompleteContrast(page)) {
+          const fg = await page
+            .evaluate((t) => {
+              const el = document.querySelector(t);
+              if (!el) return '';
+              const m = getComputedStyle(el).color.match(/\d+(\.\d+)?/g);
+              if (!m) return '';
+              return '#' + m.slice(0, 3).map((x) => Math.round(Number(x)).toString(16).padStart(2, '0')).join('');
+            }, node.target)
+            .catch(() => '');
+          if (fg) incompleteNodes.push({ node, fg });
+        }
+      }
       pageTitle = titleText(
         await page.evaluate(() => document.querySelector('h1')?.textContent ?? ''),
         url,
@@ -418,7 +448,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
             // Per job: the same fix on the same nodes against the same rule counts is the same question,
             // even when unrelated page content changed. The merge and final scan always run fresh.
             createHash('sha256')
-              .update(JSON.stringify([ctxOpts, both, countsKey, job.ruleId, job.nodes.map((n) => n.target), fix, beforeFacts]))
+              .update(JSON.stringify([ctxOpts, both, countsKey, job.ruleId, job.nodes.map((n) => [n.target, n.html]), fix, beforeFacts]))
               .digest('hex') + '.json',
           )
         : null;
@@ -646,6 +676,56 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     const processed = await pool(jobs, concurrency, processJob);
     const results: JobResult[] = [...immediate, ...processed];
 
+    // Contrast axe could not decide: try an opaque white, then black background with the nearest passing
+    // text colour. Accepted only if axe can now decide and passes the node, and no rule rose.
+    let incompleteResolved = 0;
+    for (const [k, { node, fg }] of incompleteNodes.entries()) {
+      const job: Job = { id: `incomplete-contrast-${k}`, ruleId: 'color-contrast', nodes: [node] };
+      emit({ type: 'working', jobId: job.id });
+      const attempts: Attempt[] = [];
+      let accepted: Attempt | undefined;
+      const ratio = parseRatio(node.data?.expectedContrastRatio ?? '4.5:1');
+      for (const [i, bg] of ['#ffffff', '#000000'].entries()) {
+        const start = Date.now();
+        let fix: AppliedFix;
+        try {
+          fix = { kind: 'style', color: nearestPassingColor(fg, bg, ratio), background: bg };
+        } catch {
+          continue;
+        }
+        const reason = await withPage(
+          browser,
+          url,
+          async (p) => {
+            if (!(await applyFix(p, node.target, fix, job.id))) return 'target not found';
+            await settle(p);
+            const still = (await scanIncompleteContrast(p)).some((n) => n.target === node.target);
+            if (still) return 'axe still cannot decide';
+            const scan = await scanPage(p);
+            if (scan.some((n) => n.ruleId === 'color-contrast' && n.target === node.target)) return 'contrast still failing';
+            const counts = countRules(scan);
+            const risen = [...counts].filter(([r, c]) => c > (baselineCounts.get(r) ?? 0)).map(([r]) => r);
+            return risen.length ? `introduced new violations: ${risen.join(', ')}` : null;
+          },
+          ctxOpts,
+        ).catch((e) => `verify error: ${(e as Error).message}`);
+        const attempt: Attempt = { n: i + 1, model: 'deterministic', ms: Date.now() - start, fix, explanation: `solid ${bg} background, text ${fix.color} (axe: ${node.incomplete})` };
+        if (reason) attempt.rejected = reason;
+        attempts.push(attempt);
+        emit({ type: 'attempt', jobId: job.id, attempt });
+        if (!reason) {
+          accepted = attempt;
+          break;
+        }
+      }
+      const r: JobResult = accepted
+        ? { job, status: 'review', attempts, accepted, reviewLabel: 'text over an image or gradient: solid background added, review the design' }
+        : { job, status: 'needs_human', attempts, reason: `axe could not decide (${node.incomplete}) and no solid background passed` };
+      if (accepted) incompleteResolved++;
+      emit({ type: 'done', result: r });
+      results.push(r);
+    }
+
     const accepted = results.filter(
       (r) => r.accepted && (r.status === 'fixed' || r.status === 'review'),
     );
@@ -729,6 +809,9 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
 
         afterHtml = injectBase(await page.content(), url);
         keyboardAfter = await keyboardAudit(page);
+        // same elements in a different tab order is a regression a count cannot show
+        keyboardAfter.orderChanged =
+          JSON.stringify(keyboardAfter.order ?? []) !== JSON.stringify(keyboardBefore.order ?? []);
       } finally {
         await mergeCtx.close();
       }
@@ -780,6 +863,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       usage,
       keyboard: { before: keyboardBefore, after: keyboardAfter },
       ...(mobileResult ? { mobile: mobileResult } : {}),
+      ...(incomplete ? { incomplete: { found: incompleteNodes.length, resolved: incompleteResolved } } : {}),
     };
   } finally {
     await browser.close();

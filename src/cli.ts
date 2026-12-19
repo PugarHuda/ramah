@@ -7,7 +7,7 @@ import { runUrl, scanOnly, collectLinks, remainingAtOrAbove, IMPACTS } from './r
 import { runRepo } from './repo.ts';
 import { fireworksLlm, cachedLlm, type Llm } from './llm.ts';
 import { startDashboard } from './server.ts';
-import { reportHtml, reportMarkdown, appendHistory, type HistoryPoint } from './report.ts';
+import { reportHtml, reportMarkdown, appendHistory, badgeSvg, type HistoryPoint } from './report.ts';
 import { applyDecisions, parseDecisions, precision } from './decisions.ts';
 import { runFramework } from './framework.ts';
 import { DEFAULT_MODEL, type Impact, type Metrics, type RunJson } from './types.ts';
@@ -25,13 +25,20 @@ const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurre
   --vision           attach an element screenshot to alt-text jobs
   --cache            reuse identical LLM answers and verify verdicts from .ramah/ (fast, cheap re-runs)
   --mobile           scan, fix and verify at a phone viewport (390×844, touch)
+  --incomplete       also fix contrast axe could not decide (text over images/gradients) with a proven solid background
   --both             desktop run that also verifies every fix on mobile and reports mobile before/after
   --report <file>    write a standalone HTML report for the site owner
   --summary-md <f>   write a Markdown summary (PR comment / CI job summary)
   --history <file>   append this run to a history file and show the trend in the report
-  --pdf <file>       also write the HTML report as a PDF (Chromium print)`;
+  --pdf <file>       also write the HTML report as a PDF (Chromium print)
+  --badge <file.svg> write a status badge (a11y | before → after) for the site's README`;
 
-async function writeReports(runs: RunJson[], report?: string, summaryMd?: string, history?: string, pdf?: string): Promise<void> {
+async function writeReports(runs: RunJson[], report?: string, summaryMd?: string, history?: string, pdf?: string, badge?: string): Promise<void> {
+  if (badge) {
+    fs.mkdirSync(path.dirname(path.resolve(badge)), { recursive: true });
+    fs.writeFileSync(badge, badgeSvg(runs));
+    console.log(`wrote ${badge}`);
+  }
   let points: HistoryPoint[] = [];
   if (history) points = appendHistory(history, runs);
   const html = report ? reportHtml(runs, 'Accessibility report', points) : '';
@@ -160,8 +167,10 @@ async function main(): Promise<void> {
     history?: string;
     pdf?: string;
     reviews?: string;
+    badge?: string;
     mobile?: boolean;
     both?: boolean;
+    incomplete?: boolean;
     serve?: string;
     url?: string;
   };
@@ -189,8 +198,10 @@ async function main(): Promise<void> {
         history: { type: 'string' },
         pdf: { type: 'string' },
         reviews: { type: 'string' },
+        badge: { type: 'string' },
         mobile: { type: 'boolean' },
         both: { type: 'boolean' },
+        incomplete: { type: 'boolean' },
         serve: { type: 'string' },
         url: { type: 'string' },
       },
@@ -308,7 +319,7 @@ async function main(): Promise<void> {
     console.log(summary(run.metrics, out));
     if (run.usage) console.log(usageLine(run.usage));
     if (run.prUrl) console.log(`PR: ${run.prUrl}`);
-    await writeReports([run], values.report, values['summary-md'], values.history, values.pdf);
+    await writeReports([run], values.report, values['summary-md'], values.history, values.pdf, values.badge);
     if (!dash) gate(run.metrics, failOn);
     if (dash) {
       dash.setRun(run);
@@ -390,6 +401,7 @@ async function main(): Promise<void> {
         vision: values.vision,
         mobile: values.mobile,
         both: values.both,
+        incomplete: values.incomplete,
         verifyCacheDir: values.cache ? path.join('.ramah', 'verify') : undefined,
         onEvent: dash && i === 0 ? (e) => dash.emit(e) : undefined,
       });
@@ -407,6 +419,7 @@ async function main(): Promise<void> {
     fs.writeFileSync(out, JSON.stringify(run, null, 2));
     console.log((pages.length > 1 ? `${pageUrl}\n  ` : '') + summary(run.metrics, out));
     if (run.usage) console.log((pages.length > 1 ? '  ' : '') + usageLine(run.usage));
+    if (run.incomplete) console.log(`${pages.length > 1 ? '  ' : ''}undecided contrast (text over images/gradients): ${run.incomplete.resolved} of ${run.incomplete.found} resolved`);
     if (run.mobile) console.log(`${pages.length > 1 ? '  ' : ''}mobile (390×844): ${run.mobile.before} → ${run.mobile.after} violating nodes`);
     totals.before += run.metrics.before;
     totals.after += run.metrics.remaining + run.metrics.newViolations;
@@ -415,7 +428,7 @@ async function main(): Promise<void> {
     allRuns.push(run);
   }
   if (pages.length > 1) console.log(`total: ${totals.before} → ${totals.after} violating nodes on ${pages.length} pages`);
-  await writeReports(allRuns, values.report, values['summary-md'], values.history, values.pdf);
+  await writeReports(allRuns, values.report, values['summary-md'], values.history, values.pdf, values.badge);
 
   if (dash) {
     if (firstRun) dash.setRuns(allRuns);

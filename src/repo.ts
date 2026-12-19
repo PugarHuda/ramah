@@ -741,6 +741,11 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
     if (pr && !committed && metrics.before > 0) {
       throw new Error('nothing to commit; no PR created');
     }
+    if (pr && metrics.before === 0) {
+      // the site is clean now: earlier Ramah PRs are no longer needed
+      const runGh = opts.gh ?? ((args: string[]) => execFileSync('gh', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim());
+      run.closedPrs = closeRamahPrs(runGh, undefined, null, 'Ramah re-checked the site: no WCAG A/AA violations remain.');
+    }
     if (pr && committed) {
       await openPr({ dir, branch, remote, input, run, gh: opts.gh });
       const accepted = run.jobs.filter((j) => j.accepted && (j.status === 'fixed' || j.status === 'review'));
@@ -763,6 +768,26 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
   }
 }
 
+
+/** Close open Ramah PRs (branch ramah/fixes-*) other than `keep`, with a comment. Returns the closed numbers. */
+export function closeRamahPrs(gh: (args: string[]) => string, repoName: string | undefined, keep: string | null, comment: string): number[] {
+  let list: { number: number; headRefName: string }[] = [];
+  try {
+    list = JSON.parse(gh(['pr', 'list', '--state', 'open', '--json', 'number,headRefName', '--limit', '50', ...(repoName ? ['--repo', repoName] : [])]));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(list)) return [];
+  const closed: number[] = [];
+  for (const p of list) {
+    if (!p.headRefName?.startsWith('ramah/fixes-') || p.headRefName === keep) continue;
+    try {
+      gh(['pr', 'close', String(p.number), '--comment', comment, '--delete-branch', ...(repoName ? ['--repo', repoName] : [])]);
+      closed.push(p.number);
+    } catch {}
+  }
+  return closed;
+}
 
 /** Push Ramah's branch and open (or find) the PR for it. Sets run.prUrl. */
 export async function openPr(o: { dir: string; branch: string; remote: string | null; input: string; run: RunJson; gh?: (args: string[]) => string }): Promise<void> {
@@ -838,6 +863,16 @@ export async function openPr(o: { dir: string; branch: string; remote: string | 
       run.prUrl = out.trim().split(/\r?\n/).pop()?.trim();
     } finally {
       fs.rmSync(bodyFile, { force: true });
+    }
+    // Housekeeping like a dependency bot: label the PR, close older Ramah PRs it supersedes.
+    try {
+      gh(['label', 'create', 'accessibility', '--color', '0E8A16', '--description', 'Accessibility fixes by Ramah', '--force', ...(repoName ? ['--repo', repoName] : [])]);
+    } catch {}
+    if (run.prUrl) {
+      try {
+        gh(['pr', 'edit', run.prUrl, '--add-label', 'accessibility']);
+      } catch {}
+      closeRamahPrs(gh, repoName, branch, `Superseded by ${run.prUrl}`);
     }
   }
 
