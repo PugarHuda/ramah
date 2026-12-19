@@ -62,7 +62,7 @@ export function nodeKey(n: ViolationNode): string {
  * Contrast that axe could not decide because the text sits on an image, a gradient or overlapping content
  * ("incomplete" results). Ramah can resolve these by giving the text a solid background it is proven against.
  */
-export async function scanIncompleteContrast(page: Page): Promise<ViolationNode[]> {
+export async function scanIncompleteContrast(page: Page, all = false): Promise<ViolationNode[]> {
   const script = await page.addScriptTag({ content: axe.source });
   try {
     const results = await page.evaluate(() =>
@@ -72,7 +72,7 @@ export async function scanIncompleteContrast(page: Page): Promise<ViolationNode[
     for (const v of results?.incomplete ?? []) {
       for (const n of v.nodes ?? []) {
         const d = n.any?.[0]?.data ?? {};
-        if (!['bgImage', 'bgGradient', 'bgOverlap'].includes(d.messageKey)) continue;
+        if (!all && !['bgImage', 'bgGradient', 'bgOverlap'].includes(d.messageKey)) continue;
         const target: unknown[] = Array.isArray(n.target) ? n.target : [];
         if (target.length !== 1 || Array.isArray(target[0])) continue;
         out.push({

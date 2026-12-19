@@ -6,7 +6,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, type Page } from 'playwright';
-import { scanPage } from './scan.ts';
+import { scanPage, scanIncompleteContrast } from './scan.ts';
 import { groupJobs } from './group.ts';
 import { computeMetrics, settle } from './run.ts';
 import { buildRepoMessages, metered, parseRepoEdit, type Llm } from './llm.ts';
@@ -153,6 +153,19 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
       if (process.platform === 'win32') spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
       else process.kill(-child.pid!, 'SIGTERM');
     } catch {}
+  };
+
+  /** Contrast targets axe could not decide (e.g. transparent or near-invisible text). */
+  const undecided = async (pageUrl: string): Promise<Set<string>> => {
+    const page: Page = await browser.newPage();
+    try {
+      await page.goto(pageUrl, { waitUntil: 'load', timeout: 30_000 });
+      await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+      await settle(page);
+      return new Set((await scanIncompleteContrast(page, true)).map((n) => n.target));
+    } finally {
+      await page.close();
+    }
   };
 
   const scanFresh = async (pageUrl = url): Promise<{ nodes: ViolationNode[]; html: string }> => {
@@ -334,6 +347,8 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
               fs.writeFileSync(abs, applied.text);
               await new Promise((r) => setTimeout(r, reloadMs));
               const after = await scanFresh(pageUrl).catch((e) => ({ nodes: null as ViolationNode[] | null, html: '', err: (e as Error).message }));
+              // a contrast "fix" must make axe pass the node, not merely stop failing it
+              const undecidedNow = job.ruleId === 'color-contrast' && after.nodes ? await undecided(pageUrl).catch(() => new Set<string>()) : new Set<string>();
               if (!after.nodes) attempt.rejected = `page failed after the edit: ${(after as any).err}`;
               else {
                 const before = count(current);
@@ -341,6 +356,11 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
                 const risen = [...now].filter(([r, c]) => c > (before.get(r) ?? 0)).map(([r]) => r);
                 if ((before.get(job.ruleId) ?? 0) - (now.get(job.ruleId) ?? 0) < job.nodes.length) attempt.rejected = `rule ${job.ruleId} still failing`;
                 else if (risen.length) attempt.rejected = `introduced new violations: ${risen.join(', ')}`;
+                else if (
+                  job.ruleId === 'color-contrast' &&
+                  job.nodes.some((nd) => undecidedNow.has(nd.target))
+                )
+                  attempt.rejected = 'contrast is no longer failing but axe cannot decide it (transparent or hidden text?)';
                 else current = after.nodes;
               }
               if (attempt.rejected) fs.writeFileSync(abs, original); // revert: never leave an unproven edit on disk

@@ -143,4 +143,11 @@ test('sourceEditCheck allows Tailwind colour-utility swaps in className and noth
   assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm sr-only">Open daily</p>'), 'sr-only would hide it');
   assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-400 opacity-0">Open daily</p>'), 'opacity-0 hides');
   assert.ok(sourceEditCheck(p, '<p className={cls}>Open daily</p>'), 'expression');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-transparent">Open daily</p>'), 'transparent');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-700/0">Open daily</p>'), 'alpha 0');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-700/10">Open daily</p>'), 'alpha 10');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-opacity-0 text-gray-400">Open daily</p>'), 'opacity utility');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-[#59595900]">Open daily</p>'), 'hex with alpha');
+  assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-current">Open daily</p>'), 'current');
+  assert.equal(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-700/90">Open daily</p>'), null, 'high alpha ok');
 });

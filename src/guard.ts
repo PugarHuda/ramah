@@ -304,9 +304,11 @@ export function insideCode(s: string, pos: number): boolean {
   return false;
 }
 
-// text-gray-700, bg-white, dark:text-slate-200, hover:bg-blue-600, text-[#595959], text-opacity-90
+// text-gray-700, bg-white, dark:text-slate-200, hover:bg-blue-600, text-[#595959], text-gray-700/90
+// Never anything that can make text invisible: no transparent/inherit/current, no opacity utilities,
+// no alpha below /50, no 8-digit hex with alpha.
 const TAILWIND_COLOR =
-  /^((dark|hover|focus|focus-visible|active|disabled|group-hover|md|lg|sm|xl):)*(text|bg|border|placeholder|decoration)-((inherit|current|transparent|black|white)|((slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|[1-9]00|950))|(\[#[0-9a-fA-F]{3,8}\])|(opacity-(0|5|[1-9]0|[1-9]5|100)))(\/(\d{1,3}))?$/;
+  /^((dark|hover|focus|focus-visible|active|disabled|group-hover|md|lg|sm|xl):)*(text|bg|border|placeholder|decoration)-((black|white)|((slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|[1-9]00|950))|(\[#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\]))(\/([5-9]\d|100))?$/;
 
 const JSX_HEX_STYLE = /^\{\{\s*((color|backgroundColor)\s*:\s*'(#[0-9a-f]{3,8})'\s*,?\s*)+\}\}$/i;
 
