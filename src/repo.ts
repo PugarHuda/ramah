@@ -246,6 +246,8 @@ export interface RepoOptions {
   pr?: boolean;
   /** With --pr: merge immediately, but only when every accepted fix is status "fixed" (none for review) and nothing remains. */
   autoMerge?: boolean;
+  /** Skip the `gh repo view` permission pre-check (the GitHub Actions token reports READ there even with contents: write; a real push still fails if not allowed). */
+  assumePush?: boolean;
   concurrency?: number;
   vision?: boolean;
   onEvent?: (e: RunEvent) => void;
@@ -747,7 +749,7 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
       run.closedPrs = closeRamahPrs(runGh, undefined, null, 'Ramah re-checked the site: no WCAG A/AA violations remain.');
     }
     if (pr && committed) {
-      await openPr({ dir, branch, remote, input, run, gh: opts.gh });
+      await openPr({ dir, branch, remote, input, run, gh: opts.gh, assumePush: opts.assumePush });
       const accepted = run.jobs.filter((j) => j.accepted && (j.status === 'fixed' || j.status === 'review'));
       const clean = accepted.every((j) => j.status === 'fixed') && metrics.remaining === 0 && metrics.newViolations === 0;
       if (opts.autoMerge && run.prUrl && clean) {
@@ -790,10 +792,10 @@ export function closeRamahPrs(gh: (args: string[]) => string, repoName: string |
 }
 
 /** Push Ramah's branch and open (or find) the PR for it. Sets run.prUrl. */
-export async function openPr(o: { dir: string; branch: string; remote: string | null; input: string; run: RunJson; gh?: (args: string[]) => string }): Promise<void> {
+export async function openPr(o: { dir: string; branch: string; remote: string | null; input: string; run: RunJson; gh?: (args: string[]) => string; assumePush?: boolean }): Promise<void> {
   const { dir, branch, remote, input, run } = o;
   const metrics = run.metrics;
-  const opts = { gh: o.gh };
+  const opts = { gh: o.gh, assumePush: o.assumePush };
     const runGh =
       opts.gh ??
       ((args: string[]) =>
@@ -812,7 +814,7 @@ export async function openPr(o: { dir: string; branch: string; remote: string | 
     } catch (e) {
       throw new Error(`could not check push access with gh: ${(e as Error).message}`);
     }
-    if (!['WRITE', 'MAINTAIN', 'ADMIN'].includes(info.viewerPermission ?? '')) {
+    if (!opts.assumePush && !['WRITE', 'MAINTAIN', 'ADMIN'].includes(info.viewerPermission ?? '')) {
       const err = new Error(`You don't have push access to ${remote ?? input}. Fork it first, or apply ramah.patch.`) as Error & { exitCode?: number };
       err.exitCode = 2;
       throw err;

@@ -57,6 +57,7 @@ runs:
         INPUT_DRY_RUN: ${{ inputs.dry-run }}
         INPUT_ARGS: ${{ inputs.args }}
         INPUT_REPO: ${{ inputs.repo }}
+        RAMAH_ASSUME_PUSH: ${{ inputs.repo != '' && '1' || '' }}
         ACTION_PATH: ${{ github.action_path }}
         INPUT_COMMENT: ${{ inputs.comment }}
         GH_TOKEN: ${{ inputs.github-token }}

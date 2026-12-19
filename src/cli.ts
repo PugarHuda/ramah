@@ -303,6 +303,7 @@ async function main(): Promise<void> {
         llm,
         pr: values.pr,
         autoMerge: values['auto-merge'],
+        assumePush: process.env.RAMAH_ASSUME_PUSH === '1',
         concurrency,
         vision: values.vision,
         onEvent: dash ? (e) => dash.emit(e) : undefined,
