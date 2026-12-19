@@ -60,19 +60,35 @@ test('scriptCheck accepts aria-label', () => {
   assert.equal(scriptCheck('<button aria-label="Open menu">Menu</button>'), null);
 });
 
-test('sourceEditCheck allows attribute/text edits and refuses added code', async () => {
+test('sourceEditCheck allows attribute/text edits and refuses added, swapped or un-commented code', async () => {
   const { sourceEditCheck } = await import('../src/guard.ts');
   const img = '<img src={photo} className="hero">';
   assert.equal(sourceEditCheck(img, '<img src={photo} className="hero" alt="Harbour at sunrise">'), null);
   assert.equal(sourceEditCheck('<html>', '<html lang="en">'), null);
   assert.equal(sourceEditCheck('<?php echo $t; ?><a href="/">', '<?php echo $t; ?><a href="/" aria-label="Home">'), null);
-  assert.match(sourceEditCheck(img, '<img src={photo} className="hero" alt={fetch("/x")}>') ?? '', /expression/);
-  assert.match(sourceEditCheck('<a href="/">', '<a href="/"><?php system($_GET["c"]); ?>') ?? '', /server tag/);
-  assert.match(sourceEditCheck('<a href="/">', '<a href="/" onClick={() => steal()}>') ?? '', /expression|event handler/);
-  assert.match(sourceEditCheck('<p>Hi</p>', '<p>Hi</p><img src=x>') ?? '', /new element/);
-  assert.match(sourceEditCheck('<div>', '<div v-html="x">') ?? '', /raw html/);
-  assert.match(sourceEditCheck('<p>', "<p>{{ constructor.constructor('x')() }}") ?? '', /template tag|expression/);
-  assert.match(sourceEditCheck('<a href="/"><img src="l.png"></a>', '<a href="/" aria-hidden="true"><img src="l.png"></a>') ?? '', /aria-hidden/);
-  assert.match(sourceEditCheck('<img src="a.png">', '<img src="a.png" alt="">') ?? '', /empty alt/);
-  assert.match(sourceEditCheck('<button class="t">', '<button class="t" hidden>') ?? '', /hiding/);
+  assert.equal(sourceEditCheck('<p class="muted">Open daily</p>', '<p class="muted" style="color:#767676">Open daily</p>'), null);
+  assert.equal(sourceEditCheck('<a href="/x">Menu</a>', '<a href="/x" title="Menu page">Menu</a>'), null);
+  assert.equal(sourceEditCheck('<img src="a.png" alt="Old text">', '<img src="a.png" alt="New text">'), null);
+  // added code
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/"><?php system($_GET["c"]); ?>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<p>Hi</p>', '<p>Hi</p><img src=x>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<p>', "<p>{{ constructor.constructor('x')() }}"), 'must be rejected');
+  // same-count swaps and un-commenting (the old token-count check missed these)
+  assert.ok(sourceEditCheck('<img src={photo}>', '<img src={evil}>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<!-- <a href="/">x</a> --><p>y</p>', '<a href="/">x</a><p>y</p>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<p>a</p>', '<p>a</p><!-- x -->'), 'must be rejected');
+  // framework bindings and event handlers
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" :href="javascript:alert(1)">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" @click="steal()">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" v-html="x">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" x-on:click="steal()">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" hx-get="/x">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" onClick={() => steal()}>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="javascript:alert(1)">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<img src="a.png">', '<img src="a.png" alt="">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" alt={fetch("/x")}>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<img src="a.png">', '<img src="a.png" aria-hidden="true">'), 'must be rejected');
+  assert.ok(sourceEditCheck('<div>x</div>', '<div role="presentation">x</div>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<button class="t">', '<button class="t" hidden>'), 'must be rejected');
+  assert.ok(sourceEditCheck('<a href="/">', '<a href="/" aria-label="x" onclick="y">'), 'must be rejected');
 });
