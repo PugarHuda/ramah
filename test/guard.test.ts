@@ -52,6 +52,8 @@ test('scriptCheck rejects <script> and onclick=', () => {
   assert.equal(scriptCheck('<script>alert(1)</script>'), 'script or inline handler not allowed');
   assert.equal(scriptCheck('<button onclick="doThing()">Go</button>'), 'script or inline handler not allowed');
   assert.equal(scriptCheck('<img src="x" onerror = "x()">'), 'script or inline handler not allowed');
+  assert.equal(scriptCheck('<p>Hi</p><style>.x{display:none}</style>'), 'script or inline handler not allowed');
+  assert.equal(scriptCheck('<link rel="stylesheet" href="x.css">'), 'script or inline handler not allowed');
 });
 
 test('scriptCheck accepts aria-label', () => {

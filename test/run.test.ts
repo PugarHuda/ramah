@@ -82,6 +82,8 @@ test('runUrl fixes the fixture end to end', async () => {
   assert.equal(run.mode, 'url');
   assert.ok(run.beforeHtml.includes('<base href='));
   assert.ok(run.afterHtml.includes('<base href='));
+  assert.ok(!/<script/i.test(run.beforeHtml), 'beforeHtml must not contain the injected axe script');
+  assert.ok(!/<script/i.test(run.afterHtml), 'afterHtml must not contain the injected axe script');
 });
 
 test('runUrl survives garbage responses', async () => {

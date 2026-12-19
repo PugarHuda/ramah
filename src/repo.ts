@@ -214,7 +214,7 @@ export function prBody(run: RunJson): string {
     lines.push(`#### ${rule}`, '');
     for (const j of list) {
       const a = j.accepted!;
-      const file = j.job.nodes[0]?.page ?? a.edit?.file ?? '';
+      const file = a.edit?.file ?? j.job.nodes[0]?.page ?? '';
       const target = j.job.nodes.map((n) => n.target).join(', ');
       const conf = a.edit?.confidence ?? 'high';
       lines.push(
@@ -272,7 +272,8 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
     const ctx = await browser.newContext();
     try {
       const page = await ctx.newPage();
-      await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+      const resp = await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+      if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp?.status() ?? 'no response'}`);
       await settle(page);
       return await fn(page);
     } finally {
@@ -295,6 +296,8 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
     const jobs: Job[] = [];
     const immediate: JobResult[] = [];
     let jobIndex = 0;
+    let unsupportedIndex = 0;
+    let overLimitIndex = 0;
 
     for (const page of pages) {
       const filePath = path.join(dir, page);
@@ -319,10 +322,9 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
           }, j.nodes[0].target);
           contexts.set(j.id, parentHtml);
         }
-        let k = 0;
         for (const n of grouped.unsupported) {
           const r: JobResult = {
-            job: { id: `unsupported-${k++}`, ruleId: n.ruleId, nodes: [n] },
+            job: { id: `unsupported-${unsupportedIndex++}`, ruleId: n.ruleId, nodes: [n] },
             status: 'needs_human',
             attempts: [],
             reason: n.unsupported,
@@ -330,10 +332,9 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
           immediate.push(r);
           emit({ type: 'done', result: r });
         }
-        k = 0;
         for (const n of grouped.overLimit) {
           const r: JobResult = {
-            job: { id: `overlimit-${k++}`, ruleId: n.ruleId, nodes: [n] },
+            job: { id: `overlimit-${overLimitIndex++}`, ruleId: n.ruleId, nodes: [n] },
             status: 'needs_human',
             attempts: [],
             reason: 'over job limit (--max-jobs)',
@@ -359,7 +360,8 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
       try {
         const p = await ctx.newPage();
         await p.route(url, (r) => r.fulfill({ body: editedText, contentType: 'text/html; charset=utf-8' }));
-        await p.goto(url, { waitUntil: 'load', timeout: 30_000 });
+        const resp = await p.goto(url, { waitUntil: 'load', timeout: 30_000 });
+        if (!resp || resp.status() >= 400) return { ok: false, reason: `verify error: HTTP ${resp?.status() ?? 'no response'}` };
         await settle(p);
         for (let i = 0; i < job.nodes.length; i++) {
           const after = await collectFacts(p, job.nodes[i].target);
@@ -709,6 +711,9 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
       diff,
     };
 
+    if (pr && !committed) {
+      throw new Error('nothing to commit; no PR created');
+    }
     if (pr && committed) {
       const runGh =
         opts.gh ??
@@ -763,13 +768,20 @@ async function cssColorEdit(
   try {
     const page = await ctx.newPage();
     const cdp = await ctx.newCDPSession(page);
-    const sheets = new Map<string, string>();
+    const sheets = new Map<string, { sourceURL: string; isInline: boolean; startLine: number; startColumn: number }>();
     cdp.on('CSS.styleSheetAdded', (ev: any) => {
-      sheets.set(ev.header.styleSheetId, ev.header.sourceURL ?? '');
+      const h = ev.header;
+      sheets.set(h.styleSheetId, {
+        sourceURL: h.sourceURL ?? '',
+        isInline: !!h.isInline,
+        startLine: h.startLine ?? 0,
+        startColumn: h.startColumn ?? 0,
+      });
     });
     await cdp.send('DOM.enable');
     await cdp.send('CSS.enable');
-    await page.goto(`${baseUrl}/${encodePage(pageRel)}`, { waitUntil: 'load', timeout: 30_000 });
+    const resp = await page.goto(`${baseUrl}/${encodePage(pageRel)}`, { waitUntil: 'load', timeout: 30_000 });
+    if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp?.status() ?? 'no response'}`);
     await settle(page);
     const doc = await cdp.send('DOM.getDocument', { depth: 1 });
     const found = await cdp.send('DOM.querySelector', { nodeId: doc.root.nodeId, selector: target });
@@ -792,27 +804,33 @@ async function cssColorEdit(
       }
     }
     if (!picked) return null;
-    const sourceURL = sheets.get(picked.styleSheetId) ?? '';
+    const header = sheets.get(picked.styleSheetId);
+    const sourceURL = header?.sourceURL ?? '';
     const sheetText = (await cdp.send('CSS.getStyleSheetText', { styleSheetId: picked.styleSheetId })).text;
+    const realDir = fs.realpathSync(dir);
     let file: string;
     let text: string;
     let baseOffset = 0;
-    if (sourceURL.startsWith(baseUrl + '/')) {
-      file = decodeURIComponent(sourceURL.slice(baseUrl.length + 1)).split('?')[0];
-      const realDir = fs.realpathSync(dir);
+    if (header?.isInline) {
+      // Inline <style>: sourceURL is the document URL and the sheet starts at header.startLine/startColumn in that document.
+      file = sourceURL.startsWith(baseUrl + '/')
+        ? decodeURIComponent(sourceURL.slice(baseUrl.length + 1)).split('?')[0]
+        : pageRel;
       const realAbs = fs.realpathSync(path.resolve(dir, file));
       if (!realAbs.startsWith(realDir + path.sep)) return null;
       text = fs.readFileSync(realAbs, 'utf8');
-    } else if (sourceURL === '') {
-      // inline <style> in the page html
-      file = pageRel;
-      const realDir = fs.realpathSync(dir);
-      const realAbs = fs.realpathSync(path.join(dir, pageRel));
+      let off = lineColToOffset(text, header.startLine, header.startColumn);
+      if (text.slice(off, off + sheetText.length) !== sheetText) {
+        const idx = text.indexOf(sheetText);
+        if (idx < 0) return null;
+        off = idx;
+      }
+      baseOffset = off;
+    } else if (sourceURL.startsWith(baseUrl + '/')) {
+      file = decodeURIComponent(sourceURL.slice(baseUrl.length + 1)).split('?')[0];
+      const realAbs = fs.realpathSync(path.resolve(dir, file));
       if (!realAbs.startsWith(realDir + path.sep)) return null;
       text = fs.readFileSync(realAbs, 'utf8');
-      const idx = text.indexOf(sheetText);
-      if (idx < 0) return null;
-      baseOffset = idx;
     } else {
       return null;
     }

@@ -19,8 +19,9 @@ function fail(msg: string, code: number): never {
 }
 
 function resolveTarget(input: string): string {
+  // Check local paths (including Windows drive paths like C:\...) before the URL scheme test.
+  if (fs.existsSync(input) || /^[a-zA-Z]:[\\/]/.test(input)) return pathToFileURL(path.resolve(input)).href;
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(input)) return input;
-  if (fs.existsSync(input)) return pathToFileURL(path.resolve(input)).href;
   return 'https://' + input;
 }
 

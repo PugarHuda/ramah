@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -39,6 +40,36 @@ test('cli with an unreachable URL exits 1 and says could not load', async () => 
   const r = await runCli(['http://127.0.0.1:9/', '--no-open']);
   assert.equal(r.code, 1);
   assert.match(r.stderr, /could not load/);
+});
+
+test('cli on an HTTP error page exits 1 and says could not load', async () => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(404, { 'Content-Type': 'text/html' });
+    res.end('<html><body>not found</body></html>');
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+  const port = (server.address() as { port: number }).port;
+  try {
+    const r = await runCli([`http://127.0.0.1:${port}/missing`, '--no-open']);
+    assert.equal(r.code, 1);
+    assert.match(r.stderr, /could not load/);
+  } finally {
+    server.close();
+  }
+});
+
+test('cli accepts an absolute local path', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-cli-abs-'));
+  const clean = path.join(dir, 'clean.html');
+  const out = path.join(dir, 'run.json');
+  fs.writeFileSync(
+    clean,
+    '<!doctype html><html lang="en"><head><title>Clean</title></head><body><main><h1>Hello</h1></main></body></html>',
+  );
+  const r = await runCli([clean, '--no-open', '--out', out]);
+  assert.equal(r.code, 0, r.stderr);
+  const run = JSON.parse(fs.readFileSync(out, 'utf8'));
+  assert.equal(run.metrics.before, 0);
 });
 
 test('cli on a clean page exits 0 and writes a zero-metrics run.json', async () => {

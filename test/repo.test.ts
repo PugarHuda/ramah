@@ -178,6 +178,34 @@ test('runRepo fixes the fixture site end to end', async () => {
   }
 });
 
+test('runRepo edits an inline <style> without corrupting the HTML', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-inline-'));
+  const site = path.join(dir, 'site');
+  fs.mkdirSync(site, { recursive: true });
+  fs.writeFileSync(
+    path.join(site, 'index.html'),
+    '<!doctype html>\n<html lang="en">\n<head><title>Inline</title>\n<style>.muted { color: #999999; }\n</style></head>\n<body><main><h1>Hello</h1><p class="muted">Open daily</p></main></body></html>\n',
+  );
+  git(site, ['init']);
+  git(site, ['config', 'user.name', 'Ramah Test']);
+  git(site, ['config', 'user.email', 'ramah@example.invalid']);
+  git(site, ['add', '-A']);
+  git(site, ['commit', '-m', 'initial']);
+  await withCallerDir(async () => {
+    const run = await runRepo({ input: site, llm: fakeRepoLlm() });
+    const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+    assert.match(html, /<title>Inline<\/title>/);
+    assert.match(html, /<style>\.muted \{ color: #[0-9a-fA-F]{6}; \}\n<\/style>/);
+    const color = html.match(/color:\s*(#[0-9a-fA-F]{6})/)?.[1];
+    assert.ok(color && contrastRatio(color, '#ffffff') >= 4.5, html);
+    assert.equal(run.metrics.remaining, 0);
+    const cj = run.jobs.find((j) => j.job.ruleId === 'color-contrast');
+    assert.ok(cj);
+    assert.equal(cj.status, 'review');
+    assert.equal(cj.accepted?.edit?.file, 'index.html');
+  });
+});
+
 test('prBody contains the before→after table and the needs-human section', () => {
   const run: RunJson = {
     version: 1,

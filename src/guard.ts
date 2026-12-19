@@ -10,7 +10,7 @@ export interface Facts {
 export function scriptCheck(html: string): string | null {
   // The plan's contract regex, widened to cover `<svg/onload=>` and javascript: URLs
   const bad =
-    /<script\b|[\s/]on[a-z]+\s*=|(?:href|src|action|formaction|xlink:href)\s*=\s*["']?\s*javascript\s*:|<iframe\b|<object\b|<embed\b/i;
+    /<script\b|<style\b|<link\b|[\s/]on[a-z]+\s*=|(?:href|src|action|formaction|xlink:href)\s*=\s*["']?\s*javascript\s*:|<iframe\b|<object\b|<embed\b/i;
   return bad.test(html) ? 'script or inline handler not allowed' : null;
 }
 

@@ -75,7 +75,11 @@ export async function settle(page: Page): Promise<void> {
 }
 
 async function gotoAndSettle(page: Page, url: string): Promise<void> {
-  await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+  const resp = await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+  // page.goto resolves on HTTP 4xx/5xx; treat those as load failures (file:// URLs have no response).
+  if (/^https?:/i.test(url) && (!resp || resp.status() >= 400)) {
+    throw new Error(`HTTP ${resp?.status() ?? 'no response'}`);
+  }
   await settle(page);
 }
 
