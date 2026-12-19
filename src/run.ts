@@ -59,7 +59,7 @@ function injectBase(html: string, url: string): string {
 }
 
 // Wait for entrance transitions (e.g. preload classes) so axe doesn't measure mid-animation opacity.
-async function settle(page: Page): Promise<void> {
+export async function settle(page: Page): Promise<void> {
   await page
     .waitForFunction(() => !document.body || !document.body.classList.contains('is-preload'), undefined, {
       timeout: 1500,
@@ -95,16 +95,17 @@ export function computeMetrics(
   final: ViolationNode[],
   jobs: JobResult[],
   ms: number,
+  key: (n: ViolationNode) => string = nodeKey,
 ): Metrics {
-  const baselineKeys = baseline.map(nodeKey);
+  const baselineKeys = baseline.map(key);
   const baselineSet = new Set(baselineKeys);
-  const finalKeys = final.map(nodeKey);
+  const finalKeys = final.map(key);
   const finalSet = new Set(finalKeys);
   const before = baseline.length;
   const remaining = baselineKeys.filter((k) => finalSet.has(k)).length;
   const fixed = before - remaining;
   const toReview = baseline.filter(
-    (n) => !finalSet.has(nodeKey(n)) && REVIEW_RULES.includes(n.ruleId),
+    (n) => !finalSet.has(key(n)) && REVIEW_RULES.includes(n.ruleId),
   ).length;
   const newViolations = finalKeys.filter((k) => !baselineSet.has(k)).length;
   const rejectedAttempts = jobs.reduce(

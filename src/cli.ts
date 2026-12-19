@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { runUrl } from './run.ts';
+import { runRepo } from './repo.ts';
 import { fireworksLlm } from './llm.ts';
 import { startDashboard } from './server.ts';
 import { DEFAULT_MODEL } from './types.ts';
@@ -106,7 +107,48 @@ async function main(): Promise<void> {
   }
 
   if (values.repo !== undefined) {
-    fail('ramah: repo mode not implemented', 1);
+    if (!process.env.FIREWORKS_API_KEY) {
+      fail('set FIREWORKS_API_KEY (see README)', 2);
+    }
+    const concurrency = parsePositiveInt(values.concurrency, '--concurrency');
+    const repoName =
+      values.repo.replace(/\.git$/, '').split(/[\/:]/).pop()?.replace(/[^a-zA-Z0-9.-]+/g, '-') || 'repo';
+    const out = values.out ?? path.join('runs', `${repoName}-${stamp()}.json`);
+    const llm = fireworksLlm({ model: values.model ?? DEFAULT_MODEL });
+    const dash = values['no-open'] ? null : await startDashboard();
+    if (dash) {
+      openBrowser(dash.url + '/?live=1');
+      console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
+    }
+    let run;
+    try {
+      run = await runRepo({
+        input: values.repo,
+        llm,
+        pr: values.pr,
+        concurrency,
+        onEvent: dash ? (e) => dash.emit(e) : undefined,
+      });
+    } catch (e) {
+      await dash?.close();
+      const err = e as Error & { exitCode?: number };
+      const msg = String(err?.message ?? e).split('\n')[0].trim();
+      if (err?.exitCode === 2) fail(msg, 2);
+      fail(`ramah: ${msg}`, 1);
+    }
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    fs.writeFileSync(out, JSON.stringify(run, null, 2));
+    const m = run.metrics;
+    const after = m.remaining + m.newViolations;
+    console.log(
+      `${m.before} → ${after} violating nodes · fixed ${m.fixed} (${m.toReview} to review) · needs human ${m.remaining} · rejected attempts ${m.rejectedAttempts} · run.json: ${out}`,
+    );
+    if (run.prUrl) console.log(`PR: ${run.prUrl}`);
+    if (dash) {
+      dash.setRun(run);
+      await new Promise(() => {});
+    }
+    return;
   }
 
   if (!first) fail(USAGE, 2);
