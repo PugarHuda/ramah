@@ -369,6 +369,66 @@ test('runRepo with --pr pushes and opens a PR when gh reports WRITE', async () =
   });
 });
 
+test('runRepo with --pr re-run on the same day pushes over a diverged branch with force-with-lease', async () => {
+  const { site, remote } = setupPrRepo();
+  const base = git(site, ['symbolic-ref', '--short', 'HEAD']);
+  const ghMock = (args: string[]) => {
+    if (args[0] === 'repo') {
+      return JSON.stringify({ viewerPermission: 'WRITE', defaultBranchRef: { name: base }, nameWithOwner: 'example/site' });
+    }
+    return 'https://github.com/example/site/pull/1\n';
+  };
+  await withCallerDir(async () => {
+    const first = await runRepo({ input: site, llm: fakeRepoLlm(), pr: true, gh: ghMock });
+    assert.ok(first.prUrl);
+    const branch = git(site, ['branch', '--show-current']);
+    // Simulate an earlier same-day run whose branch on the remote has diverged.
+    git(site, ['checkout', base]);
+    git(site, ['checkout', '-B', branch]);
+    fs.appendFileSync(path.join(site, 'index.html'), '\n<!-- earlier run -->\n');
+    git(site, ['add', '-A']);
+    git(site, ['commit', '-m', 'earlier run']);
+    git(site, ['push', '--force', 'origin', branch]);
+    git(site, ['checkout', base]);
+
+    const second = await runRepo({ input: site, llm: fakeRepoLlm(), pr: true, gh: ghMock });
+    assert.equal(second.prUrl, 'https://github.com/example/site/pull/1');
+    const localHead = git(site, ['rev-parse', 'HEAD']);
+    const remoteHead = execFileSync('git', ['--git-dir', remote, 'rev-parse', `refs/heads/${branch}`], { encoding: 'utf8' }).trim();
+    assert.equal(remoteHead, localHead);
+  });
+});
+
+test('runRepo with --pr reports the existing PR when gh pr create says one already exists', async () => {
+  const { site } = setupPrRepo();
+  const base = git(site, ['symbolic-ref', '--short', 'HEAD']);
+  const calls: string[][] = [];
+  await withCallerDir(async () => {
+    const run = await runRepo({
+      input: site,
+      llm: fakeRepoLlm(),
+      pr: true,
+      gh: (args) => {
+        calls.push(args);
+        if (args[0] === 'repo') {
+          return JSON.stringify({ viewerPermission: 'WRITE', defaultBranchRef: { name: base }, nameWithOwner: 'example/site' });
+        }
+        if (args[0] === 'pr' && args[1] === 'create') {
+          const err = new Error('Command failed: gh pr create') as Error & { stderr?: string };
+          err.stderr = 'a pull request for branch "ramah/fixes-20261219" into branch "main" already exists';
+          throw err;
+        }
+        if (args[0] === 'pr' && args[1] === 'view') return JSON.stringify({ url: 'https://github.com/example/site/pull/7' });
+        throw new Error(`unexpected gh ${args.join(' ')}`);
+      },
+    });
+    assert.equal(run.prUrl, 'https://github.com/example/site/pull/7');
+    const view = calls.find((a) => a[0] === 'pr' && a[1] === 'view');
+    assert.ok(view, 'expected gh pr view to be called');
+    assert.deepEqual(view.slice(2), [git(site, ['branch', '--show-current']), '--json', 'url']);
+  });
+});
+
 test('runRepo with --pr surfaces gh stderr when pr create fails', async () => {
   const { site } = setupPrRepo();
   const base = git(site, ['symbolic-ref', '--short', 'HEAD']);

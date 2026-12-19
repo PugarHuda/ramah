@@ -1,6 +1,6 @@
 # Ramah — build status (Tasks 1–11, 2026-12-19)
 
-All 11 tasks are done. Local commits only: nothing was pushed, no GitHub repo created, no PR opened, no Vercel deploy, no npm publish, no `gh` run. `ramah/.env` is untracked and its key was never printed, logged or committed.
+All 11 tasks are done. The operator has since pushed the repo, opened the example PR and deployed the replay site (URLs below). `ramah/.env` is untracked and its key was never printed, logged or committed.
 
 ## Tasks completed
 
@@ -27,7 +27,7 @@ Local annotated tag `v1.0.0-submission` created at HEAD (not pushed).
 
 ## Test results
 
-- `npm test`: **67 tests, 67 pass, 0 fail** (includes the live `fireworksLlm smoke` test because `FIREWORKS_API_KEY` is set in `ramah/.env`).
+- `npm test`: **70 tests, 70 pass, 0 fail** (includes the live `fireworksLlm smoke` test because `FIREWORKS_API_KEY` is set in `ramah/.env`; adds the two same-day re-run repo tests below).
 - `npm run typecheck`: **clean** (`tsc --noEmit`, no errors).
 
 ## Whole-branch reviewer (fresh subagent on commits `0491cb8..28ed85e` vs spec + plan)
@@ -72,22 +72,18 @@ For honesty: the first measure run (before the review fixes, commit `dd5b370`) p
 
 ## What the operator must still do
 
-1. **Push to GitHub** (repo does not exist yet). Either:
-   - `gh repo create PugarHuda/ramah --public --source "C:/Hackathons/Fireworks Hackathon/ramah" --push`, or
-   - create the repo at https://github.com/PugarHuda/ramah, then:
-     `git -C "C:/Hackathons/Fireworks Hackathon/ramah" remote add origin https://github.com/PugarHuda/ramah.git`
-     `git -C "C:/Hackathons/Fireworks Hackathon/ramah" push -u origin main --tags`
-   `.env` is gitignored; do not force-add it.
-2. **Deploy the replay site to Vercel** (not done here): `cd "C:/Hackathons/Fireworks Hackathon/ramah/docs" && vercel deploy --prod --yes` (Vercel CLI is logged in as pugarhuda). Then replace `{REPLAY_URL}` in `ramah/README.md` (Judge section) and `ramah/JUDGE.md` with the deployed URL and commit/push.
-3. **Open the example PR with repo mode** (not run here; `--pr` logic verified with mocked `gh` + a local bare remote in `test/repo.test.ts`). From `ramah/` with `.env` present:
-   `npm start -- --repo PugarHuda/ramah-demo-site --pr`
-   This clones the demo repo into `ramah/.ramah/work/ramah-demo-site`, commits to `ramah/fixes-<yyyymmdd>`, writes `ramah.patch` and (with WRITE/MAINTAIN/ADMIN permission) pushes the branch and opens the PR. If `gh` reports no push access it exits 2 with "Fork it first, or apply ramah.patch" — Ramah never forks. Then replace `{PR_URL}` in `ramah/README.md` and `ramah/JUDGE.md` with the PR URL and commit/push.
-4. **Nexus screenshots and usage numbers**: take the 2 redacted screenshots in order — Nexus **Analytics → Usage**, then **Savings** (https://nexus.fireworks.ai/savings) — and fill `{NEXUS_USAGE_NUMBERS}` in `ramah/README.md` (How Nexus is used §1).
-5. **Record the video** with your own voice from `ramah/docs/video-script.md` (must include "My favorite feature about Fireworks Nexus is…"; no AI voice). All numbers there match `results.md`.
-6. **Re-tag after the URL/usage edits** if you want the tag to include them: `git tag -f -a v1.0.0-submission -m "Ramah v1.0.0 submission" && git push --tags --force` (local tag currently points at the final status commit).
-7. **Submit** from the HackerSquad dashboard by **08:00 WIB on 21 Dec** (hard deadline 11:59 WIB) with the 175-character description from `docs/video-script.md`.
+Done by the operator (19 Dec 2026):
+- **Push to GitHub** — repo pushed to `PugarHuda/ramah`. `.env` is gitignored; never force-add it.
+- **Replay site deployed to Vercel** — https://ramah-replay.vercel.app (filled in `README.md` and `JUDGE.md`).
+- **Example PR opened with repo mode** — https://github.com/PugarHuda/ramah-demo-site/pull/1, from `npm start -- --repo PugarHuda/ramah-demo-site --pr --no-open`: `92 → 14 violating nodes · fixed 78 (42 to review) · needs human 14 · rejected attempts 20 · run.json: runs\ramah-demo-site-20261219-1417.json` (3 pages: `index.html`, `generic.html`, `elements.html`; PR diff touches 4 files, +47 −47). Evidence committed at `runs/ramah-demo-site-20261219-1417.json`.
+- **Nexus usage numbers** — from the Nexus dashboard on 19 Dec (UTC billing period), filled in `README.md` (How Nexus is used §1): Savings "Compared to Claude Opus 5.5": $0.67 spend vs an estimated $21 on Claude Opus 5.5 (96.9% saved), 96% cache hit rate; Analytics → Usage (last 14 days): 69.89M tokens routed across deepseek-v4p1-flash-1214, deepseek-v4p1-flash-1017, glm-5p3, kimi-k3p1-pro (open) and claude-opus-5-5 (closed).
 
-Remaining `{placeholders}` in the repo (all intentionally unfilled because only the operator can produce them): `{REPLAY_URL}` (README, JUDGE), `{PR_URL}` (README, JUDGE), `{NEXUS_USAGE_NUMBERS}` (README).
+Still remaining:
+1. **Nexus screenshots**: take the 2 redacted screenshots in order — Nexus **Analytics → Usage**, then **Savings** (https://nexus.fireworks.ai/savings).
+2. **Record the video** with your own voice from `ramah/docs/video-script.md` (must include "My favorite feature about Fireworks Nexus is…"; no AI voice). All numbers there match `results.md`.
+3. **Submit** from the HackerSquad dashboard by **08:00 WIB on 21 Dec** (hard deadline 11:59 WIB) with the 175-character description from `docs/video-script.md`.
+
+No placeholder slots remain in the repo (all three were filled in this commit).
 
 ## Decisions made (Tasks 7–11)
 
@@ -95,6 +91,8 @@ Remaining `{placeholders}` in the repo (all intentionally unfilled because only 
 - **Dashboard server binds 127.0.0.1 and rejects foreign `Host` headers** (DNS-rebinding guard); `/events` sends `data: <json>\n\n` only; the live UI dedupes replayed events after a reconnect.
 - **Repo mode `--pr` `gh` runner is injectable** (`RepoOptions.gh`) so `--pr` permission/push/PR logic is tested with mocks and a local bare remote; production uses the real `gh` CLI.
 - **Repo branch uses `git checkout -B ramah/fixes-<yyyymmdd>`** so a same-day re-run does not fail on an existing branch.
+- **Same-day re-run push**: Ramah's own branch is pushed with `--force-with-lease=refs/heads/<branch>:<sha observed via ls-remote>` (never any other branch) because `checkout -B` recreates the local branch and its history diverges from the remote branch from an earlier run. Regression test: `runRepo with --pr re-run on the same day pushes over a diverged branch with force-with-lease` (local bare remote, run twice).
+- **Existing PR on re-run**: if `gh pr create` fails, Ramah runs `gh pr view <branch> --json url` (through the injectable `gh` runner) and reports the existing PR URL instead of failing; if that also fails, the original `gh pr create` error is rethrown. Mocked test: `runRepo with --pr reports the existing PR when gh pr create says one already exists`.
 - **Repo commit trailer** is `Co-Authored-By: Claude via Fireworks Nexus Auto` (see reviewer minor #8).
 - **Repo `--pr` with nothing to commit throws** instead of silently exiting 0.
 - **HTTP status ≥ 400 is a load failure** in URL mode and repo mode; `file://` URLs (no HTTP response) are unaffected.
@@ -107,11 +105,11 @@ Remaining `{placeholders}` in the repo (all intentionally unfilled because only 
 
 ## Open items / known limitations
 
-- Replay URL, example PR URL and Nexus usage numbers are placeholders pending operator actions (see above).
+- Replay URL, example PR URL and Nexus usage numbers are filled in (see above); video, screenshots and submission remain for the operator.
 - Story's two contrast nodes (`opacity`-blended colours) are correctly rejected by verification and reported `needs_human`; a deterministic fix for translucent elements is not implemented.
 - `w3c-bad-survey` rejected attempts are mostly legacy inline handlers/`javascript:` links that `scriptCheck` refuses to carry into a replacement (by design); `select-name`/`link-name` jobs on that page end `needs_human`.
 - `real-site-1` has 333 baseline nodes; the 60-job cap leaves 263 nodes unfixed by design.
-- Repo mode was exercised on local fixture repos and a local bare remote only; the first real `--pr` run against `PugarHuda/ramah-demo-site` is the operator's step (plan asked to ask the user before the first `--pr` run).
+- Repo mode was exercised on local fixture repos and a local bare remote, and the operator has since run it for real against `PugarHuda/ramah-demo-site` (PR #1, evidence in `runs/ramah-demo-site-20261219-1417.json`).
 - The pre-existing `runs/broken-20261219-1023.json` and `runs/demo.json` from the Task 1–6 session remain tracked (older evidence, produced before the axe-script strip fix; their `beforeHtml`/`afterHtml` still contain the injected axe script — they are not used by the replay site or README).
 - Security-guidance hook review of commit `4e64f6e` did not complete (HTTP 429); log at `C:\Users\pc\.claude\security\log.txt`.
 

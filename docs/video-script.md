@@ -40,12 +40,12 @@ A real routing example from `runs/*.json`: 61 accepted fixes were served by `dee
 1. Nexus **Analytics → Usage**: redact your email and API keys.
 2. Nexus **Savings** (https://nexus.fireworks.ai/savings): redact the same.
 
-Take them after the build is done, so the usage covers the whole project. Add 1–2 sentences on how Nexus helped, and paste those numbers into the `{NEXUS_USAGE_NUMBERS}` slot in `README.md`.
+Take them after the build is done, so the usage covers the whole project. The usage numbers are already filled in `README.md` (How Nexus is used §1): Savings $0.67 vs an estimated $21 on Claude Opus 5.5 (96.9% saved), 96% cache hit rate, 69.89M tokens over 14 days.
 
 ## 4. Checklist before submitting (target 08:00 WIB 21 Dec, hard deadline 11:59 WIB)
 
-- [ ] Public repo `PugarHuda/ramah` pushed; first line of the README discloses AI use (Claude Code via Nexus Auto)
-- [ ] Replace `{REPLAY_URL}` in `README.md` and `JUDGE.md` with the deployed replay URL; replace `{PR_URL}` with the example PR URL; fill `{NEXUS_USAGE_NUMBERS}` in `README.md`
+- [x] Public repo `PugarHuda/ramah` pushed; first line of the README discloses AI use (Claude Code via Nexus Auto)
+- [x] Replay URL (https://ramah-replay.vercel.app), example PR URL (https://github.com/PugarHuda/ramah-demo-site/pull/1) and Nexus usage numbers filled in `README.md` and `JUDGE.md`
 - [ ] Tag `v1.0.0-submission` pushed
 - [ ] Video uploaded, human voice, says "My favorite feature about Fireworks Nexus is…"
 - [ ] 2 redacted screenshots

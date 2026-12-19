@@ -18,8 +18,8 @@ Ramah is built for the freelancers and small agencies who maintain those sites. 
 
 See [JUDGE.md](JUDGE.md): a replay that needs no API key, an example PR, and the measured results.
 
-- Replay site (static, no API key): {REPLAY_URL}
-- Example PR opened by repo mode on the demo site fork: {PR_URL}
+- Replay site (static, no API key): https://ramah-replay.vercel.app
+- Example PR opened by repo mode on the demo site fork: https://github.com/PugarHuda/ramah-demo-site/pull/1
 
 ## Quickstart
 
@@ -38,6 +38,14 @@ Repo mode works on static HTML sites only. It edits the files, re-verifies them,
 ```bash
 npm start -- --repo PugarHuda/ramah-demo-site --pr
 ```
+
+Example real run on the demo site (`npm start -- --repo PugarHuda/ramah-demo-site --pr --no-open`, 3 pages: `index.html`, `generic.html`, `elements.html`):
+
+```
+92 → 14 violating nodes · fixed 78 (42 to review) · needs human 14 · rejected attempts 20 · run.json: runs\ramah-demo-site-20261219-1417.json
+```
+
+That PR ([#1](https://github.com/PugarHuda/ramah-demo-site/pull/1)) touches 4 files, +47 −47. The evidence run is committed at `runs/ramah-demo-site-20261219-1417.json`.
 
 ## How it works
 
@@ -78,7 +86,7 @@ ramah <url>  ──►  Playwright + axe-core (WCAG A/AA tags)  ──►  basel
 
 ## How Nexus is used
 
-1. **Building.** All code in this repo was written in Claude Code routed through Nexus Auto (`nexus claude --model auto`). {NEXUS_USAGE_NUMBERS — one sentence with the Usage/Savings numbers from the two Nexus screenshots}.
+1. **Building.** All code in this repo was written in Claude Code routed through Nexus Auto (`nexus claude --model auto`). The Nexus dashboard reported (19 Dec 2026, UTC billing period): **$0.67** spend compared to an estimated **$21** if everything had run on Claude Opus 5.5 (**96.9%** saved) and a **96%** cache hit rate; Analytics → Usage (last 14 days) showed **69.89M tokens** routed across deepseek-v4p1-flash-1214, deepseek-v4p1-flash-1017, glm-5p3, kimi-k3p1-pro (open) and claude-opus-5-5 (closed).
 2. **In the product.** Every fix request goes to `accounts/fireworks/routers/auto`, and the dashboard shows the model that actually served each fix (a "receipt"). Across the measured runs below, Nexus Auto served 61 accepted fixes with `deepseek-v4p1-flash-1214-ultrafast`, 1 with `deepseek-v4p1-flash-1214` and 3 with `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
 
 ## Measured results

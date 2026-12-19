@@ -742,7 +742,16 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
       if (!base) throw new Error('could not determine the default branch with gh');
       const repoName =
         info.nameWithOwner || (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(input) ? input : undefined);
-      execFileSync('git', ['push', '-u', 'origin', branch], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
+      // Ramah's own branch is recreated with `checkout -B` each run, so a same-day re-run diverges from
+      // the remote branch. Lease against the sha we just observed: only overwrite Ramah's own branch.
+      const remoteSha = git(dir, ['ls-remote', 'origin', `refs/heads/${branch}`], true).split(/\s+/)[0] ?? '';
+      git(dir, [
+        'push',
+        '-u',
+        ...(remoteSha ? [`--force-with-lease=refs/heads/${branch}:${remoteSha}`] : []),
+        'origin',
+        branch,
+      ]);
       const bodyFile = path.join(os.tmpdir(), `ramah-pr-${process.pid}-${Date.now()}.md`);
       fs.writeFileSync(bodyFile, prBody(run));
       try {
@@ -759,7 +768,19 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
           '--body-file',
           bodyFile,
         ];
-        const out = gh(args);
+        let out: string | undefined;
+        try {
+          out = gh(args);
+        } catch (e) {
+          // A PR for this branch may already be open from an earlier run; report it instead of failing.
+          try {
+            const existing = JSON.parse(gh(['pr', 'view', branch, '--json', 'url'])) as { url?: string };
+            if (existing.url) out = existing.url;
+          } catch {
+            // keep the original pr create error
+          }
+          if (!out) throw e;
+        }
         run.prUrl = out.trim().split(/\r?\n/).pop()?.trim();
       } finally {
         fs.rmSync(bodyFile, { force: true });
