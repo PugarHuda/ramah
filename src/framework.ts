@@ -10,7 +10,7 @@ import { scanPage } from './scan.ts';
 import { groupJobs } from './group.ts';
 import { computeMetrics, settle } from './run.ts';
 import { buildRepoMessages, metered, parseRepoEdit, type Llm } from './llm.ts';
-import { scriptCheck } from './guard.ts';
+import { scriptCheck, sourceEditCheck } from './guard.ts';
 import { elementImage } from './vision.ts';
 import { VISION_RULES } from './deterministic.ts';
 import { applyEdit, git, openPr, prepareRepo } from './repo.ts';
@@ -219,7 +219,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
           const rejected =
             edit.file.replace(/^\.\//, '').replace(/\\/g, '/') !== file
               ? `edit targets ${edit.file}, expected ${file}`
-              : scriptCheck(edit.replace);
+              : scriptCheck(edit.replace) ?? sourceEditCheck(edit.search, edit.replace);
           const applied = rejected ? null : applyEdit(original, edit);
           if (rejected || !applied || !applied.ok) {
             attempt.rejected = rejected ?? (applied && !applied.ok ? applied.reason : 'edit failed');

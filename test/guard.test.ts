@@ -59,3 +59,20 @@ test('scriptCheck rejects <script> and onclick=', () => {
 test('scriptCheck accepts aria-label', () => {
   assert.equal(scriptCheck('<button aria-label="Open menu">Menu</button>'), null);
 });
+
+test('sourceEditCheck allows attribute/text edits and refuses added code', async () => {
+  const { sourceEditCheck } = await import('../src/guard.ts');
+  const img = '<img src={photo} className="hero">';
+  assert.equal(sourceEditCheck(img, '<img src={photo} className="hero" alt="Harbour at sunrise">'), null);
+  assert.equal(sourceEditCheck('<html>', '<html lang="en">'), null);
+  assert.equal(sourceEditCheck('<?php echo $t; ?><a href="/">', '<?php echo $t; ?><a href="/" aria-label="Home">'), null);
+  assert.match(sourceEditCheck(img, '<img src={photo} className="hero" alt={fetch("/x")}>') ?? '', /expression/);
+  assert.match(sourceEditCheck('<a href="/">', '<a href="/"><?php system($_GET["c"]); ?>') ?? '', /server tag/);
+  assert.match(sourceEditCheck('<a href="/">', '<a href="/" onClick={() => steal()}>') ?? '', /expression|event handler/);
+  assert.match(sourceEditCheck('<p>Hi</p>', '<p>Hi</p><img src=x>') ?? '', /new element/);
+  assert.match(sourceEditCheck('<div>', '<div v-html="x">') ?? '', /raw html/);
+  assert.match(sourceEditCheck('<p>', "<p>{{ constructor.constructor('x')() }}") ?? '', /template tag|expression/);
+  assert.match(sourceEditCheck('<a href="/"><img src="l.png"></a>', '<a href="/" aria-hidden="true"><img src="l.png"></a>') ?? '', /aria-hidden/);
+  assert.match(sourceEditCheck('<img src="a.png">', '<img src="a.png" alt="">') ?? '', /empty alt/);
+  assert.match(sourceEditCheck('<button class="t">', '<button class="t" hidden>') ?? '', /hiding/);
+});
