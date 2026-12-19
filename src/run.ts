@@ -1,4 +1,7 @@
 import { chromium, type Browser, type Page } from 'playwright';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { scanPage, nodeKey } from './scan.ts';
 import { groupJobs } from './group.ts';
 import { nearestPassingColor, parseRatio } from './contrast.ts';
@@ -6,7 +9,8 @@ import { buildFixMessages, parseProposal, metered, type Llm } from './llm.ts';
 import { applyFix, collectFacts, nodeContext, stripMarks } from './apply.ts';
 import { guard, scriptCheck, type Facts } from './guard.ts';
 import { keyboardAudit } from './keyboard.ts';
-import { viewportFix, titleText, nameFix, VISION_RULES } from './deterministic.ts';
+import { elementImage } from './vision.ts';
+import { viewportFix, titleText, nameFix, looksDisabled, markDisabled, VISION_RULES } from './deterministic.ts';
 import {
   REVIEW_RULES,
   type AppliedFix,
@@ -30,6 +34,8 @@ export interface RunOptions {
   only?: string[]; // limit fixing and metrics to these rule ids
   vision?: boolean; // attach an element screenshot to alt-text jobs
   mobile?: boolean; // scan, fix and verify at a phone viewport (390×844, touch)
+  both?: boolean; // also verify every fix at the phone viewport and report mobile before/after
+  verifyCacheDir?: string; // reuse verify verdicts for an identical page + fix (the merge still re-checks)
   onEvent?: (e: RunEvent) => void;
 }
 
@@ -223,6 +229,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     only,
     vision = false,
     mobile = false,
+    both = false,
     onEvent,
   } = opts;
   const ctxOpts = mobile ? MOBILE : {};
@@ -248,6 +255,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     const factsBefore = new Map<string, Facts[]>();
     const contexts = new Map<string, string>();
     const images = new Map<string, string>();
+    const translucent = new Set<string>();
     let pageTitle = '';
     let keyboardBefore: KeyboardSummary = { stops: 0, unnamed: 0, unnamedExamples: [] };
     let keyboardAfter: KeyboardSummary = keyboardBefore;
@@ -296,14 +304,19 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         for (const n of job.nodes) list.push(await collectFacts(page, n.target));
         factsBefore.set(job.id, list);
         contexts.set(job.id, await nodeContext(page, job.nodes[0].target));
+        if (job.ruleId === 'color-contrast') {
+          const op = await page.evaluate((t) => {
+            let o = 1;
+            for (let n = document.querySelector(t); n && n !== document.documentElement; n = n.parentElement) {
+              o *= Number(getComputedStyle(n).opacity);
+            }
+            return o;
+          }, job.nodes[0].target);
+          if (op < 1) translucent.add(job.id);
+        }
         if (vision && (VISION_RULES.includes(job.ruleId) || /<img\b/i.test(job.nodes[0].html))) {
-          const png = await page
-            .locator(job.nodes[0].target)
-            .first()
-            .screenshot({ timeout: 3000 })
-            .catch(() => null);
-          // ponytail: skip huge crops (hero images); the text-only prompt still runs
-          if (png && png.length < 1_500_000) images.set(job.id, `data:image/png;base64,${png.toString('base64')}`);
+          const img = await elementImage(page, job.nodes[0].target);
+          if (img) images.set(job.id, img);
         }
       }
     } finally {
@@ -312,6 +325,9 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
 
     // Counts cover every rule (not just --only) so a fix that breaks another rule is still rejected.
     const baselineCounts = countRules(allBaseline);
+    let mobileBaseline: ViolationNode[] = [];
+    if (both) mobileBaseline = await withPage(browser, url, (p) => scanPage(p), MOBILE);
+    const mobileCounts = countRules(mobileBaseline);
     let visionOk = vision;
 
     const verify = async (
@@ -340,20 +356,54 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         const risen: string[] = [];
         for (const [r, c] of counts) if (c > (baselineCounts.get(r) ?? 0)) risen.push(r);
         if (risen.length) return { ok: false, reason: `introduced new violations: ${risen.join(', ')}` };
+        if (!both) return { ok: true };
+        // Same fix at the phone viewport: it must not make anything worse there.
+        const mobileRisen = await withPage(
+          browser,
+          url,
+          async (mp) => {
+            for (let i = 0; i < job.nodes.length; i++) await applyFix(mp, job.nodes[i].target, fix, `${job.id}-${i}`);
+            await settle(mp);
+            const c = countRules(await scanPage(mp));
+            return [...c].filter(([r, n]) => n > (mobileCounts.get(r) ?? 0)).map(([r]) => r);
+          },
+          MOBILE,
+        );
+        if (mobileRisen.length) return { ok: false, reason: `introduced new violations on mobile: ${mobileRisen.join(', ')}` };
         return { ok: true };
       }, ctxOpts);
     };
+
+    const pageHash = createHash('sha256').update(beforeHtml).update(JSON.stringify([ctxOpts, both])).digest('hex');
+    if (opts.verifyCacheDir) fs.mkdirSync(opts.verifyCacheDir, { recursive: true });
 
     const tryVerify = async (
       job: Job,
       fix: AppliedFix,
       beforeFacts: Facts[],
     ): Promise<{ ok: true } | { ok: false; reason: string }> => {
-      try {
-        return await verify(job, fix, beforeFacts);
-      } catch (e) {
-        return { ok: false, reason: `verify error: ${(e as Error).message}` };
+      const file = opts.verifyCacheDir
+        ? path.join(
+            opts.verifyCacheDir,
+            createHash('sha256')
+              .update(pageHash)
+              .update(JSON.stringify([job.ruleId, job.nodes.map((n) => n.target), fix]))
+              .digest('hex') + '.json',
+          )
+        : null;
+      if (file) {
+        try {
+          return JSON.parse(fs.readFileSync(file, 'utf8'));
+        } catch {}
       }
+      let v: { ok: true } | { ok: false; reason: string };
+      try {
+        v = await verify(job, fix, beforeFacts);
+      } catch (e) {
+        return { ok: false, reason: `verify error: ${(e as Error).message}` }; // not cached: may be transient
+      }
+      if (file) fs.writeFileSync(file, JSON.stringify(v));
+      return v;
     };
 
     const processJob = async (job: Job): Promise<JobResult> => {
@@ -404,6 +454,15 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         if (r) return r;
       }
 
+      if (job.ruleId === 'color-contrast' && looksDisabled(job.nodes[0].html)) {
+        const r = await deterministic(
+          { kind: 'html', html: markDisabled(job.nodes[0].html) },
+          'styled as disabled: added aria-disabled="true" (WCAG 1.4.3 exempts inactive controls)',
+          'marked as disabled: confirm the control is really inactive',
+        );
+        if (r) return r;
+      }
+
       if (job.ruleId === 'color-contrast') {
         const d = job.nodes[0].data;
         if (!d?.fgColor || !d?.bgColor || !d?.expectedContrastRatio) {
@@ -424,25 +483,31 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
             reason: `contrast computation failed: ${(e as Error).message}`,
           });
         }
-        const v = await tryVerify(job, fix, beforeFacts);
-        const attempt: Attempt = {
-          n: 1,
-          model: 'deterministic',
-          ms: Date.now() - start,
-          fix,
-          explanation: `set color to ${fix.color}`,
-        };
-        if (!v.ok) attempt.rejected = v.reason;
-        attempts.push(attempt);
-        emit({ type: 'attempt', jobId: job.id, attempt });
-        if (v.ok) {
-          return finish({
-            job,
-            status: 'review',
-            attempts,
-            accepted: attempt,
-            reviewLabel: 'brand color changed: review',
-          });
+        // Translucent text: the computed colour alone cannot pass; make it opaque too.
+        const tries: AppliedFix[] = translucent.has(job.id)
+          ? [fix, { ...fix, opacity: true }]
+          : [fix];
+        for (const [i, f] of tries.entries()) {
+          const v = await tryVerify(job, f, beforeFacts);
+          const attempt: Attempt = {
+            n: i + 1,
+            model: 'deterministic',
+            ms: Date.now() - start,
+            fix: f,
+            explanation: `set color to ${fix.color}` + (f.kind === 'style' && f.opacity ? ' and opacity to 1' : ''),
+          };
+          if (!v.ok) attempt.rejected = v.reason;
+          attempts.push(attempt);
+          emit({ type: 'attempt', jobId: job.id, attempt });
+          if (v.ok) {
+            return finish({
+              job,
+              status: 'review',
+              attempts,
+              accepted: attempt,
+              reviewLabel: f.kind === 'style' && f.opacity ? 'brand color and opacity changed: review' : 'brand color changed: review',
+            });
+          }
         }
         return finish({ job, status: 'needs_human', attempts, reason: 'all attempts rejected' });
       }
@@ -454,17 +519,18 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         let model = 'unknown';
         const image = visionOk ? images.get(job.id) : undefined;
         try {
+          let usedImage = !!image;
           let res;
           try {
             res = await llm(buildFixMessages(job, ctxText, feedback, image));
           } catch (e) {
             if (!image) throw e;
-            // The routed model may not accept images; fall back to text for the rest of the run.
-            visionOk = false;
+            usedImage = false;
+            // The routed model may refuse this image (format, size): retry this call as text only.
             res = await llm(buildFixMessages(job, ctxText, feedback));
           }
           text = res.text;
-          model = (res.model || 'unknown') + (image && visionOk ? ' +vision' : '');
+          model = (res.model || 'unknown') + (usedImage ? ' +vision' : '');
         } catch (e) {
           const attempt: Attempt = {
             n,
@@ -650,6 +716,25 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       }
     }
 
+    let mobileResult: RunJson['mobile'];
+    if (both) {
+      const final = await withPage(
+        browser,
+        url,
+        async (mp) => {
+          for (const r of results) {
+            if (!r.accepted?.fix || (r.status !== 'fixed' && r.status !== 'review')) continue;
+            for (let i = 0; i < r.job.nodes.length; i++) await applyFix(mp, r.job.nodes[i].target, r.accepted.fix, `${r.job.id}-${i}`);
+          }
+          await settle(mp);
+          await stripMarks(mp);
+          return scanPage(mp);
+        },
+        MOBILE,
+      );
+      mobileResult = { before: mobileBaseline.filter(keep).length, after: final.filter(keep).length };
+    }
+
     const metrics = computeMetrics(baselineNodes, finalScan.filter(keep), results, Date.now() - t0);
     emit({ type: 'final', metrics });
 
@@ -665,6 +750,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       afterHtml,
       usage,
       keyboard: { before: keyboardBefore, after: keyboardAfter },
+      ...(mobileResult ? { mobile: mobileResult } : {}),
     };
   } finally {
     await browser.close();

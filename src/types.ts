@@ -10,7 +10,7 @@ export interface ViolationNode {
 export interface Job { id: string; ruleId: string; nodes: ViolationNode[] } // nodes share ruleId+html
 export interface FixProposal { replacement_html: string; explanation: string; confidence: 'high' | 'low'; needs_human_reason: string | null }
 export interface RepoEdit { file: string; search: string; replace: string; explanation: string; confidence: 'high' | 'low'; needs_human_reason: string | null }
-export type AppliedFix = { kind: 'html'; html: string } | { kind: 'style'; color: string } | { kind: 'title'; text: string };
+export type AppliedFix = { kind: 'html'; html: string } | { kind: 'style'; color: string; opacity?: boolean } | { kind: 'title'; text: string };
 export interface Attempt { n: number; model: string; ms: number; fix?: AppliedFix; edit?: RepoEdit; explanation?: string; rejected?: string }
 export type JobStatus = 'fixed' | 'review' | 'needs_human';
 export interface JobResult { job: Job; status: JobStatus; attempts: Attempt[]; accepted?: Attempt; reviewLabel?: string; reason?: string }
@@ -22,7 +22,10 @@ export type RunEvent = { t: number } & (
   | { type: 'done'; result: JobResult }
   | { type: 'final'; metrics: Metrics });
 export interface Usage { calls: number; cachedCalls: number; tokensIn: number; tokensOut: number; byModel: Record<string, { calls: number; tokensIn: number; tokensOut: number }> }
-export interface RunJson { version: 1; mode: 'url' | 'repo'; target: string; startedAt: string; events: RunEvent[]; jobs: JobResult[]; metrics: Metrics; beforeHtml: string; afterHtml: string; diff?: string; prUrl?: string; usage?: Usage; keyboard?: { before: KeyboardSummary; after: KeyboardSummary } }
+export interface RunJson { version: 1; mode: 'url' | 'repo'; target: string; startedAt: string; events: RunEvent[]; jobs: JobResult[]; metrics: Metrics; beforeHtml: string; afterHtml: string; diff?: string; prUrl?: string; usage?: Usage; keyboard?: { before: KeyboardSummary; after: KeyboardSummary }; mobile?: { before: number; after: number }; repo?: { dir: string; branch: string; remote: string | null } }
 export interface KeyboardSummary { stops: number; unnamed: number; unnamedExamples: string[] }
 export const REVIEW_RULES = ['image-alt', 'input-image-alt', 'role-img-alt', 'svg-img-alt', 'area-alt', 'color-contrast'];
 export const DEFAULT_MODEL = 'accounts/fireworks/routers/auto';
+export type Verdict = 'accept' | 'reject';
+/** A reviewer's per-fix decisions, exported from the dashboard. Also the labels for precision. */
+export interface Decisions { version: 1; target: string; startedAt: string; reviewer?: string; decisions: Record<string, { verdict: Verdict; ruleId: string; model: string }> }

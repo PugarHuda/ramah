@@ -72,3 +72,15 @@ export function nameFix(ruleId: string, html: string): { html: string; explanati
   }
   return null;
 }
+
+/** Styled as disabled (class token "disabled") but not exposed as disabled to assistive tech. */
+export function looksDisabled(html: string): boolean {
+  const cls = attr(html, 'class') ?? '';
+  if (!/(^|\s)(is-)?disabled(\s|$)/i.test(cls)) return false;
+  return attr(html, 'aria-disabled') === null && !/^<[a-z0-9-]+[^>]*\sdisabled(\s|=|>|\/)/i.test(html);
+}
+
+/** WCAG 1.4.3 exempts inactive controls: expose the disabled state instead of recolouring it. */
+export function markDisabled(html: string): string {
+  return html.replace(/^<([a-zA-Z0-9-]+)/, '<$1 aria-disabled="true"');
+}

@@ -70,6 +70,11 @@
   .tabs button { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: 0; padding: 7px 14px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 14px; }
   :focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .pages select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; font: inherit; }
+  .pages label { color: var(--muted); }
+  .export, .verdict button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font: inherit; cursor: pointer; }
+  .verdict { margin: 8px 0; display: flex; gap: 8px; align-items: center; }
+  .verdict button[aria-pressed="true"] { border-color: #7cc4ff; background: #1d3a52; }
   .receipt { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
   .receipt b { color: var(--text); }
   .tabs button.active { color: var(--text); background: var(--panel-2); border-color: var(--line); }
@@ -87,6 +92,8 @@
     <h1>Ramah</h1>
     <span id="target"></span>
     <span class="mode" id="mode">replay</span>
+    <button type="button" class="export" id="export-review" hidden>Export review (<span id="review-count">0</span>)</button>
+    <span class="pages" id="pages-box" hidden><label for="page-select">Page</label> <select id="page-select"></select></span>
   </div>
   <div class="stats">
     <div class="stat"><span class="label">Violating nodes</span>
@@ -130,6 +137,18 @@
   const jobIndex = new Map();   // jobId -> order
   const jobs = new Map();       // jobId -> state
   let rejectedCount = 0;
+  // Reviewer verdicts per job (kept in this browser), exported as decisions.json for `ramah apply` / `ramah precision`.
+  let verdicts = {};
+  const reviewKey = () => 'ramah-review:' + (run ? run.target + '|' + run.startedAt : '');
+  function loadVerdicts() {
+    try { verdicts = JSON.parse(localStorage.getItem(reviewKey()) || '{}') || {}; } catch { verdicts = {}; }
+    updateReviewCount();
+  }
+  function updateReviewCount() {
+    const n = Object.keys(verdicts).length;
+    $('review-count').textContent = String(n);
+    $('export-review').hidden = !run;
+  }
 
   if (live) $('mode').textContent = 'live';
 
@@ -156,6 +175,7 @@
     st.status = result.status;
     st.reason = result.reason || '';
     st.reviewLabel = result.reviewLabel || '';
+    st.accepted = !!result.accepted && (result.status === 'fixed' || result.status === 'review');
     if (result.accepted) {
       st.model = result.accepted.model || st.model;
       st.ms = result.accepted.ms;
@@ -207,6 +227,9 @@
         '<span class="ms">' + (st.ms ? (st.ms / 1000).toFixed(1) + 's' : '') + '</span>' +
       '</div>' +
       '<div class="detail" id="detail-' + esc(st.id) + '">' +
+        (st.accepted ? '<div class="verdict" role="group" aria-label="Your review of this fix"><span>Your review:</span>' +
+          '<button type="button" data-verdict="accept" data-job="' + esc(st.id) + '" aria-pressed="' + (verdicts[st.id] === 'accept') + '">✓ Correct</button>' +
+          '<button type="button" data-verdict="reject" data-job="' + esc(st.id) + '" aria-pressed="' + (verdicts[st.id] === 'reject') + '">✗ Wrong</button></div>' : '') +
         (st.status === 'needs_human' && st.reason ? '<div class="explain"><b>Needs human:</b> ' + esc(st.reason) + '</div>' : '') +
         (attemptsHtml || '<span class="empty">no attempts yet</span>') + '</div>' +
     '</div>';
@@ -300,6 +323,7 @@
 
   function setRunData(r) {
     run = r;
+    loadVerdicts();
     setReceipt(r);
     if (r.target) $('target').textContent = r.target;
     // Only ordering here: job state comes from replayed/streamed events so attempts are not duplicated.
@@ -344,8 +368,33 @@
     row.setAttribute('aria-expanded', String(open));
   };
   $('jobs').addEventListener('click', (e) => {
+    const vb = e.target.closest('.verdict button');
+    if (vb) {
+      const id = vb.getAttribute('data-job');
+      const v = vb.getAttribute('data-verdict');
+      if (verdicts[id] === v) delete verdicts[id];
+      else verdicts[id] = v;
+      try { localStorage.setItem(reviewKey(), JSON.stringify(verdicts)); } catch {}
+      updateReviewCount();
+      for (const b of vb.parentElement.querySelectorAll('button')) b.setAttribute('aria-pressed', String(verdicts[id] === b.getAttribute('data-verdict')));
+      return;
+    }
     const row = e.target.closest('.job .row');
     if (row) toggleRow(row);
+  });
+  $('export-review').addEventListener('click', () => {
+    if (!run) return;
+    const decisions = {};
+    for (const [id, verdict] of Object.entries(verdicts)) {
+      const st = jobs.get(id);
+      if (st) decisions[id] = { verdict, ruleId: st.ruleId, model: st.model };
+    }
+    const blob = new Blob([JSON.stringify({ version: 1, target: run.target, startedAt: run.startedAt, decisions }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'decisions.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   $('jobs').addEventListener('keydown', (e) => {
     const row = e.target.closest('.job .row');
@@ -356,8 +405,29 @@
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // Several pages (crawl): pages.json lists them; ?page=<i> picks one.
+  async function pickPage() {
+    let pages = null;
+    try {
+      const r = await fetch('pages.json');
+      if (r.ok) pages = await r.json();
+    } catch {}
+    if (!Array.isArray(pages) || pages.length < 2) return 'run.json';
+    const i = Math.min(Math.max(Number(params.get('page')) || 0, 0), pages.length - 1);
+    const sel = $('page-select');
+    sel.innerHTML = pages.map((p, k) => '<option value="' + k + '"' + (k === i ? ' selected' : '') + '>' + esc(String(p.label)) + '</option>').join('');
+    sel.addEventListener('change', () => {
+      params.set('page', sel.value);
+      location.search = params.toString();
+    });
+    $('pages-box').hidden = false;
+    const file = String(pages[i].file || 'run.json');
+    // only same-folder JSON files
+    return /^[\w./-]+\.json$/.test(file) && !file.includes('..') ? file : 'run.json';
+  }
+
   async function replay() {
-    const r = await fetch('run.json');
+    const r = await fetch(await pickPage());
     if (!r.ok) throw new Error('run.json not available');
     const data = await r.json();
     setRunData(data);

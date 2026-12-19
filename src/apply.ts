@@ -29,6 +29,12 @@ export async function applyFix(page: Page, target: string, fix: AppliedFix, fixI
       if (fix.kind === 'style') {
         // important so the preview matches the real fix even when the stylesheet uses !important
         (el as HTMLElement).style.setProperty('color', fix.color, 'important');
+        if (fix.opacity) {
+          // translucent text: make the element and any translucent ancestor opaque
+          for (let n: Element | null = el; n && n !== document.documentElement; n = n.parentElement) {
+            if (Number(getComputedStyle(n).opacity) < 1) (n as HTMLElement).style.setProperty('opacity', '1', 'important');
+          }
+        }
         el.setAttribute('data-ramah-fix', fixId);
         return true;
       }

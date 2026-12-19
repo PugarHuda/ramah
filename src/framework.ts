@@ -1,0 +1,293 @@
+// Framework mode: fix a site whose HTML is produced by source files (JSX, Vue, Svelte, PHP, templates).
+// Ramah runs the project's own dev server, maps each violating element back to the source file that
+// renders it, asks for an edit in that file's syntax, writes it, waits for the server to pick it up,
+// and keeps the edit only if a fresh scan proves the violation is gone and nothing new appeared.
+import { spawn, type ChildProcess } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium, type Page } from 'playwright';
+import { scanPage } from './scan.ts';
+import { groupJobs } from './group.ts';
+import { computeMetrics, settle } from './run.ts';
+import { buildRepoMessages, metered, parseRepoEdit, type Llm } from './llm.ts';
+import { scriptCheck } from './guard.ts';
+import { elementImage } from './vision.ts';
+import { VISION_RULES } from './deterministic.ts';
+import { applyEdit, git, openPr, prepareRepo } from './repo.ts';
+import { REVIEW_RULES, type Attempt, type JobResult, type RunEvent, type RunJson, type ViolationNode } from './types.ts';
+
+const SOURCE_EXT = /\.(jsx|tsx|js|ts|vue|svelte|astro|php|html?|erb|hbs|handlebars|njk|liquid|twig|ejs|mustache|tpl)$/i;
+const SKIP_DIRS = new Set(['node_modules', '.git', '.ramah', 'dist', 'build', '.next', '.nuxt', '.svelte-kit', 'out', 'coverage', 'vendor']);
+
+export function listSources(dir: string): string[] {
+  const out: string[] = [];
+  const walk = (rel: string) => {
+    for (const ent of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+      if (SKIP_DIRS.has(ent.name) || ent.name.startsWith('.')) continue;
+      const child = rel ? `${rel}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) walk(child);
+      else if (SOURCE_EXT.test(ent.name) && fs.statSync(path.join(dir, child)).size < 400_000) out.push(child);
+    }
+  };
+  walk('');
+  return out.sort();
+}
+
+/** Distinctive strings of an element that survive templating: classes, id, href/src, name, visible text. */
+export function sourceTokens(html: string): string[] {
+  const open = html.match(/^<[^>]*>/)?.[0] ?? html;
+  const tokens: string[] = [];
+  const attr = (n: string) => open.match(new RegExp(`\\s${n}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'));
+  for (const n of ['id', 'href', 'src', 'name', 'for', 'placeholder', 'action']) {
+    const m = attr(n);
+    const v = (m?.[2] ?? m?.[3] ?? '').trim();
+    if (v && v !== '#' && v.length >= 2) tokens.push(v);
+  }
+  const cls = attr('class');
+  for (const c of (cls?.[2] ?? cls?.[3] ?? '').split(/\s+/)) if (c.length >= 3) tokens.push(c);
+  const text = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (text.length >= 3) tokens.push(text.slice(0, 60));
+  return [...new Set(tokens)];
+}
+
+/** Rank source files by how many of the element's tokens they contain (rarer tokens weigh more). */
+export function rankSources(files: { path: string; text: string }[], tokens: string[]): { path: string; score: number }[] {
+  const df = new Map(tokens.map((t) => [t, files.filter((f) => f.text.includes(t)).length]));
+  return files
+    .map((f) => ({
+      path: f.path,
+      score: tokens.reduce((s, t) => (f.text.includes(t) ? s + 1 / (df.get(t) || 1) : s), 0),
+    }))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score);
+}
+
+function syntaxHint(file: string): string {
+  const ext = path.extname(file).toLowerCase();
+  if (['.jsx', '.tsx', '.js', '.ts'].includes(ext)) return 'This is a JSX/React source file: use JSX syntax (className, htmlFor, {...} expressions, self-closing tags). Edit the JSX that renders the element.';
+  if (ext === '.vue') return 'This is a Vue single-file component: edit the <template> markup.';
+  if (ext === '.svelte') return 'This is a Svelte component: edit its markup.';
+  if (ext === '.php') return 'This is a PHP template: edit the HTML part, keep PHP code intact.';
+  return `This is a ${ext.slice(1)} template: keep template tags intact and edit the markup.`;
+}
+
+async function waitForServer(url: string, ms: number, child?: ChildProcess): Promise<void> {
+  const end = Date.now() + ms;
+  for (;;) {
+    if (child && child.exitCode !== null) throw new Error(`dev server exited with code ${child.exitCode}`);
+    try {
+      const r = await fetch(url);
+      if (r.status < 500) return;
+    } catch {}
+    if (Date.now() > end) throw new Error(`dev server did not answer at ${url}`);
+    await new Promise((r) => setTimeout(r, 300));
+  }
+}
+
+export interface FrameworkOptions {
+  input: string; // repo path or GitHub name/URL
+  serve: string; // dev server command, run in the repo
+  url: string; // page served by it
+  llm: Llm;
+  pr?: boolean;
+  maxJobs?: number;
+  /** ms to wait after writing a file before re-scanning (hot reload). */
+  reloadMs?: number;
+  vision?: boolean;
+  onEvent?: (e: RunEvent) => void;
+  gh?: (args: string[]) => string;
+}
+
+export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
+  const { input, serve, url, pr = false, maxJobs = 60, reloadMs = 800, onEvent } = opts;
+  const { llm, usage } = metered(opts.llm);
+  const t0 = Date.now();
+  const startedAt = new Date().toISOString();
+  const events: RunEvent[] = [];
+  const emit = (e: any) => {
+    const ev = structuredClone({ t: Date.now() - t0, ...e }) as RunEvent;
+    events.push(ev);
+    onEvent?.(ev);
+  };
+
+  const { dir, remote } = await prepareRepo(input);
+  const branch = `ramah/fixes-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+  git(dir, ['checkout', '-B', branch]);
+  // ponytail: shell command from the user's own CLI flag, run in their repo (like an npm script)
+  const child = spawn(serve, { cwd: dir, shell: true, stdio: 'ignore', detached: process.platform !== 'win32' });
+  const browser = await chromium.launch();
+  const stop = () => {
+    try {
+      if (process.platform === 'win32') spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+      else process.kill(-child.pid!, 'SIGTERM');
+    } catch {}
+  };
+
+  const scanFresh = async (): Promise<{ nodes: ViolationNode[]; html: string }> => {
+    const page: Page = await browser.newPage();
+    try {
+      const resp = await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+      if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp?.status() ?? 'no response'}`);
+      await settle(page);
+      const nodes = await scanPage(page);
+      return { nodes, html: await page.content() };
+    } finally {
+      await page.close();
+    }
+  };
+  const count = (nodes: ViolationNode[]) => {
+    const m = new Map<string, number>();
+    for (const n of nodes) m.set(n.ruleId, (m.get(n.ruleId) ?? 0) + 1);
+    return m;
+  };
+
+  try {
+    await waitForServer(url, 60_000, child);
+    const base = await scanFresh();
+    emit({ type: 'scan', target: url, nodes: base.nodes });
+    const files = listSources(dir).map((p) => ({ path: p, text: fs.readFileSync(path.join(dir, p), 'utf8') }));
+    const { jobs, overLimit, unsupported } = groupJobs(base.nodes, maxJobs);
+    const images = new Map<string, string>();
+    if (opts.vision) {
+      const vp = await browser.newPage();
+      await vp.goto(url, { waitUntil: 'load' });
+      await settle(vp);
+      for (const j of jobs) {
+        if (!VISION_RULES.includes(j.ruleId) && !/<img\b/i.test(j.nodes[0].html)) continue;
+        const img = await elementImage(vp, j.nodes[0].target);
+        if (img) images.set(j.id, img);
+      }
+      await vp.close();
+    }
+    let visionOk = !!opts.vision;
+    const results: JobResult[] = [];
+    for (const n of [...unsupported, ...overLimit]) {
+      const r: JobResult = { job: { id: `skipped-${results.length}`, ruleId: n.ruleId, nodes: [n] }, status: 'needs_human', attempts: [], reason: n.unsupported ?? 'over job limit (--max-jobs)' };
+      results.push(r);
+      emit({ type: 'done', result: r });
+    }
+
+    let current = base.nodes;
+    // Sequential: every job edits the live tree that the one dev server renders.
+    for (const job of jobs) {
+      emit({ type: 'working', jobId: job.id });
+      const attempts: Attempt[] = [];
+      const finish = (r: JobResult) => {
+        results.push(r);
+        emit({ type: 'done', result: r });
+      };
+      const ranked =
+        job.nodes[0].target === 'html' || job.ruleId === 'document-title'
+          ? files.filter((f) => /<html[\s>]/i.test(f.text)).map((f) => ({ path: f.path, score: 1 }))
+          : rankSources(files, sourceTokens(job.nodes[0].html));
+      if (!ranked.length) {
+        finish({ job, status: 'needs_human', attempts, reason: 'could not find the source file that renders this element' });
+        continue;
+      }
+      const file = ranked[0].path;
+      const abs = path.join(dir, file);
+      const feedback: string[] = [];
+      let done = false;
+      for (let n = 1; n <= 3 && !done; n++) {
+        const start = Date.now();
+        const original = fs.readFileSync(abs, 'utf8');
+        let model = 'unknown';
+        let attempt: Attempt;
+        try {
+          const image = visionOk ? images.get(job.id) : undefined;
+          let usedImage = !!image;
+          let res;
+          try {
+            res = await llm(buildRepoMessages(job, file, original, feedback, syntaxHint(file), image));
+          } catch (e) {
+            if (!image) throw e;
+            usedImage = false;
+            // the routed model refused this image: retry this call as text only
+            res = await llm(buildRepoMessages(job, file, original, feedback, syntaxHint(file)));
+          }
+          model = (res.model || 'unknown') + (usedImage ? ' +vision' : '');
+          const edit = parseRepoEdit(res.text);
+          if (edit.needs_human_reason) {
+            attempt = { n, model, ms: Date.now() - start, edit, explanation: edit.explanation };
+            attempts.push(attempt);
+            emit({ type: 'attempt', jobId: job.id, attempt });
+            finish({ job, status: 'needs_human', attempts, reason: edit.needs_human_reason });
+            done = true;
+            break;
+          }
+          attempt = { n, model, ms: 0, edit, explanation: edit.explanation };
+          const rejected =
+            edit.file.replace(/^\.\//, '').replace(/\\/g, '/') !== file
+              ? `edit targets ${edit.file}, expected ${file}`
+              : scriptCheck(edit.replace);
+          const applied = rejected ? null : applyEdit(original, edit);
+          if (rejected || !applied || !applied.ok) {
+            attempt.rejected = rejected ?? (applied && !applied.ok ? applied.reason : 'edit failed');
+          } else {
+            fs.writeFileSync(abs, applied.text);
+            await new Promise((r) => setTimeout(r, reloadMs));
+            const after = await scanFresh().catch((e) => ({ nodes: null as ViolationNode[] | null, html: '', err: (e as Error).message }));
+            if (!after.nodes) attempt.rejected = `page failed after the edit: ${(after as any).err}`;
+            else {
+              const before = count(current);
+              const now = count(after.nodes);
+              const risen = [...now].filter(([r, c]) => c > (before.get(r) ?? 0)).map(([r]) => r);
+              if ((before.get(job.ruleId) ?? 0) - (now.get(job.ruleId) ?? 0) < job.nodes.length) attempt.rejected = `rule ${job.ruleId} still failing`;
+              else if (risen.length) attempt.rejected = `introduced new violations: ${risen.join(', ')}`;
+              else current = after.nodes;
+            }
+            if (attempt.rejected) fs.writeFileSync(abs, original); // revert: never leave an unproven edit on disk
+            else {
+              const f = files.find((x) => x.path === file);
+              if (f) f.text = applied.text;
+            }
+          }
+        } catch (e) {
+          attempt = { n, model, ms: 0, rejected: `invalid response: ${(e as Error).message}` };
+        }
+        attempt.ms = Date.now() - start;
+        attempts.push(attempt);
+        emit({ type: 'attempt', jobId: job.id, attempt });
+        if (attempt.rejected) {
+          feedback.push(attempt.rejected);
+          continue;
+        }
+        const review = REVIEW_RULES.includes(job.ruleId);
+        finish({ job, status: review ? 'review' : 'fixed', attempts, accepted: attempt, ...(review ? { reviewLabel: 'review suggested' } : {}) });
+        done = true;
+      }
+      if (!done) finish({ job, status: 'needs_human', attempts, reason: 'all attempts rejected' });
+    }
+
+    const final = await scanFresh();
+    const metrics = computeMetrics(base.nodes, final.nodes, results, Date.now() - t0);
+    emit({ type: 'final', metrics });
+
+    let diff = '';
+    if (git(dir, ['status', '--porcelain'], true) !== '') {
+      git(dir, ['add', '-A']);
+      git(dir, ['-c', 'commit.gpgsign=false', 'commit', '-m', `ramah: fix ${metrics.fixed} accessibility violations`, '-m', 'Co-Authored-By: Claude via Fireworks Nexus Auto']);
+      diff = git(dir, ['show', '--stat', '-p', 'HEAD']);
+      fs.writeFileSync(path.resolve('ramah.patch'), git(dir, ['format-patch', '-1', '--stdout']) + '\n');
+    }
+    const run: RunJson = {
+      version: 1,
+      mode: 'repo',
+      target: input,
+      startedAt,
+      events,
+      jobs: results,
+      metrics,
+      beforeHtml: base.html,
+      afterHtml: final.html,
+      diff,
+      usage,
+      repo: { dir: path.relative(process.cwd(), dir) || '.', branch, remote },
+    };
+    if (pr && diff) await openPr({ dir, branch, remote, input, run, gh: opts.gh });
+    return run;
+  } finally {
+    await browser.close();
+    stop();
+  }
+}

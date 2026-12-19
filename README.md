@@ -43,8 +43,9 @@ npm start -- https://ramah-demo-site.vercel.app/
 | `--crawl <n>` | also fix up to n−1 same-origin pages linked from the start page (one `run.json` per page plus a total) |
 | `--only <rule,rule>` | fix and count only these axe rules; fixes are still checked against every rule |
 | `--vision` | attach a screenshot of the element to alt-text jobs (and links that wrap an image); falls back to text if the routed model refuses images |
-| `--cache` | reuse identical LLM answers from `.ramah/cache`; receipts say `(cached)` |
+| `--cache` | reuse identical LLM answers and verification verdicts from `.ramah/`; receipts say `(cached)` |
 | `--mobile` | scan, fix and verify at a phone viewport (390×844, touch) |
+| `--both` | desktop run that also verifies every fix at the phone viewport and reports mobile before → after |
 | `--report <file.html>` | standalone, accessible HTML report for the site owner |
 | `--summary-md <file>` | Markdown summary (the GitHub Action posts it as a PR comment) |
 | `--max-jobs <n>`, `--concurrency <n>`, `--model <id>` | job cap (default 60), parallel agents (default 5), model (default `accounts/fireworks/routers/auto`) |
@@ -69,11 +70,32 @@ npx tsx src/cli.ts https://ramah-demo-site.vercel.app/ --dry-run --crawl 4
 
 Set `dry-run: 'true'` for a scan-only gate without a key. On pull requests the action posts a summary comment (before → after per page, unnamed tab stops, what needs a human, which model wrote each fix); the `run.json` files and the HTML report are uploaded as the `ramah-runs` artifact. Ramah's own [CI](.github/workflows/ci.yml) runs the tests and gates its replay site with this action.
 
-Repo mode works on static HTML sites only. It edits the files, re-verifies them, commits to `ramah/fixes-<date>` and writes `ramah.patch`. With `--pr`, it also opens a pull request (this needs push rights; Ramah never forks):
+Repo mode edits the site's files, re-verifies them, commits to `ramah/fixes-<date>` and writes `ramah.patch`. With `--pr`, it also opens a pull request (this needs push rights; Ramah never forks):
 
 ```bash
 npm start -- --repo PugarHuda/ramah-demo-site --pr
 ```
+
+### Framework sources (JSX, Vue, Svelte, PHP, templates)
+
+When the HTML is generated, give Ramah the project's own dev server and the page it serves:
+
+```bash
+npm start -- --repo ./my-site --serve "npm run dev -- --port 5173" --url http://localhost:5173/ --vision --pr
+```
+
+Ramah starts the server, scans the page, and maps each violating element back to the source file that renders it (classes, id, `href`/`src`, field names and visible text, rarer tokens weigh more). The model gets that file plus a syntax hint (`className` for JSX, `<template>` for Vue, keep PHP intact) and returns a search/replace edit. Ramah writes it, waits for the server to reload, re-scans the live page, and **keeps the edit only if the violation is gone and nothing new appeared; otherwise the file is restored**. Live run on the template fixture (`test/fixtures/framework`, real Nexus Auto): `3 → 0`, the label and alt text landed in `views/home.tpl` and `lang` in `views/layout.tpl`; the alt text came from the model looking at the photo (`+vision`: "Sailboat with a white sail…").
+
+### Human review before the PR
+
+```bash
+npm start -- --repo ./my-site            # fixes committed on ramah/fixes-<date>, no PR yet; dashboard opens
+#   in the dashboard: open a row → "✓ Correct" / "✗ Wrong" → "Export review" → decisions.json
+npm start -- apply runs/my-site-….json decisions.json --pr   # rejected fixes are reverted, pages re-scanned, commit amended, PR opened
+npm start -- precision decisions.json more-decisions.json    # share of fixes reviewers accepted, by rule and by model
+```
+
+The same `decisions.json` files are the labelled ground truth: `ramah precision` reports how often a human agreed with a fix, overall, per rule and per model. (No human-labelled set is published yet; the tool is there so agencies can build theirs.)
 
 Example real run on the demo site (`npm start -- --repo PugarHuda/ramah-demo-site --pr --no-open`, 3 pages: `index.html`, `generic.html`, `elements.html`):
 
@@ -171,30 +193,34 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - Re-run with `--cache`: all 16 model answers came from the cache (`(cached)` receipts), 0 new LLM calls. Verification still runs in full, so the run is not much faster; the saving is tokens.
 - **Ramah audits itself.** `test/a11y-self.test.ts` replays a run in the dashboard, opens a row and switches tab using only the keyboard, then runs axe on the dashboard: 0 violations. Rows are `role="button"` with `aria-expanded`, the preview uses the WAI-ARIA tabs pattern (arrow keys), and focus is always visible.
 
+### Roadmap items, measured (v1.2, 20 Dec 2026)
+
+- **Verification cache.** Same page, `--vision --cache --both`, run twice (`runs/massively-both-cache-{1,2}.json`): **58.4 s → 13.0 s**, 0 LLM calls on the second run, identical result (31 → 1). The merge and the final scan always run, so a stale verdict cannot slip through.
+- **Desktop + mobile in one run** (`--both`): every fix is also applied at 390×844 and rejected if it makes anything worse there. Demo page: desktop 31 → 1, **mobile 27 → 1**.
+- **Translucent and "disabled" contrast.** Controls styled as disabled (`class="… disabled"`) get `aria-disabled="true"` (WCAG 1.4.3 exempts inactive controls), marked for review; translucent text gets the computed colour and `opacity: 1`, tried only after the colour alone was rejected (`test/fixtures/contrast.html`).
+- **Vision uses the real image file** when the element is or wraps a raster `<img>` (lazy thumbnails screenshot as blank boxes), and falls back per call when the router refuses an image.
+- **Multi-page dashboard.** `ramah replay a.json b.json c.json` (and `--crawl` runs) show a page picker; the replay site has three pages.
+- **Weekly bot.** [`examples/weekly-ramah.yml`](examples/weekly-ramah.yml): the action in repo mode opens a PR every Monday when something regressed; a clean site passes without a PR.
+
 ## Limits
 
 - **axe-core finds only part of accessibility.** Deque reports that automated tests catch about 57% of issues by volume ([Deque](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/)), and far fewer WCAG criteria can be checked automatically. Ramah is not a compliance certificate.
-- Repo mode handles static HTML only. Framework sources (React, JSX) are not mapped.
+- Framework mode maps an element to its source file by tokens. Markup assembled from data (a list rendered from JSON, a CMS field) is found only if a token appears in the source; otherwise the job is "needs human: could not find the source file". It edits one page URL per run, one job at a time (the dev server is shared), and relies on the server reloading changed files. It was exercised on a template-rendering fixture, not yet on a large React or Vue app.
 - Alt text and contrast fixes are suggestions for a human to review.
-- Contrast fixes are rejected and marked "needs human" when the element's colours come from opacity or blending that a plain colour change cannot fix (both Story template contrast nodes in the test set).
+- Contrast fixes over background images or gradients are still "needs human"; translucent text and disabled-looking controls are handled (see above), but the 6-page table predates that change.
 - Patches that keep an inline handler or `<script>` (common on legacy pages) are rejected by the script check and marked "needs human".
-- Ramah checks a single viewport. Pages behind a login are not supported. iframe and shadow-DOM targets are skipped.
+- Pages behind a login are not supported. iframe and shadow-DOM targets are skipped.
 - `--crawl` follows same-origin links breadth first; the live dashboard streams the first page, the other pages are in their `run.json` files and the report.
 - The keyboard walk approximates the accessible name (aria-labelledby, aria-label, label, text, image alt, title); it is a check of what a user lands on, not a screen-reader test.
 - Each run is capped at 60 fix jobs, so very large pages keep a remainder (real-site-1 has 333 baseline nodes, so most stay unfixed by design).
 
-## Roadmap (not built yet)
+## Roadmap
 
-Ordered by value for the freelancers and agencies Ramah is for:
+Every item from the previous roadmap is built (see "Roadmap items, measured" above). Next:
 
-1. Framework sources in repo mode (map a DOM fix back to JSX/Vue/PHP templates).
-2. Accept/reject per fix in the dashboard before the PR is opened.
-3. Contrast fixes for translucent text (adjust opacity or background, not only `color`).
-4. Verify desktop and mobile in the same run (today `--mobile` switches the whole run to a phone viewport).
-5. A labelled ground-truth set to report precision/recall of the fixes, not only "the violation is gone".
-6. A scheduled bot that re-checks a site weekly and opens a PR when something regresses.
-7. Multi-page dashboard (today the live dashboard streams the first crawled page; the report covers all of them).
-8. Faster verification (reuse browser contexts) so cached re-runs are fast, not only cheap.
+1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
+2. Publish a human-labelled precision set built with `ramah precision`.
+3. Contrast over background images and gradients.
 
 ## Credits
 

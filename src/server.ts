@@ -11,13 +11,15 @@ export interface Dashboard {
   url: string;
   emit(e: RunEvent): void;
   setRun(run: RunJson): void;
+  /** Several pages (crawl): the dashboard shows a page picker. */
+  setRuns(runs: RunJson[]): void;
   close(): Promise<void>;
 }
 
 export async function startDashboard(opts: { port?: number } = {}): Promise<Dashboard> {
   const events: RunEvent[] = [];
   const clients = new Set<http.ServerResponse>();
-  let run: RunJson | null = null;
+  let runs: RunJson[] = [];
 
   const server = http.createServer((req, res) => {
     // DNS-rebinding guard: only accept requests addressed to the loopback host we bound.
@@ -57,7 +59,19 @@ export async function startDashboard(opts: { port?: number } = {}): Promise<Dash
       req.on('close', () => clients.delete(res));
       return;
     }
-    if (pathname === '/run.json') {
+    if (pathname === '/pages.json') {
+      if (runs.length < 2) {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end('{"error":"single page"}');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(runs.map((r, i) => ({ label: r.target, file: i === 0 ? 'run.json' : `run-${i}.json` }))));
+      return;
+    }
+    const m = pathname.match(/^\/run(?:-(\d+))?\.json$/);
+    if (m) {
+      const run = runs[Number(m[1] ?? 0)];
       if (!run) {
         res.writeHead(404, { 'Content-Type': 'application/json' });
         res.end('{"error":"run not ready"}');
@@ -106,7 +120,10 @@ export async function startDashboard(opts: { port?: number } = {}): Promise<Dash
       }
     },
     setRun(r) {
-      run = r;
+      runs = [r];
+    },
+    setRuns(rs) {
+      runs = rs;
     },
     close() {
       return new Promise((resolve) => {

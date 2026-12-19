@@ -1,0 +1,22 @@
+# Copy to .github/workflows/ in a static site's repo. Every Monday Ramah re-checks the site,
+# fixes what it can, verifies every fix and opens a PR (branch ramah/fixes-<date>) for a human to review.
+# A clean site passes without a PR; the job fails only if serious violations remain unfixed.
+name: weekly accessibility check
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  ramah:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PugarHuda/ramah@main
+        with:
+          repo: .
+          fail-on: serious
+          args: --vision
+          fireworks-api-key: ${{ secrets.FIREWORKS_API_KEY }}

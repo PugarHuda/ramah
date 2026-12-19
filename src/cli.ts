@@ -8,18 +8,24 @@ import { runRepo } from './repo.ts';
 import { fireworksLlm, cachedLlm, type Llm } from './llm.ts';
 import { startDashboard } from './server.ts';
 import { reportHtml, reportMarkdown } from './report.ts';
+import { applyDecisions, parseDecisions, precision } from './decisions.ts';
+import { runFramework } from './framework.ts';
 import { DEFAULT_MODEL, type Impact, type Metrics, type RunJson } from './types.ts';
 
 const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurrency <n>] [--max-jobs <n>] [--no-open]
-             [--only <rule,rule>] [--crawl <n>] [--vision] [--mobile] [--cache] [--fail-on <impact>] [--dry-run]
+             [--only <rule,rule>] [--crawl <n>] [--vision] [--mobile|--both] [--cache] [--fail-on <impact>] [--dry-run]
        ramah --repo <path|url> [--pr] [--vision] [--cache] [--fail-on <impact>]
-       ramah replay <run.json>
+       ramah --repo <path> --serve "<dev server cmd>" --url <page url> [--pr]   framework sources (JSX, Vue, PHP, templates)
+       ramah replay <run.json> [more.json ...]
+       ramah apply <repo-run.json> <decisions.json> [--pr]   keep only the fixes a reviewer accepted
+       ramah precision <decisions.json> [...]                share of fixes reviewers accepted
   --dry-run          scan and list the jobs a run would create; no LLM calls, no API key
   --fail-on <impact> exit 3 if violations at or above minor|moderate|serious|critical remain (CI gate)
   --crawl <n>        also fix up to n-1 same-origin pages linked from the start page
   --vision           attach an element screenshot to alt-text jobs
-  --cache            reuse identical LLM answers from .ramah/cache (re-runs, CI)
+  --cache            reuse identical LLM answers and verify verdicts from .ramah/ (fast, cheap re-runs)
   --mobile           scan, fix and verify at a phone viewport (390×844, touch)
+  --both             desktop run that also verifies every fix on mobile and reports mobile before/after
   --report <file>    write a standalone HTML report for the site owner
   --summary-md <f>   write a Markdown summary (PR comment / CI job summary)`;
 
@@ -133,6 +139,9 @@ async function main(): Promise<void> {
     report?: string;
     'summary-md'?: string;
     mobile?: boolean;
+    both?: boolean;
+    serve?: string;
+    url?: string;
   };
   let positionals: string[];
   try {
@@ -155,6 +164,9 @@ async function main(): Promise<void> {
         report: { type: 'string' },
         'summary-md': { type: 'string' },
         mobile: { type: 'boolean' },
+        both: { type: 'boolean' },
+        serve: { type: 'string' },
+        url: { type: 'string' },
       },
     });
     values = parsed.values;
@@ -169,17 +181,57 @@ async function main(): Promise<void> {
 
   if (first === 'replay') {
     if (!second) fail(`ramah: missing run.json for replay\n${USAGE}`, 2);
-    let saved;
-    try {
-      saved = JSON.parse(fs.readFileSync(second, 'utf8'));
-    } catch (e) {
-      fail(`ramah: could not read ${second}: ${(e as Error).message}`, 1);
+    const saved: RunJson[] = [];
+    for (const file of positionals.slice(1)) {
+      try {
+        saved.push(JSON.parse(fs.readFileSync(file, 'utf8')));
+      } catch (e) {
+        fail(`ramah: could not read ${file}: ${(e as Error).message}`, 1);
+      }
     }
     const dash = await startDashboard();
-    dash.setRun(saved);
+    dash.setRuns(saved);
     if (!values['no-open']) openBrowser(dash.url);
     console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
     await new Promise(() => {});
+  }
+
+  if (first === 'precision') {
+    const files = positionals.slice(1);
+    if (!files.length) fail(`ramah: precision needs decisions.json files\n${USAGE}`, 2);
+    let p;
+    try {
+      p = precision(files.map((f) => parseDecisions(fs.readFileSync(f, 'utf8'))));
+    } catch (e) {
+      fail(`ramah: ${(e as Error).message}`, 1);
+    }
+    const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+    const line = (r: { key: string; accepted: number; rejected: number; precision: number }) =>
+      `  ${pct(r.precision).padStart(6)}  ${String(r.accepted).padStart(3)} accepted / ${String(r.rejected).padStart(3)} rejected  ${r.key}`;
+    console.log(`precision ${pct(p.overall.precision)} (${p.overall.accepted} of ${p.overall.accepted + p.overall.rejected} reviewed fixes accepted)`);
+    console.log('by rule:');
+    for (const r of p.byRule) console.log(line(r));
+    console.log('by model:');
+    for (const r of p.byModel) console.log(line(r));
+    return;
+  }
+
+  if (first === 'apply') {
+    const [runFile, decFile] = positionals.slice(1);
+    if (!runFile || !decFile) fail(`ramah: apply needs <repo-run.json> <decisions.json>\n${USAGE}`, 2);
+    try {
+      const run = JSON.parse(fs.readFileSync(runFile, 'utf8')) as RunJson;
+      const res = await applyDecisions({ run, decisions: parseDecisions(fs.readFileSync(decFile, 'utf8')), pr: values.pr });
+      const out = runFile.replace(/(\.json)?$/, '-reviewed.json');
+      fs.writeFileSync(out, JSON.stringify(res.run, null, 2));
+      console.log(`reverted ${res.reverted.length} rejected fix(es)` + (res.notReverted.length ? ` · could not revert ${res.notReverted.length}: ${res.notReverted.join('; ')}` : ''));
+      console.log(summary(res.run.metrics, out));
+      if (res.run.prUrl) console.log(`PR: ${res.run.prUrl}`);
+    } catch (e) {
+      const err = e as Error & { exitCode?: number };
+      fail(`ramah: ${err.message.split('\n')[0]}`, err.exitCode === 2 ? 2 : 1);
+    }
+    return;
   }
 
   if (values.repo !== undefined) {
@@ -196,9 +248,18 @@ async function main(): Promise<void> {
       openBrowser(dash.url + '/?live=1');
       console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
     }
+    if ((values.serve === undefined) !== (values.url === undefined)) fail(`ramah: --serve and --url go together\n${USAGE}`, 2);
     let run;
     try {
-      run = await runRepo({
+      run = values.serve ? await runFramework({
+        input: values.repo,
+        serve: values.serve,
+        url: values.url!,
+        llm,
+        vision: values.vision,
+        pr: values.pr,
+        onEvent: dash ? (e) => dash.emit(e) : undefined,
+      }) : await runRepo({
         input: values.repo,
         llm,
         pr: values.pr,
@@ -299,6 +360,8 @@ async function main(): Promise<void> {
         only,
         vision: values.vision,
         mobile: values.mobile,
+        both: values.both,
+        verifyCacheDir: values.cache ? path.join('.ramah', 'verify') : undefined,
         onEvent: dash && i === 0 ? (e) => dash.emit(e) : undefined,
       });
     } catch (e) {
@@ -315,6 +378,7 @@ async function main(): Promise<void> {
     fs.writeFileSync(out, JSON.stringify(run, null, 2));
     console.log((pages.length > 1 ? `${pageUrl}\n  ` : '') + summary(run.metrics, out));
     if (run.usage) console.log((pages.length > 1 ? '  ' : '') + usageLine(run.usage));
+    if (run.mobile) console.log(`${pages.length > 1 ? '  ' : ''}mobile (390×844): ${run.mobile.before} → ${run.mobile.after} violating nodes`);
     totals.before += run.metrics.before;
     totals.after += run.metrics.remaining + run.metrics.newViolations;
     if (failOn) totals.atOrAbove += remainingAtOrAbove(run.metrics, failOn);
@@ -325,7 +389,7 @@ async function main(): Promise<void> {
   writeReports(allRuns, values.report, values['summary-md']);
 
   if (dash) {
-    if (firstRun) dash.setRun(firstRun);
+    if (firstRun) dash.setRuns(allRuns);
     await new Promise(() => {});
   }
   if (failOn) {

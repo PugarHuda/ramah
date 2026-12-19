@@ -132,3 +132,45 @@ test('keyboard audit: unnamed tab stops before fixes are named after', async () 
   assert.equal(run.keyboard!.after.stops, run.keyboard!.before.stops, 'fixes keep every tab stop');
   assert.equal(run.keyboard!.after.unnamed, 0, JSON.stringify(run.keyboard!.after.unnamedExamples));
 });
+
+test('contrast: disabled-looking controls get aria-disabled, translucent text gets colour + opacity', async () => {
+  const noLlm: Llm = async () => {
+    throw new Error('contrast must not call a model');
+  };
+  const run = await runUrl({ url: pathToFileURL('test/fixtures/contrast.html').href, llm: noLlm });
+  const jobs = run.jobs.filter((j) => j.job.ruleId === 'color-contrast');
+  const fade = jobs.find((j) => j.job.nodes[0].html.includes('fade'))!;
+  const btn = jobs.find((j) => j.job.nodes[0].html.includes('disabled'))!;
+  assert.equal(btn.status, 'review', JSON.stringify(btn.attempts));
+  assert.match((btn.accepted?.fix as { html: string }).html, /aria-disabled="true"/);
+  assert.equal(fade.status, 'review', JSON.stringify(fade.attempts));
+  assert.equal((fade.accepted?.fix as { opacity?: boolean }).opacity, true);
+  assert.equal(fade.attempts.length, 2, 'colour alone is tried first and rejected');
+  assert.equal(run.metrics.remaining + run.metrics.newViolations, 0);
+});
+
+test('verify cache: a re-run reuses verdicts and gets the same result faster', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-verify-'));
+  const url = pathToFileURL('test/fixtures/contrast.html').href;
+  const noLlm: Llm = async () => {
+    throw new Error('no model');
+  };
+  const a = await runUrl({ url, llm: noLlm, verifyCacheDir: dir });
+  const files = fs.readdirSync(dir).length;
+  assert.ok(files >= 3, `cached verdicts: ${files}`);
+  const b = await runUrl({ url, llm: noLlm, verifyCacheDir: dir });
+  assert.equal(fs.readdirSync(dir).length, files, 'no new verdicts on the re-run');
+  assert.deepEqual(
+    b.jobs.map((j) => [j.status, j.attempts.length]),
+    a.jobs.map((j) => [j.status, j.attempts.length]),
+  );
+  assert.equal(b.metrics.remaining, a.metrics.remaining);
+});
+
+test('--both verifies on mobile too and reports mobile before/after', async () => {
+  const run = await runUrl({ url: headUrl, llm: altLlm(), both: true });
+  assert.ok(run.mobile, 'run.mobile');
+  assert.ok(run.mobile!.before >= 3, `mobile before ${run.mobile!.before}`);
+  assert.equal(run.mobile!.after, 0);
+  assert.equal(run.metrics.remaining + run.metrics.newViolations, 0);
+});

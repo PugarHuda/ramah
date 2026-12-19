@@ -5,8 +5,11 @@ branding:
   color: green
 inputs:
   url:
-    description: Page to check (URL or path to an HTML file in the workspace).
-    required: true
+    description: Page to check (URL or path to an HTML file in the workspace). Leave empty when using repo.
+    default: ''
+  repo:
+    description: Repo mode. Path of a static HTML site in the workspace (e.g. "."); Ramah edits the files, commits to ramah/fixes-<date> and opens a PR.
+    default: ''
   fail-on:
     description: Fail if violations at or above this impact remain (minor, moderate, serious, critical).
     default: serious
@@ -47,6 +50,7 @@ runs:
         INPUT_CRAWL: ${{ inputs.crawl }}
         INPUT_DRY_RUN: ${{ inputs.dry-run }}
         INPUT_ARGS: ${{ inputs.args }}
+        INPUT_REPO: ${{ inputs.repo }}
         ACTION_PATH: ${{ github.action_path }}
         INPUT_COMMENT: ${{ inputs.comment }}
         GH_TOKEN: ${{ inputs.github-token }}
@@ -55,16 +59,25 @@ runs:
         set -euo pipefail
         case "$INPUT_FAIL_ON" in minor|moderate|serious|critical) ;; *) echo "fail-on must be minor|moderate|serious|critical" >&2; exit 2 ;; esac
         [[ "$INPUT_CRAWL" =~ ^[0-9]+$ ]] || { echo "crawl must be a number" >&2; exit 2; }
-        target="$INPUT_URL"
-        if [ -e "$target" ]; then target="$(realpath "$target")"; fi
-        flags=(--no-open --fail-on "$INPUT_FAIL_ON" --crawl "$INPUT_CRAWL" --cache)
+        if [ -n "$INPUT_REPO" ]; then
+          # repo mode: commit identity for the fix branch; push uses the checkout credentials, the PR uses GH_TOKEN
+          git -C "$INPUT_REPO" config user.name "ramah[bot]"
+          git -C "$INPUT_REPO" config user.email "ramah-bot@users.noreply.github.com"
+          set -- --repo "$(realpath "$INPUT_REPO")" --pr
+        else
+          [ -n "$INPUT_URL" ] || { echo "set url or repo" >&2; exit 2; }
+          target="$INPUT_URL"
+          if [ -e "$target" ]; then target="$(realpath "$target")"; fi
+          set -- "$target" --crawl "$INPUT_CRAWL"
+        fi
+        flags=(--no-open --fail-on "$INPUT_FAIL_ON" --cache)
         if [ "$INPUT_DRY_RUN" = "true" ]; then flags+=(--dry-run); fi
         read -ra extra <<< "$INPUT_ARGS"
         cd "$ACTION_PATH"
         summary="$RUNNER_TEMP/ramah-summary.md"
         mkdir -p reports
         set +e
-        node --import tsx src/cli.ts "$target" "${flags[@]}" --summary-md "$summary" --report reports/ramah-report.html "${extra[@]}"
+        node --import tsx src/cli.ts "$@" "${flags[@]}" --summary-md "$summary" --report reports/ramah-report.html "${extra[@]}"
         code=$?
         set -e
         if [ -f "$summary" ]; then

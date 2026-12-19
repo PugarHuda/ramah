@@ -489,3 +489,56 @@ test('runRepo with --pr surfaces gh stderr when pr create fails', async () => {
     );
   });
 });
+
+test('runRepo --pr on an already clean site succeeds without a PR (scheduled bot)', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-clean-'));
+  fs.writeFileSync(path.join(dir, 'index.html'), '<!doctype html><html lang="en"><head><title>Clean</title></head><body><main><h1>Clean</h1><p>All good.</p></main></body></html>');
+  git(dir, ['init']);
+  git(dir, ['config', 'user.name', 'Ramah Test']);
+  git(dir, ['config', 'user.email', 'ramah@example.invalid']);
+  git(dir, ['add', '-A']);
+  git(dir, ['commit', '-m', 'clean']);
+  const caller = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-caller-'));
+  const orig = process.cwd();
+  process.chdir(caller);
+  try {
+    const calls: string[][] = [];
+    const run = await runRepo({ input: dir, llm: fakeRepoLlm(), pr: true, gh: (a) => (calls.push(a), '') });
+    assert.equal(run.metrics.before, 0);
+    assert.equal(run.prUrl, undefined);
+    assert.equal(calls.filter((a) => a[0] === 'pr' && a[1] === 'create').length, 0);
+  } finally {
+    process.chdir(orig);
+  }
+});
+
+test('applyDecisions reverts rejected fixes, re-scans and amends the commit', async () => {
+  const { applyDecisions } = await import('../src/decisions.ts');
+  const site = makeRepo();
+  const base = git(site, ['symbolic-ref', '--short', 'HEAD']);
+  const caller = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-caller-'));
+  const orig = process.cwd();
+  process.chdir(caller);
+  try {
+    const run = await runRepo({ input: site, llm: fakeRepoLlm() });
+    const img = run.jobs.find((j) => j.job.ruleId === 'image-alt' && j.accepted)!;
+    assert.ok(img, 'an accepted image-alt fix');
+    const page = img.accepted!.edit!.file;
+    assert.ok(fs.readFileSync(path.join(site, page), 'utf8').includes(img.accepted!.edit!.replace));
+    const res = await applyDecisions({
+      run,
+      decisions: { version: 1, target: run.target, startedAt: run.startedAt, decisions: { [img.job.id]: { verdict: 'reject', ruleId: 'image-alt', model: img.accepted!.model } } },
+    });
+    assert.deepEqual(res.reverted, [img.job.id]);
+    assert.ok(!fs.readFileSync(path.join(site, page), 'utf8').includes(img.accepted!.edit!.replace));
+    assert.equal(res.run.metrics.remaining, run.metrics.remaining + img.job.nodes.length);
+    assert.equal(res.run.jobs.find((j) => j.job.id === img.job.id)!.reason, 'rejected by reviewer');
+    assert.equal(git(site, ['rev-list', '--count', `${base}..HEAD`]), '1', 'commit amended, not added');
+    await assert.rejects(
+      applyDecisions({ run, decisions: { version: 1, target: 'other', startedAt: run.startedAt, decisions: {} } }),
+      /different run/,
+    );
+  } finally {
+    process.chdir(orig);
+  }
+});

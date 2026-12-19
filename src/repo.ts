@@ -8,7 +8,8 @@ import { scanPage, nodeKey } from './scan.ts';
 import { groupJobs } from './group.ts';
 import { nearestPassingColor, parseRatio } from './contrast.ts';
 import { buildRepoMessages, parseRepoEdit, metered, type Llm } from './llm.ts';
-import { VISION_RULES } from './deterministic.ts';
+import { VISION_RULES, looksDisabled } from './deterministic.ts';
+import { elementImage } from './vision.ts';
 import { collectFacts } from './apply.ts';
 import { guard, scriptCheck, type Facts } from './guard.ts';
 import { computeMetrics, pool, settle } from './run.ts';
@@ -42,7 +43,7 @@ const MIME: Record<string, string> = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-function git(cwd: string, args: string[], allowFail = false): string {
+export function git(cwd: string, args: string[], allowFail = false): string {
   try {
     return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   } catch (e) {
@@ -327,8 +328,8 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
           }, j.nodes[0].target);
           contexts.set(j.id, parentHtml);
           if (vision && (VISION_RULES.includes(j.ruleId) || /<img\b/i.test(j.nodes[0].html))) {
-            const png = await p.locator(j.nodes[0].target).first().screenshot({ timeout: 3000 }).catch(() => null);
-            if (png && png.length < 1_500_000) images.set(j.id, `data:image/png;base64,${png.toString('base64')}`);
+            const img = await elementImage(p, j.nodes[0].target);
+            if (img) images.set(j.id, img);
           }
         }
         for (const n of grouped.unsupported) {
@@ -426,16 +427,18 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
         let model = 'unknown';
         try {
           const image = visionOk ? images.get(job.id) : undefined;
+          let usedImage = !!image;
           let res;
           try {
             res = await llm(buildRepoMessages(job, page, llmText, feedback, undefined, image));
           } catch (e) {
             if (!image) throw e;
-            visionOk = false; // routed model refused images: text only from here on
+            usedImage = false;
+            // the routed model refused this image: retry this call as text only
             res = await llm(buildRepoMessages(job, page, llmText, feedback));
           }
           text = res.text;
-          model = (res.model || 'unknown') + (image && visionOk ? ' +vision' : '');
+          model = (res.model || 'unknown') + (usedImage ? ' +vision' : '');
         } catch (e) {
           const attempt: Attempt = { n, model, ms: Date.now() - start, rejected: `invalid response: ${(e as Error).message}` };
           attempts.push(attempt);
@@ -621,7 +624,9 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
 
       // 5b: inline fallback — one LLM repo edit with a hint.
       const fileText = fs.readFileSync(path.join(dir, page), 'utf8');
-      const hint = `add style="color:${hex}" to this element`;
+      const hint = looksDisabled(job.nodes[0].html)
+        ? 'this element is styled as disabled: add aria-disabled="true" to it (WCAG 1.4.3 exempts inactive controls) instead of changing its colour'
+        : `add style="color:${hex}" to this element`;
       const attemptStart = Date.now();
       let text = '';
       let model = 'unknown';
@@ -727,83 +732,14 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
       afterHtml,
       diff,
       usage,
+      repo: { dir: path.relative(process.cwd(), dir) || '.', branch, remote },
     };
 
-    if (pr && !committed) {
+    // A clean site is success (scheduled bot runs); violations that could not be fixed are an error.
+    if (pr && !committed && metrics.before > 0) {
       throw new Error('nothing to commit; no PR created');
     }
-    if (pr && committed) {
-      const runGh =
-        opts.gh ??
-        ((args: string[]) =>
-          execFileSync('gh', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim());
-      const gh = (args: string[]): string => {
-        try {
-          return runGh(args);
-        } catch (e) {
-          const stderr = String((e as any)?.stderr ?? '').trim();
-          throw new Error(`gh ${args.slice(0, 2).join(' ')} failed: ${stderr || (e as Error).message}`);
-        }
-      };
-      let info: { viewerPermission?: string; defaultBranchRef?: { name?: string }; nameWithOwner?: string };
-      try {
-        info = JSON.parse(gh(['repo', 'view', '--json', 'viewerPermission,defaultBranchRef,nameWithOwner']));
-      } catch (e) {
-        throw new Error(`could not check push access with gh: ${(e as Error).message}`);
-      }
-      if (!['WRITE', 'MAINTAIN', 'ADMIN'].includes(info.viewerPermission ?? '')) {
-        const err = new Error(`You don't have push access to ${remote ?? input}. Fork it first, or apply ramah.patch.`) as Error & { exitCode?: number };
-        err.exitCode = 2;
-        throw err;
-      }
-      const base = info.defaultBranchRef?.name;
-      if (!base) throw new Error('could not determine the default branch with gh');
-      const repoName =
-        info.nameWithOwner || (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(input) ? input : undefined);
-      // Ramah's own branch is recreated with `checkout -B` each run, so a same-day re-run diverges from
-      // the remote branch. Lease against the sha we just observed: only overwrite Ramah's own branch.
-      const remoteSha = git(dir, ['ls-remote', 'origin', `refs/heads/${branch}`], true).split(/\s+/)[0] ?? '';
-      git(dir, [
-        'push',
-        '-u',
-        ...(remoteSha ? [`--force-with-lease=refs/heads/${branch}:${remoteSha}`] : []),
-        'origin',
-        branch,
-      ]);
-      const bodyFile = path.join(os.tmpdir(), `ramah-pr-${process.pid}-${Date.now()}.md`);
-      fs.writeFileSync(bodyFile, prBody(run));
-      try {
-        const args = [
-          'pr',
-          'create',
-          '--head',
-          branch,
-          '--base',
-          base,
-          ...(repoName ? ['--repo', repoName] : []),
-          '--title',
-          `Ramah: fix ${metrics.fixed} accessibility violations`,
-          '--body-file',
-          bodyFile,
-        ];
-        let out: string | undefined;
-        try {
-          out = gh(args);
-        } catch (e) {
-          // A PR for this branch may already be open from an earlier run; report it instead of failing.
-          try {
-            const existing = JSON.parse(gh(['pr', 'view', branch, '--json', 'url'])) as { url?: string };
-            if (existing.url) out = existing.url;
-          } catch {
-            // keep the original pr create error
-          }
-          if (!out) throw e;
-        }
-        run.prUrl = out.trim().split(/\r?\n/).pop()?.trim();
-      } finally {
-        fs.rmSync(bodyFile, { force: true });
-      }
-    }
+    if (pr && committed) await openPr({ dir, branch, remote, input, run, gh: opts.gh });
 
     return run;
   } finally {
@@ -811,6 +747,84 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
     await srv.close();
   }
 }
+
+
+/** Push Ramah's branch and open (or find) the PR for it. Sets run.prUrl. */
+export async function openPr(o: { dir: string; branch: string; remote: string | null; input: string; run: RunJson; gh?: (args: string[]) => string }): Promise<void> {
+  const { dir, branch, remote, input, run } = o;
+  const metrics = run.metrics;
+  const opts = { gh: o.gh };
+    const runGh =
+      opts.gh ??
+      ((args: string[]) =>
+        execFileSync('gh', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim());
+    const gh = (args: string[]): string => {
+      try {
+        return runGh(args);
+      } catch (e) {
+        const stderr = String((e as any)?.stderr ?? '').trim();
+        throw new Error(`gh ${args.slice(0, 2).join(' ')} failed: ${stderr || (e as Error).message}`);
+      }
+    };
+    let info: { viewerPermission?: string; defaultBranchRef?: { name?: string }; nameWithOwner?: string };
+    try {
+      info = JSON.parse(gh(['repo', 'view', '--json', 'viewerPermission,defaultBranchRef,nameWithOwner']));
+    } catch (e) {
+      throw new Error(`could not check push access with gh: ${(e as Error).message}`);
+    }
+    if (!['WRITE', 'MAINTAIN', 'ADMIN'].includes(info.viewerPermission ?? '')) {
+      const err = new Error(`You don't have push access to ${remote ?? input}. Fork it first, or apply ramah.patch.`) as Error & { exitCode?: number };
+      err.exitCode = 2;
+      throw err;
+    }
+    const base = info.defaultBranchRef?.name;
+    if (!base) throw new Error('could not determine the default branch with gh');
+    const repoName =
+      info.nameWithOwner || (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(input) ? input : undefined);
+    // Ramah's own branch is recreated with `checkout -B` each run, so a same-day re-run diverges from
+    // the remote branch. Lease against the sha we just observed: only overwrite Ramah's own branch.
+    const remoteSha = git(dir, ['ls-remote', 'origin', `refs/heads/${branch}`], true).split(/\s+/)[0] ?? '';
+    git(dir, [
+      'push',
+      '-u',
+      ...(remoteSha ? [`--force-with-lease=refs/heads/${branch}:${remoteSha}`] : []),
+      'origin',
+      branch,
+    ]);
+    const bodyFile = path.join(os.tmpdir(), `ramah-pr-${process.pid}-${Date.now()}.md`);
+    fs.writeFileSync(bodyFile, prBody(run));
+    try {
+      const args = [
+        'pr',
+        'create',
+        '--head',
+        branch,
+        '--base',
+        base,
+        ...(repoName ? ['--repo', repoName] : []),
+        '--title',
+        `Ramah: fix ${metrics.fixed} accessibility violations`,
+        '--body-file',
+        bodyFile,
+      ];
+      let out: string | undefined;
+      try {
+        out = gh(args);
+      } catch (e) {
+        // A PR for this branch may already be open from an earlier run; report it instead of failing.
+        try {
+          const existing = JSON.parse(gh(['pr', 'view', branch, '--json', 'url'])) as { url?: string };
+          if (existing.url) out = existing.url;
+        } catch {
+          // keep the original pr create error
+        }
+        if (!out) throw e;
+      }
+      run.prUrl = out.trim().split(/\r?\n/).pop()?.trim();
+    } finally {
+      fs.rmSync(bodyFile, { force: true });
+    }
+  }
 
 // Find the stylesheet rule that sets `color` on the target and replace that value with `hex`.
 async function cssColorEdit(

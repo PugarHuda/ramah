@@ -1,0 +1,5 @@
+[
+  { "label": "index.html (measured run, --vision)", "file": "run.json" },
+  { "label": "generic.html (--crawl 3 --vision)", "file": "runs/generic.json" },
+  { "label": "elements.html (--crawl 3 --vision)", "file": "runs/elements.json" }
+]

@@ -45,3 +45,58 @@ test('replay UI shows metrics, job rows and review flags', async () => {
     await dash.close();
   }
 });
+
+test('dashboard with several runs shows a labelled page picker and loads ?page=1', async () => {
+  const { scanPage } = await import('../src/scan.ts');
+  const second = structuredClone(sample);
+  second.target = 'https://example.test/second.html';
+  for (const e of second.events) if (e.type === 'scan') e.target = second.target;
+  const dash = await startDashboard({ port: 0 });
+  const browser = await chromium.launch();
+  try {
+    dash.setRuns([sample, second]);
+    const page = await browser.newPage();
+    await page.goto(dash.url + '/?speed=50&page=1');
+    await page.waitForFunction(() => (document.querySelector('#target')?.textContent ?? '').includes('second.html'));
+    assert.equal(await page.locator('#page-select option').count(), 2);
+    assert.equal(await page.inputValue('#page-select'), '1');
+    assert.deepEqual((await scanPage(page)).map((n) => n.ruleId), []);
+  } finally {
+    await browser.close();
+    await dash.close();
+  }
+});
+
+test('reviewer marks fixes correct/wrong and exports decisions.json', async () => {
+  const { parseDecisions, precision } = await import('../src/decisions.ts');
+  const { scanPage } = await import('../src/scan.ts');
+  const dash = await startDashboard({ port: 0 });
+  const browser = await chromium.launch();
+  try {
+    dash.setRun(sample);
+    const page = await browser.newPage({ acceptDownloads: true });
+    await page.goto(dash.url + '/?speed=50');
+    await page.waitForFunction(() => {
+      const t = (document.querySelector('#after')?.textContent ?? '').trim();
+      return t.length > 0 && t !== '–';
+    });
+    const accepted = sample.jobs.filter((j) => j.accepted && (j.status === 'fixed' || j.status === 'review'));
+    assert.ok(accepted.length >= 2);
+    await page.locator(`.job[data-job="${accepted[0].job.id}"] .row`).click();
+    await page.locator(`.job[data-job="${accepted[0].job.id}"] [data-verdict="accept"]`).click();
+    await page.locator(`.job[data-job="${accepted[1].job.id}"] .row`).click();
+    await page.locator(`.job[data-job="${accepted[1].job.id}"] [data-verdict="reject"]`).click();
+    assert.equal(await page.locator(`.job[data-job="${accepted[1].job.id}"] [data-verdict="reject"]`).getAttribute('aria-pressed'), 'true');
+    assert.equal((await page.textContent('#review-count'))?.trim(), '2');
+    assert.deepEqual((await scanPage(page)).map((n) => `${n.ruleId} ${n.target}`), []);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#export-review')]);
+    const d = parseDecisions(fs.readFileSync(await dl.path(), 'utf8'));
+    assert.equal(d.target, sample.target);
+    assert.equal(d.decisions[accepted[0].job.id].verdict, 'accept');
+    assert.equal(d.decisions[accepted[1].job.id].ruleId, accepted[1].job.ruleId);
+    assert.equal(precision([d]).overall.precision, 0.5);
+  } finally {
+    await browser.close();
+    await dash.close();
+  }
+});
