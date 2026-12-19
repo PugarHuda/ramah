@@ -16,7 +16,8 @@ export async function applyFix(page: Page, target: string, fix: AppliedFix, fixI
       if (!el) return false;
 
       if (fix.kind === 'style') {
-        (el as HTMLElement).style.color = fix.color;
+        // important so the preview matches the real fix even when the stylesheet uses !important
+        (el as HTMLElement).style.setProperty('color', fix.color, 'important');
         el.setAttribute('data-ramah-fix', fixId);
         return true;
       }
@@ -65,8 +66,10 @@ export async function collectFacts(page: Page, selector: string): Promise<Facts>
       };
     }
     // Hiding the target silences axe; treat it as removal so the guard rejects it.
+    // Non-rendered head elements (meta, link, title, style, script, base) are display:none by default.
     const cs = getComputedStyle(root);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || (root as HTMLElement).hidden) {
+    const headMeta = root.matches('meta,link,title,style,script,base');
+    if (!headMeta && (cs.display === 'none' || cs.visibility === 'hidden' || (root as HTMLElement).hidden)) {
       return {
         exists: false,
         interactiveCount,

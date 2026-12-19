@@ -130,6 +130,37 @@ test('aria-hidden on an image target is rejected', async () => {
   });
 });
 
+test('applyFix style overrides !important stylesheet colors', async () => {
+  await withPage(async (page) => {
+    await page.addStyleTag({ content: '.muted{color:#999999 !important}' });
+    await applyFix(page, '.muted', { kind: 'style', color: '#767676' }, 'f12');
+    const color = await page.evaluate(() => getComputedStyle(document.querySelector('.muted')!).color);
+    assert.equal(color, 'rgb(118, 118, 118)');
+  });
+});
+
+test('replacing meta[name=viewport] is not treated as element removed', async () => {
+  await withPage(async (page) => {
+    await page.evaluate(() => {
+      const m = document.createElement('meta');
+      m.setAttribute('name', 'viewport');
+      m.setAttribute('content', 'width=device-width, initial-scale=1, user-scalable=no');
+      document.head.appendChild(m);
+    });
+    const sel = 'meta[name="viewport"]';
+    const before = await collectFacts(page, sel);
+    const ok = await applyFix(
+      page,
+      sel,
+      { kind: 'html', html: '<meta name="viewport" content="width=device-width, initial-scale=1">' },
+      'f13',
+    );
+    assert.equal(ok, true);
+    const after = await collectFacts(page, sel);
+    assert.equal(guard(before, after), null);
+  });
+});
+
 test('nodeContext returns parent html truncated to 2000 chars', async () => {
   await withPage(async (page) => {
     const ctx = await nodeContext(page, '.hero');

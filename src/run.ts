@@ -58,11 +58,32 @@ function injectBase(html: string, url: string): string {
   return tag + html;
 }
 
+// Wait for entrance transitions (e.g. preload classes) so axe doesn't measure mid-animation opacity.
+async function settle(page: Page): Promise<void> {
+  await page
+    .waitForFunction(() => !document.body || !document.body.classList.contains('is-preload'), undefined, {
+      timeout: 1500,
+    })
+    .catch(() => {});
+  await page.evaluate(async () => {
+    const anims = document.getAnimations ? document.getAnimations() : [];
+    await Promise.race([
+      Promise.all(anims.map((a) => a.finished.catch(() => {}))),
+      new Promise((r) => setTimeout(r, 2000)),
+    ]);
+  });
+}
+
+async function gotoAndSettle(page: Page, url: string): Promise<void> {
+  await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+  await settle(page);
+}
+
 async function withPage<T>(browser: Browser, url: string, fn: (page: Page) => Promise<T>): Promise<T> {
   const ctx = await browser.newContext();
   try {
     const page = await ctx.newPage();
-    await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+    await gotoAndSettle(page, url);
     return await fn(page);
   } finally {
     await ctx.close();
@@ -132,7 +153,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     const ctx = await browser.newContext();
     try {
       const page = await ctx.newPage();
-      await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+      await gotoAndSettle(page, url);
       baselineNodes = await scanPage(page);
       beforeHtml = injectBase(await page.content(), url);
       emit({ type: 'scan', target: url, nodes: baselineNodes });
@@ -184,6 +205,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
           const ok = await applyFix(page, job.nodes[i].target, fix, `${job.id}-${i}`);
           if (!ok) return { ok: false, reason: 'target not found' };
         }
+        await settle(page);
         for (let i = 0; i < job.nodes.length; i++) {
           const after = await collectFacts(page, job.nodes[i].target);
           const reason = guard(beforeFacts[i], after);
@@ -375,7 +397,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       const mergeCtx = await browser.newContext();
       try {
         const page = await mergeCtx.newPage();
-        await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+        await gotoAndSettle(page, url);
 
         const flatTargets = accepted.flatMap((r) => r.job.nodes.map((n) => n.target));
         const depthArr: number[] = await page.evaluate((targets: string[]) => {
@@ -414,6 +436,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         };
 
         await applyAll(page, ordered);
+        await settle(page);
         await stripMarks(page);
         finalScan = await scanPage(page);
         const counts = countRules(finalScan);
@@ -423,8 +446,9 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
           // ponytail: linear greedy instead of bisect; fine for ≤60 jobs
           const kept: JobResult[] = [];
           for (const candidate of ordered) {
-            await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+            await gotoAndSettle(page, url);
             await applyAll(page, [...kept, candidate]);
+            await settle(page);
             await stripMarks(page);
             const scan = await scanPage(page);
             const c = countRules(scan);
@@ -437,8 +461,9 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
               kept.push(candidate);
             }
           }
-          await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+          await gotoAndSettle(page, url);
           await applyAll(page, kept);
+          await settle(page);
           await stripMarks(page);
           finalScan = await scanPage(page);
         }
