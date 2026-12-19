@@ -3,15 +3,45 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { runUrl } from './run.ts';
+import { runUrl, scanOnly, collectLinks, remainingAtOrAbove, IMPACTS } from './run.ts';
 import { runRepo } from './repo.ts';
-import { fireworksLlm } from './llm.ts';
+import { fireworksLlm, cachedLlm, type Llm } from './llm.ts';
 import { startDashboard } from './server.ts';
-import { DEFAULT_MODEL } from './types.ts';
+import { DEFAULT_MODEL, type Impact, type Metrics } from './types.ts';
 
 const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurrency <n>] [--max-jobs <n>] [--no-open]
-       ramah --repo <path|url> [--pr]
-       ramah replay <run.json>`;
+             [--only <rule,rule>] [--crawl <n>] [--vision] [--cache] [--fail-on <impact>] [--dry-run]
+       ramah --repo <path|url> [--pr] [--fail-on <impact>]
+       ramah replay <run.json>
+  --dry-run          scan and list the jobs a run would create; no LLM calls, no API key
+  --fail-on <impact> exit 3 if violations at or above minor|moderate|serious|critical remain (CI gate)
+  --crawl <n>        also fix up to n-1 same-origin pages linked from the start page
+  --vision           attach an element screenshot to alt-text jobs
+  --cache            reuse identical LLM answers from .ramah/cache (re-runs, CI)`;
+
+
+function parseImpact(v: string | undefined): Impact | undefined {
+  if (v === undefined) return undefined;
+  if (!IMPACTS.includes(v as Impact)) fail(`ramah: --fail-on must be one of ${IMPACTS.join(', ')}\n${USAGE}`, 2);
+  return v as Impact;
+}
+
+function summary(m: Metrics, out: string): string {
+  const after = m.remaining + m.newViolations;
+  return `${m.before} → ${after} violating nodes · fixed ${m.fixed} (${m.toReview} to review) · needs human ${m.remaining} · rejected attempts ${m.rejectedAttempts} · run.json: ${out}`;
+}
+
+function gate(m: Metrics, level: Impact | undefined): void {
+  if (!level) return;
+  const left = remainingAtOrAbove(m, level);
+  if (left > 0) fail(`ramah: ${left} violation(s) at or above "${level}" remain (--fail-on)`, 3);
+  console.log(`gate passed: no violations at or above "${level}"`);
+}
+
+function makeLlm(model: string | undefined, cache: boolean | undefined): Llm {
+  const llm = fireworksLlm({ model: model ?? DEFAULT_MODEL });
+  return cache ? cachedLlm(llm, path.join('.ramah', 'cache')) : llm;
+}
 
 function fail(msg: string, code: number): never {
   console.error(msg);
@@ -69,6 +99,12 @@ async function main(): Promise<void> {
     'no-open'?: boolean;
     repo?: string;
     pr?: boolean;
+    only?: string;
+    crawl?: string;
+    vision?: boolean;
+    cache?: boolean;
+    'fail-on'?: string;
+    'dry-run'?: boolean;
   };
   let positionals: string[];
   try {
@@ -82,6 +118,12 @@ async function main(): Promise<void> {
         'no-open': { type: 'boolean' },
         repo: { type: 'string' },
         pr: { type: 'boolean' },
+        only: { type: 'string' },
+        crawl: { type: 'string' },
+        vision: { type: 'boolean' },
+        cache: { type: 'boolean' },
+        'fail-on': { type: 'string' },
+        'dry-run': { type: 'boolean' },
       },
     });
     values = parsed.values;
@@ -91,6 +133,8 @@ async function main(): Promise<void> {
   }
 
   const [first, second] = positionals;
+  const failOn = parseImpact(values['fail-on']);
+  const only = values.only?.split(',').map((r) => r.trim()).filter(Boolean);
 
   if (first === 'replay') {
     if (!second) fail(`ramah: missing run.json for replay\n${USAGE}`, 2);
@@ -115,7 +159,7 @@ async function main(): Promise<void> {
     const repoName =
       values.repo.replace(/\.git$/, '').split(/[\/:]/).pop()?.replace(/[^a-zA-Z0-9.-]+/g, '-') || 'repo';
     const out = values.out ?? path.join('runs', `${repoName}-${stamp()}.json`);
-    const llm = fireworksLlm({ model: values.model ?? DEFAULT_MODEL });
+    const llm = makeLlm(values.model, values.cache);
     const dash = values['no-open'] ? null : await startDashboard();
     if (dash) {
       openBrowser(dash.url + '/?live=1');
@@ -139,12 +183,9 @@ async function main(): Promise<void> {
     }
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     fs.writeFileSync(out, JSON.stringify(run, null, 2));
-    const m = run.metrics;
-    const after = m.remaining + m.newViolations;
-    console.log(
-      `${m.before} → ${after} violating nodes · fixed ${m.fixed} (${m.toReview} to review) · needs human ${m.remaining} · rejected attempts ${m.rejectedAttempts} · run.json: ${out}`,
-    );
+    console.log(summary(run.metrics, out));
     if (run.prUrl) console.log(`PR: ${run.prUrl}`);
+    if (!dash) gate(run.metrics, failOn);
     if (dash) {
       dash.setRun(run);
       await new Promise(() => {});
@@ -156,49 +197,101 @@ async function main(): Promise<void> {
 
   const concurrency = parsePositiveInt(values.concurrency, '--concurrency');
   const maxJobs = parsePositiveInt(values['max-jobs'], '--max-jobs');
+  const crawl = parsePositiveInt(values.crawl, '--crawl') ?? 1;
+  const target = resolveTarget(first);
+
+  if (values['dry-run']) {
+    const pages = crawl > 1 ? await collectLinks(target, crawl) : [target];
+    let total = 0;
+    for (const p of pages) {
+      let r;
+      try {
+        r = await scanOnly(p, only, maxJobs);
+      } catch (e) {
+        fail(`ramah: could not load ${p}: ${String((e as Error)?.message ?? e).split('\n')[0]}`, 1);
+      }
+      total += r.nodes.length;
+      console.log(`${p}: ${r.nodes.length} violating nodes → ${r.jobs.length} jobs (${r.overLimit.length} over limit, ${r.unsupported.length} unsupported)`);
+      const byRule = new Map<string, { nodes: number; impact: Impact }>();
+      for (const n of r.nodes) {
+        const e = byRule.get(n.ruleId) ?? { nodes: 0, impact: n.impact };
+        e.nodes++;
+        byRule.set(n.ruleId, e);
+      }
+      for (const [rule, e] of [...byRule].sort((a, b) => b[1].nodes - a[1].nodes)) {
+        console.log(`  ${String(e.nodes).padStart(4)}  ${rule} (${e.impact})`);
+      }
+      if (failOn) {
+        const at = r.nodes.filter((n) => IMPACTS.indexOf(n.impact) >= IMPACTS.indexOf(failOn)).length;
+        if (at > 0) process.exitCode = 3;
+      }
+    }
+    if (pages.length > 1) console.log(`total: ${total} violating nodes on ${pages.length} pages`);
+    if (process.exitCode === 3) fail(`ramah: violations at or above "${failOn}" found (--fail-on)`, 3);
+    return;
+  }
 
   if (!process.env.FIREWORKS_API_KEY) {
     fail('set FIREWORKS_API_KEY (see README)', 2);
   }
 
-  const target = resolveTarget(first);
-  const out = values.out ?? defaultOut(target);
-  const llm = fireworksLlm({ model: values.model ?? DEFAULT_MODEL });
+  const llm = makeLlm(values.model, values.cache);
+  const pages = crawl > 1 ? await collectLinks(target, crawl).catch(() => [target]) : [target];
 
   // With --no-open (CI, measure script) there is no dashboard and the CLI exits when the run ends.
+  // ponytail: the dashboard streams the first page only; crawl runs are meant for CI and run.json files
   const dash = values['no-open'] ? null : await startDashboard();
   if (dash) {
     openBrowser(dash.url + '/?live=1');
     console.log(`dashboard: ${dash.url} (Ctrl-C to quit)`);
   }
 
-  let run;
-  try {
-    run = await runUrl({
-      url: target,
-      llm,
-      concurrency,
-      maxJobs,
-      onEvent: dash ? (e) => dash.emit(e) : undefined,
-    });
-  } catch (e) {
-    await dash?.close();
-    const reason = String((e as Error)?.message ?? e).split('\n')[0].trim();
-    fail(`ramah: could not load ${target}: ${reason}`, 1);
+  let firstRun;
+  const totals = { before: 0, after: 0, atOrAbove: 0 };
+  for (const [i, pageUrl] of pages.entries()) {
+    const out = values.out
+      ? pages.length > 1
+        ? values.out.replace(/(\.json)?$/, `-${i + 1}.json`)
+        : values.out
+      : defaultOut(pageUrl);
+    let run;
+    try {
+      run = await runUrl({
+        url: pageUrl,
+        llm,
+        concurrency,
+        maxJobs,
+        only,
+        vision: values.vision,
+        onEvent: dash && i === 0 ? (e) => dash.emit(e) : undefined,
+      });
+    } catch (e) {
+      if (pages.length > 1 && i > 0) {
+        console.error(`ramah: skipped ${pageUrl}: ${String((e as Error)?.message ?? e).split('\n')[0]}`);
+        continue;
+      }
+      await dash?.close();
+      const reason = String((e as Error)?.message ?? e).split('\n')[0].trim();
+      fail(`ramah: could not load ${pageUrl}: ${reason}`, 1);
+    }
+
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    fs.writeFileSync(out, JSON.stringify(run, null, 2));
+    console.log((pages.length > 1 ? `${pageUrl}\n  ` : '') + summary(run.metrics, out));
+    totals.before += run.metrics.before;
+    totals.after += run.metrics.remaining + run.metrics.newViolations;
+    if (failOn) totals.atOrAbove += remainingAtOrAbove(run.metrics, failOn);
+    firstRun ??= run;
   }
-
-  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-  fs.writeFileSync(out, JSON.stringify(run, null, 2));
-
-  const m = run.metrics;
-  const after = m.remaining + m.newViolations;
-  console.log(
-    `${m.before} → ${after} violating nodes · fixed ${m.fixed} (${m.toReview} to review) · needs human ${m.remaining} · rejected attempts ${m.rejectedAttempts} · run.json: ${out}`,
-  );
+  if (pages.length > 1) console.log(`total: ${totals.before} → ${totals.after} violating nodes on ${pages.length} pages`);
 
   if (dash) {
-    dash.setRun(run);
+    if (firstRun) dash.setRun(firstRun);
     await new Promise(() => {});
+  }
+  if (failOn) {
+    if (totals.atOrAbove > 0) fail(`ramah: ${totals.atOrAbove} violation(s) at or above "${failOn}" remain (--fail-on)`, 3);
+    console.log(`gate passed: no violations at or above "${failOn}"`);
   }
 }
 

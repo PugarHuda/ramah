@@ -1,0 +1,110 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { runUrl, sameOriginPages, remainingAtOrAbove, ruleFilter, scanOnly } from '../src/run.ts';
+import { cachedLlm, msgText, type Llm } from '../src/llm.ts';
+import { groupJobs } from '../src/group.ts';
+import type { Metrics, ViolationNode } from '../src/types.ts';
+
+const headUrl = pathToFileURL('test/fixtures/head.html').href;
+
+function proposal(html: string): string {
+  return JSON.stringify({ replacement_html: html, explanation: 'fix', confidence: 'high', needs_human_reason: null });
+}
+
+const altLlm = (opts: { rejectImages?: boolean; calls?: string[] } = {}): Llm => async (messages) => {
+  const user = [...messages].reverse().find((m) => m.role === 'user')!;
+  const hasImage = Array.isArray(user.content);
+  opts.calls?.push(hasImage ? 'image' : 'text');
+  if (hasImage && opts.rejectImages) throw new Error('model does not support images');
+  const html = msgText(user).match(/Element HTML: (.*)/)?.[1] ?? '';
+  return { text: proposal(html.replace('<img ', '<img alt="Tan square" ')), model: 'fake' };
+};
+
+test('sameOriginPages keeps the start page first, dedupes hashes and index.html, drops assets and other origins', () => {
+  const pages = sameOriginPages(
+    'https://a.test/index.html',
+    ['https://a.test/', 'https://a.test/b.html#top', 'https://a.test/b.html', 'https://b.test/', 'https://a.test/logo.png', 'mailto:x@a.test', 'https://a.test/c'],
+    10,
+  );
+  assert.deepEqual(pages, ['https://a.test/', 'https://a.test/b.html', 'https://a.test/c']);
+  assert.equal(sameOriginPages('https://a.test/', ['https://a.test/b', 'https://a.test/c'], 2).length, 2);
+});
+
+test('remainingAtOrAbove counts the final scan at and above a level', () => {
+  const m = {
+    byImpact: { critical: { before: 1, after: 1 }, serious: { before: 3, after: 2 }, moderate: { before: 1, after: 0 }, minor: { before: 4, after: 4 } },
+  } as unknown as Metrics;
+  assert.equal(remainingAtOrAbove(m, 'critical'), 1);
+  assert.equal(remainingAtOrAbove(m, 'serious'), 3);
+  assert.equal(remainingAtOrAbove(m, 'moderate'), 3);
+  assert.equal(remainingAtOrAbove(m, 'minor'), 7);
+});
+
+test('ruleFilter keeps everything without --only', () => {
+  const n = { ruleId: 'label' } as ViolationNode;
+  assert.equal(ruleFilter()(n), true);
+  assert.equal(ruleFilter(['image-alt'])(n), false);
+  assert.equal(ruleFilter(['label', 'image-alt'])(n), true);
+});
+
+test('groupJobs splits identical contrast HTML that sits on different colours', () => {
+  const base = { ruleId: 'color-contrast', impact: 'serious', description: '', helpUrl: '', html: '<p class="m">x</p>', failureSummary: '' } as const;
+  const nodes: ViolationNode[] = [
+    { ...base, target: '#a', data: { fgColor: '#999999', bgColor: '#ffffff', expectedContrastRatio: '4.5:1' } },
+    { ...base, target: '#b', data: { fgColor: '#999999', bgColor: '#ffffff', expectedContrastRatio: '4.5:1' } },
+    { ...base, target: '#c', data: { fgColor: '#999999', bgColor: '#eeeeee', expectedContrastRatio: '4.5:1' } },
+  ];
+  const { jobs } = groupJobs(nodes);
+  assert.deepEqual(jobs.map((j) => j.nodes.length).sort(), [1, 2]);
+});
+
+test('cachedLlm returns the stored answer and marks the receipt as cached', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-cache-'));
+  let calls = 0;
+  const llm = cachedLlm(async () => ({ text: `answer ${++calls}`, model: 'm1' }), dir);
+  const msgs = [{ role: 'user' as const, content: 'hi' }];
+  assert.deepEqual(await llm(msgs), { text: 'answer 1', model: 'm1' });
+  assert.deepEqual(await llm(msgs), { text: 'answer 1', model: 'm1 (cached)' });
+  assert.deepEqual(await llm([{ role: 'user', content: 'other' }]), { text: 'answer 2', model: 'm1' });
+  assert.equal(calls, 2);
+});
+
+test('scanOnly lists violations without calling a model; --only narrows them', async () => {
+  const all = await scanOnly(headUrl);
+  const rules = new Set(all.nodes.map((n) => n.ruleId));
+  for (const r of ['document-title', 'meta-viewport', 'image-alt']) assert.ok(rules.has(r), `missing ${r}`);
+  const only = await scanOnly(headUrl, ['image-alt']);
+  assert.deepEqual([...new Set(only.nodes.map((n) => n.ruleId))], ['image-alt']);
+});
+
+test('runUrl fixes document-title and meta-viewport deterministically and vision attaches a screenshot', async () => {
+  const calls: string[] = [];
+  const run = await runUrl({ url: headUrl, llm: altLlm({ calls }), vision: true, concurrency: 2 });
+  const byRule = new Map(run.jobs.map((j) => [j.job.ruleId, j]));
+  const title = byRule.get('document-title')!;
+  assert.equal(title.status, 'review');
+  assert.equal(title.accepted?.model, 'deterministic');
+  assert.deepEqual(title.accepted?.fix, { kind: 'title', text: 'Harbour Café' });
+  const vp = byRule.get('meta-viewport')!;
+  assert.equal(vp.status, 'fixed');
+  assert.equal(vp.accepted?.model, 'deterministic');
+  const img = byRule.get('image-alt')!;
+  assert.equal(img.status, 'review');
+  assert.equal(img.accepted?.model, 'fake +vision');
+  assert.deepEqual(calls, ['image']);
+  assert.equal(run.metrics.remaining + run.metrics.newViolations, 0);
+  assert.match(run.afterHtml, /<title>Harbour Café<\/title>/);
+});
+
+test('vision falls back to text when the model rejects images', async () => {
+  const calls: string[] = [];
+  const run = await runUrl({ url: headUrl, llm: altLlm({ rejectImages: true, calls }), vision: true, only: ['image-alt'] });
+  assert.deepEqual(calls, ['image', 'text']);
+  const img = run.jobs.find((j) => j.job.ruleId === 'image-alt')!;
+  assert.equal(img.accepted?.model, 'fake');
+  assert.equal(run.metrics.before, 1, '--only limits the metrics to image-alt');
+});

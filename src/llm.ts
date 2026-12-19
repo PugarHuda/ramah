@@ -1,7 +1,16 @@
 import OpenAI from 'openai';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { DEFAULT_MODEL, type FixProposal, type Job, type RepoEdit } from './types.ts';
 
-export type Msg = { role: 'system' | 'user' | 'assistant'; content: string };
+export type ContentPart = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } };
+export type Msg = { role: 'system' | 'user' | 'assistant'; content: string | ContentPart[] };
+/** Text of a message, ignoring attached images. */
+export function msgText(m: Msg | undefined): string {
+  if (!m) return '';
+  return typeof m.content === 'string' ? m.content : m.content.map((p) => (p.type === 'text' ? p.text : '')).join('\n');
+}
 export type Llm = (messages: Msg[]) => Promise<{ text: string; model: string }>;
 
 export class ProposalError extends Error {}
@@ -19,11 +28,30 @@ export function fireworksLlm(opts: { model?: string; apiKey?: string } = {}): Ll
   return async (messages) => {
     const res = await client.chat.completions.create({
       model,
-      messages,
+      messages: messages as any,
       temperature: 0.2,
       max_tokens: 1500,
     });
     return { text: res.choices[0]?.message?.content ?? '', model: res.model };
+  };
+}
+
+/**
+ * Disk cache keyed by the exact messages. Re-runs (CI, measure) skip identical LLM calls;
+ * the receipt keeps the original model with a "(cached)" suffix so it is never mistaken for a fresh call.
+ */
+export function cachedLlm(llm: Llm, dir: string): Llm {
+  fs.mkdirSync(dir, { recursive: true });
+  return async (messages) => {
+    const key = createHash('sha256').update(JSON.stringify(messages)).digest('hex');
+    const file = path.join(dir, `${key}.json`);
+    try {
+      const hit = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (typeof hit.text === 'string') return { text: hit.text, model: `${hit.model} (cached)` };
+    } catch {}
+    const res = await llm(messages);
+    fs.writeFileSync(file, JSON.stringify(res));
+    return res;
   };
 }
 
@@ -57,7 +85,7 @@ function jobBlock(job: Job, context: string, feedback: string[]): string {
   ].join('\n');
 }
 
-export function buildFixMessages(job: Job, context: string, feedback: string[]): Msg[] {
+export function buildFixMessages(job: Job, context: string, feedback: string[], image?: string): Msg[] {
   const system = [
     'You are an accessibility engineer fixing one axe-core violation on a web page.',
     'Respond with a JSON object with exactly these fields:',
@@ -70,9 +98,25 @@ export function buildFixMessages(job: Job, context: string, feedback: string[]):
       'For image-alt, write concise alt text from the filename, captions, and nearby text. If the image is purely decorative and its purpose is clear from context, alt="" may be correct; otherwise describe what it conveys.',
     );
   }
+  const text = jobBlock(job, context, feedback);
+  if (image) {
+    system.push(
+      'A screenshot of the element is attached. Use what you see in it to write the text alternative; only ask for a human if the image is still ambiguous.',
+    );
+    return [
+      { role: 'system', content: system.join('\n') },
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text },
+          { type: 'image_url', image_url: { url: image } },
+        ],
+      },
+    ];
+  }
   return [
     { role: 'system', content: system.join('\n') },
-    { role: 'user', content: jobBlock(job, context, feedback) },
+    { role: 'user', content: text },
   ];
 }
 

@@ -10,7 +10,7 @@ export interface ViolationNode {
 export interface Job { id: string; ruleId: string; nodes: ViolationNode[] } // nodes share ruleId+html
 export interface FixProposal { replacement_html: string; explanation: string; confidence: 'high' | 'low'; needs_human_reason: string | null }
 export interface RepoEdit { file: string; search: string; replace: string; explanation: string; confidence: 'high' | 'low'; needs_human_reason: string | null }
-export type AppliedFix = { kind: 'html'; html: string } | { kind: 'style'; color: string };
+export type AppliedFix = { kind: 'html'; html: string } | { kind: 'style'; color: string } | { kind: 'title'; text: string };
 export interface Attempt { n: number; model: string; ms: number; fix?: AppliedFix; edit?: RepoEdit; explanation?: string; rejected?: string }
 export type JobStatus = 'fixed' | 'review' | 'needs_human';
 export interface JobResult { job: Job; status: JobStatus; attempts: Attempt[]; accepted?: Attempt; reviewLabel?: string; reason?: string }

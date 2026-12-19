@@ -15,6 +15,17 @@ export async function applyFix(page: Page, target: string, fix: AppliedFix, fixI
         : document.querySelector(target);
       if (!el) return false;
 
+      if (fix.kind === 'title') {
+        let t = document.querySelector('head > title');
+        if (!t) {
+          t = document.createElement('title');
+          document.head.appendChild(t);
+        }
+        t.textContent = fix.text;
+        t.setAttribute('data-ramah-fix', fixId);
+        return true;
+      }
+
       if (fix.kind === 'style') {
         // important so the preview matches the real fix even when the stylesheet uses !important
         (el as HTMLElement).style.setProperty('color', fix.color, 'important');

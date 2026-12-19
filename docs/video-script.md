@@ -29,9 +29,11 @@ Record with your own voice. Screen-record the dashboard; your face isn't needed.
 4. The final number: "**31** down to **1**. **14** colour-contrast fixes are marked for human review because they change brand colours, and **1** link needs a person because the model asked for confirmation about the image. Ramah says so instead of faking it."
 5. Before/After toggle.
 6. Repo mode (after you have opened the real PR): `npm start -- --repo PugarHuda/ramah-demo-site --pr`, then show the PR on GitHub with its before/after table.
+7. (optional, 20 s) Vision: replay `runs/massively-vision.json` and point at a `+vision` receipt: "Here the model looked at a screenshot of the photo before writing the alt text. For the one where it only saw a blurred placeholder, it refused to guess."
+8. (optional, 15 s) CI: show `--dry-run --crawl 4` (no API key, 92 nodes on 3 pages) and the `action.yml` snippet in the README: "Agencies can put this in a client's pipeline with `--fail-on serious`."
 
 **2:20–2:45 · Close**
-> "My favorite feature about Fireworks Nexus is {say it in your own words — one real example from the build}. In the measured runs, Auto sent most fixes to a fast open model and a few to other models, and every row shows the receipt. The measured results on **6** pages are in the README, and judges can replay this exact run without an API key."
+> "My favorite feature about Fireworks Nexus is {say it in your own words — one real example from the build; e.g. that the same Auto endpoint took screenshots when I turned on vision, and every row still shows which model answered}. In the measured runs, Auto sent most fixes to a fast open model and a few to other models, and every row shows the receipt. The measured results on **6** pages are in the README, and judges can replay this exact run without an API key."
 
 A real routing example from `runs/*.json`: 61 accepted fixes were served by `deepseek-v4p1-flash-1214-ultrafast`, 1 by `deepseek-v4p1-flash-1214`, 3 by `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
 
@@ -40,7 +42,7 @@ A real routing example from `runs/*.json`: 61 accepted fixes were served by `dee
 1. Nexus **Analytics → Usage**: redact your email and API keys.
 2. Nexus **Savings** (https://nexus.fireworks.ai/savings): redact the same.
 
-Take them after the build is done, so the usage covers the whole project. The usage numbers are already filled in `README.md` (How Nexus is used §1): Savings $0.67 vs an estimated $21 on Claude Opus 5.5 (96.9% saved), 96% cache hit rate, 69.89M tokens over 14 days.
+Take them after the build is done, so the usage covers the whole project. The usage numbers in `README.md` (How Nexus is used §1) match the uploaded screenshots (19 Dec, 15:10 UTC): Savings last 7 days $1 vs an estimated $30 on Claude Opus 5.5 ($29 saved, 96.3%), 94% cache hit rate; 78.68M tokens over 14 days.
 
 ## 4. Checklist before submitting (target 08:00 WIB 21 Dec, hard deadline 11:59 WIB)
 

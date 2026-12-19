@@ -5,6 +5,7 @@ import { nearestPassingColor, parseRatio } from './contrast.ts';
 import { buildFixMessages, parseProposal, type Llm } from './llm.ts';
 import { applyFix, collectFacts, nodeContext, stripMarks } from './apply.ts';
 import { guard, scriptCheck, type Facts } from './guard.ts';
+import { viewportFix, titleText, VISION_RULES } from './deterministic.ts';
 import {
   REVIEW_RULES,
   type AppliedFix,
@@ -24,7 +25,74 @@ export interface RunOptions {
   concurrency?: number; // default 5
   maxJobs?: number; // default 60
   maxRetries?: number; // default 2
+  only?: string[]; // limit fixing and metrics to these rule ids
+  vision?: boolean; // attach an element screenshot to alt-text jobs
   onEvent?: (e: RunEvent) => void;
+}
+
+export const IMPACTS: Impact[] = ['minor', 'moderate', 'serious', 'critical'];
+
+/** Violations left at or above `level` after a run (final scan, so newly introduced ones count too). */
+export function remainingAtOrAbove(m: Metrics, level: Impact): number {
+  return IMPACTS.slice(IMPACTS.indexOf(level)).reduce((sum, i) => sum + (m.byImpact[i]?.after ?? 0), 0);
+}
+
+export function ruleFilter(only?: string[]): (n: ViolationNode) => boolean {
+  if (!only?.length) return () => true;
+  const set = new Set(only);
+  return (n) => set.has(n.ruleId);
+}
+
+/** Scan without fixing (no LLM, no API key): baseline nodes and the jobs a real run would create. */
+export async function scanOnly(url: string, only?: string[], maxJobs = 60) {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await gotoAndSettle(page, url);
+    const nodes = (await scanPage(page)).filter(ruleFilter(only));
+    return { nodes, ...groupJobs(nodes, maxJobs) };
+  } finally {
+    await browser.close();
+  }
+}
+
+/** Same-origin pages linked from `url` (including `url`), up to `max`. */
+export async function collectLinks(url: string, max: number): Promise<string[]> {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await gotoAndSettle(page, url);
+    const hrefs: string[] = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('a[href]')).map((a) => (a as HTMLAnchorElement).href),
+    );
+    return sameOriginPages(url, hrefs, max);
+  } finally {
+    await browser.close();
+  }
+}
+
+export function sameOriginPages(start: string, hrefs: string[], max: number): string[] {
+  const base = new URL(start);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const h of [start, ...hrefs]) {
+    let u: URL;
+    try {
+      u = new URL(h, start);
+    } catch {
+      continue;
+    }
+    if (u.origin !== base.origin || !/^(https?|file):$/.test(u.protocol)) continue;
+    if (/\.(png|jpe?g|gif|svg|webp|pdf|zip|css|js|xml|ico|mp4|mp3)$/i.test(u.pathname)) continue;
+    u.hash = '';
+    u.pathname = u.pathname.replace(/\/index\.html?$/i, '/');
+    const k = u.href;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(k);
+    if (out.length >= max) break;
+  }
+  return out;
 }
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends any ? Omit<T, K> : never;
@@ -134,8 +202,11 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     concurrency = 5,
     maxJobs = 60,
     maxRetries = 2,
+    only,
+    vision = false,
     onEvent,
   } = opts;
+  const keep = ruleFilter(only);
   const startedAt = new Date().toISOString();
   const t0 = Date.now();
   const events: RunEvent[] = [];
@@ -152,14 +223,22 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     let beforeHtml = '';
     let jobs: Job[] = [];
     let immediate: JobResult[] = [];
+    let allBaseline: ViolationNode[] = [];
     const factsBefore = new Map<string, Facts[]>();
     const contexts = new Map<string, string>();
+    const images = new Map<string, string>();
+    let pageTitle = '';
 
     const ctx = await browser.newContext();
     try {
       const page = await ctx.newPage();
       await gotoAndSettle(page, url);
-      baselineNodes = await scanPage(page);
+      allBaseline = await scanPage(page);
+      baselineNodes = allBaseline.filter(keep);
+      pageTitle = titleText(
+        await page.evaluate(() => document.querySelector('h1')?.textContent ?? ''),
+        url,
+      );
       beforeHtml = injectBase(await page.content(), url);
       emit({ type: 'scan', target: url, nodes: baselineNodes });
 
@@ -193,12 +272,23 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         for (const n of job.nodes) list.push(await collectFacts(page, n.target));
         factsBefore.set(job.id, list);
         contexts.set(job.id, await nodeContext(page, job.nodes[0].target));
+        if (vision && (VISION_RULES.includes(job.ruleId) || /<img\b/i.test(job.nodes[0].html))) {
+          const png = await page
+            .locator(job.nodes[0].target)
+            .first()
+            .screenshot({ timeout: 3000 })
+            .catch(() => null);
+          // ponytail: skip huge crops (hero images); the text-only prompt still runs
+          if (png && png.length < 1_500_000) images.set(job.id, `data:image/png;base64,${png.toString('base64')}`);
+        }
       }
     } finally {
       await ctx.close();
     }
 
-    const baselineCounts = countRules(baselineNodes);
+    // Counts cover every rule (not just --only) so a fix that breaks another rule is still rejected.
+    const baselineCounts = countRules(allBaseline);
+    let visionOk = vision;
 
     const verify = async (
       job: Job,
@@ -254,6 +344,36 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         return result;
       };
 
+      const deterministic = async (fix: AppliedFix, explanation: string, reviewLabel?: string) => {
+        const start = Date.now();
+        const v = await tryVerify(job, fix, beforeFacts);
+        const attempt: Attempt = { n: 1, model: 'deterministic', ms: Date.now() - start, fix, explanation };
+        if (!v.ok) attempt.rejected = v.reason;
+        attempts.push(attempt);
+        emit({ type: 'attempt', jobId: job.id, attempt });
+        if (!v.ok) return null;
+        const r: JobResult = { job, status: reviewLabel ? 'review' : 'fixed', attempts, accepted: attempt };
+        if (reviewLabel) r.reviewLabel = reviewLabel;
+        return finish(r);
+      };
+
+      if (job.ruleId === 'meta-viewport') {
+        const html = viewportFix(job.nodes[0].html);
+        if (html) {
+          const r = await deterministic({ kind: 'html', html }, 'allow zoom: removed user-scalable=no / low maximum-scale');
+          if (r) return r;
+        }
+      }
+
+      if (job.ruleId === 'document-title') {
+        const r = await deterministic(
+          { kind: 'title', text: pageTitle },
+          `set <title> to "${pageTitle}"`,
+          'title chosen from the page heading: review',
+        );
+        if (r) return r;
+      }
+
       if (job.ruleId === 'color-contrast') {
         const d = job.nodes[0].data;
         if (!d?.fgColor || !d?.bgColor || !d?.expectedContrastRatio) {
@@ -302,10 +422,19 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         const start = Date.now();
         let text = '';
         let model = 'unknown';
+        const image = visionOk ? images.get(job.id) : undefined;
         try {
-          const res = await llm(buildFixMessages(job, ctxText, feedback));
+          let res;
+          try {
+            res = await llm(buildFixMessages(job, ctxText, feedback, image));
+          } catch (e) {
+            if (!image) throw e;
+            // The routed model may not accept images; fall back to text for the rest of the run.
+            visionOk = false;
+            res = await llm(buildFixMessages(job, ctxText, feedback));
+          }
           text = res.text;
-          model = res.model || 'unknown';
+          model = (res.model || 'unknown') + (image && visionOk ? ' +vision' : '');
         } catch (e) {
           const attempt: Attempt = {
             n,
@@ -490,7 +619,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       }
     }
 
-    const metrics = computeMetrics(baselineNodes, finalScan, results, Date.now() - t0);
+    const metrics = computeMetrics(baselineNodes, finalScan.filter(keep), results, Date.now() - t0);
     emit({ type: 'final', metrics });
 
     return {

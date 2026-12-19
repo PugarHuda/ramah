@@ -88,3 +88,23 @@ test('cli on a clean page exits 0 and writes a zero-metrics run.json', async () 
   assert.equal(run.jobs.length, 0);
   assert.match(r.stdout, /0 → 0 violating nodes/);
 });
+
+test('cli --dry-run needs no API key and lists rules', async () => {
+  const r = await runCli(['test/fixtures/head.html', '--dry-run'], { FIREWORKS_API_KEY: '' });
+  assert.equal(r.code, 0, r.stderr);
+  assert.match(r.stdout, /violating nodes → \d+ jobs/);
+  assert.match(r.stdout, /document-title/);
+});
+
+test('cli --dry-run --fail-on exits 3 when violations at that level exist', async () => {
+  const r = await runCli(['test/fixtures/head.html', '--dry-run', '--fail-on', 'moderate'], { FIREWORKS_API_KEY: '' });
+  assert.equal(r.code, 3);
+  assert.match(r.stderr, /--fail-on/);
+  const ok = await runCli(['test/fixtures/head.html', '--dry-run', '--only', 'meta-viewport', '--fail-on', 'critical'], { FIREWORKS_API_KEY: '' });
+  assert.equal(ok.code, 0, ok.stderr);
+});
+
+test('cli rejects an unknown --fail-on level with code 2', async () => {
+  const r = await runCli(['test/fixtures/head.html', '--dry-run', '--fail-on', 'high']);
+  assert.equal(r.code, 2);
+});

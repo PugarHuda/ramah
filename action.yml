@@ -1,0 +1,54 @@
+name: Ramah accessibility gate
+description: Scan a page with axe-core, fix WCAG violations with Fireworks Nexus agents, verify every fix, and fail the job if violations remain.
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  url:
+    description: Page to check (URL or path to an HTML file in the workspace).
+    required: true
+  fail-on:
+    description: Fail if violations at or above this impact remain (minor, moderate, serious, critical).
+    default: serious
+  crawl:
+    description: Also check up to N-1 same-origin pages linked from the start page.
+    default: '1'
+  dry-run:
+    description: Only scan (no fixes, no API key needed).
+    default: 'false'
+  args:
+    description: Extra CLI flags, for example "--only image-alt,label --vision".
+    default: ''
+  fireworks-api-key:
+    description: Fireworks API key (not needed with dry-run).
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 'lts/*'
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci --no-audit --no-fund
+        npx playwright install --with-deps chromium
+    - shell: bash
+      env:
+        FIREWORKS_API_KEY: ${{ inputs.fireworks-api-key }}
+        INPUT_URL: ${{ inputs.url }}
+      run: |
+        set -o pipefail
+        target="$INPUT_URL"
+        if [ -e "$target" ]; then target="$(realpath "$target")"; fi
+        flags=(--no-open --fail-on "${{ inputs.fail-on }}" --crawl "${{ inputs.crawl }}" --cache)
+        if [ "${{ inputs.dry-run }}" = "true" ]; then flags+=(--dry-run); fi
+        cd "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        node --import tsx src/cli.ts "$target" "${flags[@]}" ${{ inputs.args }} | tee -a "$GITHUB_STEP_SUMMARY"
+    - if: always() && inputs.dry-run != 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ramah-runs
+        path: ${{ github.action_path }}/runs/*.json
+        if-no-files-found: ignore

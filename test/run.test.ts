@@ -2,13 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { runUrl, computeMetrics, pool } from '../src/run.ts';
-import type { Llm, Msg } from '../src/llm.ts';
+import { type Llm, type Msg, msgText } from '../src/llm.ts';
 import type { JobResult, ViolationNode } from '../src/types.ts';
 
 const fixtureUrl = pathToFileURL('test/fixtures/broken.html').href;
 
 function lastUser(messages: Msg[]): string {
-  return [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
+  return msgText([...messages].reverse().find((m) => m.role === 'user'));
 }
 
 function proposal(o: Record<string, unknown>): string {

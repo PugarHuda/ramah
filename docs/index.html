@@ -68,6 +68,8 @@
   #preview { display: flex; flex-direction: column; min-height: 0; }
   .tabs { display: flex; gap: 4px; padding: 8px 12px 0; border-bottom: 1px solid var(--line); background: var(--panel); }
   .tabs button { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: 0; padding: 7px 14px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 14px; }
+  :focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   .tabs button.active { color: var(--text); background: var(--panel-2); border-color: var(--line); }
   .pane { flex: 1; min-height: 0; display: none; background: #fff; }
   .pane.active { display: block; }
@@ -104,14 +106,14 @@
 <main>
   <section id="jobs"><div class="empty" id="jobs-empty">Waiting for scan…</div></section>
   <section id="preview">
-    <nav class="tabs">
-      <button data-tab="before">Before</button>
-      <button data-tab="after" class="active">After</button>
-      <button data-tab="diff">Diff</button>
-    </nav>
-    <div class="pane" id="pane-before"><iframe id="frame-before" sandbox="" title="Before"></iframe></div>
-    <div class="pane active" id="pane-after"><iframe id="frame-after" sandbox="" title="After"></iframe></div>
-    <div class="pane" id="pane-diff"><pre id="diff"></pre></div>
+    <div class="tabs" role="tablist" aria-label="Page preview">
+      <button data-tab="before" role="tab" id="tab-before" aria-controls="pane-before" aria-selected="false" tabindex="-1">Before</button>
+      <button data-tab="after" role="tab" id="tab-after" aria-controls="pane-after" aria-selected="true" class="active">After</button>
+      <button data-tab="diff" role="tab" id="tab-diff" aria-controls="pane-diff" aria-selected="false" tabindex="-1">Diff</button>
+    </div>
+    <div class="pane" id="pane-before" role="tabpanel" aria-labelledby="tab-before"><iframe id="frame-before" sandbox="" title="Page before fixes"></iframe></div>
+    <div class="pane active" id="pane-after" role="tabpanel" aria-labelledby="tab-after"><iframe id="frame-after" sandbox="" title="Page after fixes"></iframe></div>
+    <div class="pane" id="pane-diff" role="tabpanel" aria-labelledby="tab-diff"><pre id="diff" tabindex="0" aria-label="Source diff"></pre></div>
   </section>
 </main>
 <script>
@@ -194,14 +196,14 @@
         '</div>';
     }).join('');
     return '<div class="job" data-status="' + esc(st.status) + '" data-rule="' + esc(st.ruleId) + '" data-job="' + esc(st.id) + '">' +
-      '<div class="row">' +
+      '<div class="row" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-' + esc(st.id) + '">' +
         '<span class="rule">' + esc(st.ruleId || st.id) + '</span>' +
         '<span class="target">' + esc(st.target) + '</span>' +
         '<span class="status">' + statusHtml(st) + rejHtml + '</span>' +
         '<span class="model" title="' + esc(st.model) + '">' + esc(st.model) + '</span>' +
         '<span class="ms">' + (st.ms ? (st.ms / 1000).toFixed(1) + 's' : '') + '</span>' +
       '</div>' +
-      '<div class="detail">' +
+      '<div class="detail" id="detail-' + esc(st.id) + '">' +
         (st.status === 'needs_human' && st.reason ? '<div class="explain"><b>Needs human:</b> ' + esc(st.reason) + '</div>' : '') +
         (attemptsHtml || '<span class="empty">no attempts yet</span>') + '</div>' +
     '</div>';
@@ -217,7 +219,10 @@
     const openIds = new Set([...box.querySelectorAll('.job.open')].map((el) => el.getAttribute('data-job')));
     box.innerHTML = list.map(renderJob).join('') || '<div class="empty">No violations found.</div>';
     for (const el of box.querySelectorAll('.job')) {
-      if (openIds.has(el.getAttribute('data-job'))) el.classList.add('open');
+      if (openIds.has(el.getAttribute('data-job'))) {
+        el.classList.add('open');
+        el.querySelector('.row').setAttribute('aria-expanded', 'true');
+      }
     }
   }
 
@@ -291,9 +296,21 @@
   }
 
   // tabs
-  document.querySelectorAll('.tabs button').forEach((btn) => {
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  tabs.forEach((btn, i) => {
+    btn.addEventListener('keydown', (e) => {
+      // WAI-ARIA tabs pattern: arrow keys move between tabs
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      next.click();
+    });
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b === btn));
+      tabs.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+        b.tabIndex = b === btn ? 0 : -1;
+      });
       const tab = btn.getAttribute('data-tab');
       for (const id of ['before', 'after', 'diff']) {
         $('pane-' + id).classList.toggle('active', id === tab);
@@ -301,9 +318,19 @@
     });
   });
   // expand rows
+  const toggleRow = (row) => {
+    const open = row.parentElement.classList.toggle('open');
+    row.setAttribute('aria-expanded', String(open));
+  };
   $('jobs').addEventListener('click', (e) => {
     const row = e.target.closest('.job .row');
-    if (row) row.parentElement.classList.toggle('open');
+    if (row) toggleRow(row);
+  });
+  $('jobs').addEventListener('keydown', (e) => {
+    const row = e.target.closest('.job .row');
+    if (!row || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    toggleRow(row);
   });
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

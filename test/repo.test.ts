@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { applyEdit, listHtml, prepareRepo, prBody, runRepo, serveStatic } from '../src/repo.ts';
 import { contrastRatio } from '../src/contrast.ts';
-import type { Llm, Msg } from '../src/llm.ts';
+import { type Llm, type Msg, msgText } from '../src/llm.ts';
 import type { RunJson } from '../src/types.ts';
 
 const fixtureSite = path.resolve('test/fixtures/site');
@@ -29,7 +29,7 @@ function makeRepo(): string {
 }
 
 function lastUser(messages: Msg[]): string {
-  return [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
+  return msgText([...messages].reverse().find((m) => m.role === 'user'));
 }
 
 function openingTag(html: string): string {

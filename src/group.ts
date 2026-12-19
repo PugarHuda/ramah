@@ -13,7 +13,9 @@ export function groupJobs(
       unsupported.push(n);
       continue;
     }
-    const key = `${n.ruleId}\u0000${n.html}`;
+    // Contrast nodes with identical HTML can sit on different backgrounds; each colour pair is its own job.
+    const colors = n.ruleId === 'color-contrast' && n.data ? `\u0000${n.data.fgColor}|${n.data.bgColor}|${n.data.expectedContrastRatio}` : '';
+    const key = `${n.ruleId}\u0000${n.html}${colors}`;
     const list = groups.get(key);
     if (list) list.push(n);
     else groups.set(key, [n]);

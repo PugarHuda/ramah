@@ -7,6 +7,7 @@ import {
   buildFixMessages,
   buildRepoMessages,
   fireworksLlm,
+  msgText,
 } from '../src/llm.ts';
 import type { Job } from '../src/types.ts';
 
@@ -116,19 +117,19 @@ test('buildFixMessages includes "Rule: image-alt" and the feedback lines', () =>
   const msgs = buildFixMessages(job, '<main><img src="bread.jpg" class="hero"></main>', ['aria-hidden on content', 'target not found']);
   const user = msgs.filter((m) => m.role === 'user').pop();
   assert.ok(user);
-  assert.ok(user.content.includes('Rule: image-alt'));
-  assert.ok(user.content.includes('Previous attempts were rejected because:'));
-  assert.ok(user.content.includes('aria-hidden on content'));
-  assert.ok(user.content.includes('target not found'));
-  assert.ok(user.content.includes(job.nodes[0].html));
-  assert.ok(user.content.includes(job.nodes[0].failureSummary));
-  assert.ok(user.content.includes('<main>'));
+  assert.ok(msgText(user).includes('Rule: image-alt'));
+  assert.ok(msgText(user).includes('Previous attempts were rejected because:'));
+  assert.ok(msgText(user).includes('aria-hidden on content'));
+  assert.ok(msgText(user).includes('target not found'));
+  assert.ok(msgText(user).includes(job.nodes[0].html));
+  assert.ok(msgText(user).includes(job.nodes[0].failureSummary));
+  assert.ok(msgText(user).includes('<main>'));
   const system = msgs.find((m) => m.role === 'system');
   assert.ok(system);
-  assert.ok(/JSON/i.test(system.content));
-  assert.ok(/aria-hidden/.test(system.content));
-  assert.ok(/script/i.test(system.content));
-  assert.ok(/needs_human_reason/.test(system.content));
+  assert.ok(/JSON/i.test(msgText(system)));
+  assert.ok(/aria-hidden/.test(msgText(system)));
+  assert.ok(/script/i.test(msgText(system)));
+  assert.ok(/needs_human_reason/.test(msgText(system)));
 });
 
 test('buildRepoMessages includes the file and an optional hint', () => {
@@ -141,10 +142,10 @@ test('buildRepoMessages includes the file and an optional hint', () => {
   );
   const user = msgs.filter((m) => m.role === 'user').pop();
   assert.ok(user);
-  assert.ok(user.content.includes('Rule: image-alt'));
-  assert.ok(user.content.includes('index.html'));
-  assert.ok(user.content.includes('<img src="bread.jpg" class="hero">'));
-  assert.ok(user.content.includes('add style="color:#767676" to this element'));
+  assert.ok(msgText(user).includes('Rule: image-alt'));
+  assert.ok(msgText(user).includes('index.html'));
+  assert.ok(msgText(user).includes('<img src="bread.jpg" class="hero">'));
+  assert.ok(msgText(user).includes('add style="color:#767676" to this element'));
 });
 
 test('fireworksLlm smoke', { skip: !process.env.FIREWORKS_API_KEY }, async () => {
