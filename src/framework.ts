@@ -348,8 +348,18 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
               await new Promise((r) => setTimeout(r, reloadMs));
               const after = await scanFresh(pageUrl).catch((e) => ({ nodes: null as ViolationNode[] | null, html: '', err: (e as Error).message }));
               // a contrast "fix" must make axe pass the node, not merely stop failing it
-              const undecidedNow = job.ruleId === 'color-contrast' && after.nodes ? await undecided(pageUrl).catch(() => new Set<string>()) : new Set<string>();
+              // fail closed: if the decidability check itself fails, the edit is not accepted
+              let undecidedNow = new Set<string>();
+              let undecidedError = '';
+              if (job.ruleId === 'color-contrast' && after.nodes) {
+                try {
+                  undecidedNow = await undecided(pageUrl);
+                } catch (e) {
+                  undecidedError = (e as Error).message;
+                }
+              }
               if (!after.nodes) attempt.rejected = `page failed after the edit: ${(after as any).err}`;
+              else if (undecidedError) attempt.rejected = `could not verify contrast decidability: ${undecidedError}`;
               else {
                 const before = count(current);
                 const now = count(after.nodes);
