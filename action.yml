@@ -37,15 +37,22 @@ runs:
       env:
         FIREWORKS_API_KEY: ${{ inputs.fireworks-api-key }}
         INPUT_URL: ${{ inputs.url }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_CRAWL: ${{ inputs.crawl }}
+        INPUT_DRY_RUN: ${{ inputs.dry-run }}
+        INPUT_ARGS: ${{ inputs.args }}
+        ACTION_PATH: ${{ github.action_path }}
       run: |
-        set -o pipefail
+        set -euo pipefail
+        case "$INPUT_FAIL_ON" in minor|moderate|serious|critical) ;; *) echo "fail-on must be minor|moderate|serious|critical" >&2; exit 2 ;; esac
+        [[ "$INPUT_CRAWL" =~ ^[0-9]+$ ]] || { echo "crawl must be a number" >&2; exit 2; }
         target="$INPUT_URL"
         if [ -e "$target" ]; then target="$(realpath "$target")"; fi
-        flags=(--no-open --fail-on "${{ inputs.fail-on }}" --crawl "${{ inputs.crawl }}" --cache)
-        if [ "${{ inputs.dry-run }}" = "true" ]; then flags+=(--dry-run); fi
-        cd "${{ github.action_path }}"
-        # shellcheck disable=SC2086
-        node --import tsx src/cli.ts "$target" "${flags[@]}" ${{ inputs.args }} | tee -a "$GITHUB_STEP_SUMMARY"
+        flags=(--no-open --fail-on "$INPUT_FAIL_ON" --crawl "$INPUT_CRAWL" --cache)
+        if [ "$INPUT_DRY_RUN" = "true" ]; then flags+=(--dry-run); fi
+        read -ra extra <<< "$INPUT_ARGS"
+        cd "$ACTION_PATH"
+        node --import tsx src/cli.ts "$target" "${flags[@]}" "${extra[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
     - if: always() && inputs.dry-run != 'true'
       uses: actions/upload-artifact@v4
       with:

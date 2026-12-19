@@ -32,6 +32,11 @@ test('sameOriginPages keeps the start page first, dedupes hashes and index.html,
   );
   assert.deepEqual(pages, ['https://a.test/', 'https://a.test/b.html', 'https://a.test/c']);
   assert.equal(sameOriginPages('https://a.test/', ['https://a.test/b', 'https://a.test/c'], 2).length, 2);
+  // file: URLs all share origin "null": only HTML files in the start folder are followed
+  assert.deepEqual(
+    sameOriginPages('file:///site/index.html', ['file:///site/about.html', 'file:///etc/passwd', 'file:///other/x.html', 'file:///site/notes.txt', 'https://a.test/'], 10),
+    ['file:///site/', 'file:///site/about.html'],
+  );
 });
 
 test('remainingAtOrAbove counts the final scan at and above a level', () => {

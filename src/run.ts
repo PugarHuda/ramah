@@ -82,7 +82,12 @@ export function sameOriginPages(start: string, hrefs: string[], max: number): st
     } catch {
       continue;
     }
-    if (u.origin !== base.origin || !/^(https?|file):$/.test(u.protocol)) continue;
+    if (u.protocol !== base.protocol || !/^(https?|file):$/.test(u.protocol)) continue;
+    if (u.protocol === 'file:') {
+      // file: origins are all "null"; stay inside the start file's folder and only follow HTML files.
+      const dir = base.pathname.slice(0, base.pathname.lastIndexOf('/') + 1);
+      if (!u.pathname.startsWith(dir) || u.pathname.includes('/../') || !/\.html?$/i.test(u.pathname)) continue;
+    } else if (u.origin !== base.origin) continue;
     if (/\.(png|jpe?g|gif|svg|webp|pdf|zip|css|js|xml|ico|mp4|mp3)$/i.test(u.pathname)) continue;
     u.hash = '';
     u.pathname = u.pathname.replace(/\/index\.html?$/i, '/');
