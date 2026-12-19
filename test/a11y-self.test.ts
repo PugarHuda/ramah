@@ -65,3 +65,22 @@ test('client report is itself WCAG A/AA clean and the Markdown summary has the t
   assert.match(md, new RegExp(`\\*\\*${sample.metrics.before} → ${sample.metrics.remaining + sample.metrics.newViolations}\\*\\*`));
   assert.match(md, /2 → 0 \(of 6\)/);
 });
+
+test('dashboard receipt does not render HTML from a crafted run.json', async () => {
+  const sample = JSON.parse(fs.readFileSync('test/fixtures/run.sample.json', 'utf8')) as any;
+  sample.usage = { calls: '<img src=x onerror=alert(1)>', cachedCalls: 0, tokensIn: 1, tokensOut: 1, byModel: { '<b id="pwn">m</b>': { calls: 1, tokensIn: 1, tokensOut: 1 } } };
+  sample.keyboard = { before: { stops: '<i id="pwn2">', unnamed: 1, unnamedExamples: [] }, after: { stops: 1, unnamed: 0, unnamedExamples: [] } };
+  const dash = await startDashboard({ port: 0 });
+  const browser = await chromium.launch();
+  try {
+    dash.setRun(sample);
+    const page = await browser.newPage();
+    await page.goto(dash.url + '/?speed=50');
+    await page.waitForFunction(() => !(document.querySelector('#receipt') as HTMLElement).hidden);
+    assert.equal(await page.locator('#receipt img, #pwn, #pwn2').count(), 0);
+    assert.match((await page.textContent('#receipt')) ?? '', /<b id="pwn">m<\/b>/);
+  } finally {
+    await browser.close();
+    await dash.close();
+  }
+});
