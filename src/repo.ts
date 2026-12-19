@@ -719,29 +719,47 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
         opts.gh ??
         ((args: string[]) =>
           execFileSync('gh', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim());
-      let perm = '';
+      const gh = (args: string[]): string => {
+        try {
+          return runGh(args);
+        } catch (e) {
+          const stderr = String((e as any)?.stderr ?? '').trim();
+          throw new Error(`gh ${args.slice(0, 2).join(' ')} failed: ${stderr || (e as Error).message}`);
+        }
+      };
+      let info: { viewerPermission?: string; defaultBranchRef?: { name?: string }; nameWithOwner?: string };
       try {
-        perm = runGh(['repo', 'view', '--json', 'viewerPermission', '-q', '.viewerPermission']).trim();
+        info = JSON.parse(gh(['repo', 'view', '--json', 'viewerPermission,defaultBranchRef,nameWithOwner']));
       } catch (e) {
         throw new Error(`could not check push access with gh: ${(e as Error).message}`);
       }
-      if (!['WRITE', 'MAINTAIN', 'ADMIN'].includes(perm)) {
+      if (!['WRITE', 'MAINTAIN', 'ADMIN'].includes(info.viewerPermission ?? '')) {
         const err = new Error(`You don't have push access to ${remote ?? input}. Fork it first, or apply ramah.patch.`) as Error & { exitCode?: number };
         err.exitCode = 2;
         throw err;
       }
+      const base = info.defaultBranchRef?.name;
+      if (!base) throw new Error('could not determine the default branch with gh');
+      const repoName =
+        info.nameWithOwner || (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(input) ? input : undefined);
       execFileSync('git', ['push', '-u', 'origin', branch], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
       const bodyFile = path.join(os.tmpdir(), `ramah-pr-${process.pid}-${Date.now()}.md`);
       fs.writeFileSync(bodyFile, prBody(run));
       try {
-        const out = runGh([
+        const args = [
           'pr',
           'create',
+          '--head',
+          branch,
+          '--base',
+          base,
+          ...(repoName ? ['--repo', repoName] : []),
           '--title',
           `Ramah: fix ${metrics.fixed} accessibility violations`,
           '--body-file',
           bodyFile,
-        ]);
+        ];
+        const out = gh(args);
         run.prUrl = out.trim().split(/\r?\n/).pop()?.trim();
       } finally {
         fs.rmSync(bodyFile, { force: true });
