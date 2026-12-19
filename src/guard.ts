@@ -56,7 +56,8 @@ function valueCheck(name: string, value: string): string | null {
   const norm = normalizeForCheck(value);
   if (BAD_VALUE.test(norm)) return `unsafe value for ${name}`;
   if (/[<>{}`]/.test(value) || /\$\(/.test(value) || /\{[{%]/.test(value)) return `code in the value of ${name}`;
-  if (name === 'style' && /[<>{};]/.test(value.replace(/\s*;\s*$/, ''))) return 'unsafe style value';
+  // a source edit may only set a hex colour; no escapes, functions, URLs or other properties
+  if (name === 'style' && !/^(color|background-color)\s*:\s*#[0-9a-f]{3,8}\s*;?$/i.test(value)) return 'style may only set a hex colour';
   return null;
 }
 const FORBIDDEN_DELETED = /[<>{}`$=()]|<\?|<%|<!--|\/\*|\*\/|\/\//;
@@ -87,41 +88,84 @@ function attrListCheck(ins: string): string | null {
   return null;
 }
 
-/** True when `pos` is between '<' and '>' of a tag (so an insertion there is an attribute, not text). */
-function insideTag(s: string, pos: number): boolean {
-  const lt = s.lastIndexOf('<', pos - 1);
-  if (lt < 0) return false;
-  const gt = s.lastIndexOf('>', pos - 1);
-  return lt > gt;
+interface TagState {
+  inTag: boolean;
+  quote: string; // open quote inside the tag, '' when none
+  attr: string; // attribute whose value is open (when quote is set)
+  valueStart: number; // index after the opening quote
 }
 
-/** Name of the attribute whose quoted value contains `pos` (null when not inside one). */
-function attrValueAt(s: string, pos: number): { name: string; value: string } | null {
-  if (!insideTag(s, pos)) return null;
-  const start = s.lastIndexOf('<', pos - 1);
-  const head = s.slice(start + 1, pos);
-  // last attribute with an opening quote that is not closed before pos
-  const m = /([A-Za-z_:@\[(*#][\w:.\-\[\]]*)\s*=\s*("|')/.exec(head.slice(head.lastIndexOf('>') + 1));
+/** Quote-aware scan of `s` up to `pos`: a '>' inside a quoted value does not close the tag. */
+export function tagStateAt(s: string, pos: number): TagState {
+  let inTag = false;
   let quote = '';
-  let qStart = -1;
-  let name = '';
-  for (let i = 0; i < head.length; i++) {
-    const c = head[i];
+  let attr = '';
+  let attrName = '';
+  let afterEq = false;
+  let valueStart = -1;
+  for (let i = 0; i < pos && i < s.length; i++) {
+    const c = s[i];
+    if (!inTag) {
+      if (c === '<') {
+        inTag = true;
+        attrName = '';
+        afterEq = false;
+      }
+      continue;
+    }
     if (quote) {
       if (c === quote) {
         quote = '';
-        name = '';
+        attr = '';
+        valueStart = -1;
       }
-    } else if (c === '"' || c === "'") {
-      const before = head.slice(0, i).match(/([A-Za-z_:@\[(*#][\w:.\-\[\]]*)\s*=\s*$/);
-      quote = c;
-      qStart = i;
-      name = before ? before[1] : '';
+      continue;
     }
+    if (c === '"' || c === "'") {
+      quote = c;
+      attr = attrName;
+      valueStart = i + 1;
+      afterEq = false;
+      attrName = '';
+      continue;
+    }
+    if (c === '>') {
+      inTag = false;
+      attrName = '';
+      afterEq = false;
+      continue;
+    }
+    if (c === '=') {
+      afterEq = true;
+      continue;
+    }
+    if (/\s/.test(c)) {
+      if (!afterEq) attrName = '';
+      continue;
+    }
+    if (afterEq) {
+      // unquoted value: consume until whitespace or '>'
+      while (i + 1 < pos && !/[\s>]/.test(s[i + 1])) i++;
+      afterEq = false;
+      attrName = '';
+      continue;
+    }
+    if (/[A-Za-z_:@\[(*#\-]/.test(c)) attrName += c;
   }
-  if (!quote || !name) return null;
-  const end = s.indexOf(quote, pos);
-  return { name, value: s.slice(qStart + 1, end < 0 ? s.length : end) };
+  return { inTag, quote, attr, valueStart };
+}
+
+/** True when `pos` is between '<' and '>' of a tag (quote-aware). */
+function insideTag(s: string, pos: number): boolean {
+  return tagStateAt(s, pos).inTag;
+}
+
+/** Attribute whose quoted value contains `pos`, with the full value text (null when not inside one). */
+function attrValueAt(s: string, pos: number): { name: string; value: string } | null {
+  const st = tagStateAt(s, pos);
+  if (!st.inTag || !st.quote || !st.attr || st.valueStart < 0) return null;
+  const end = s.indexOf(st.quote, pos);
+  return { name: st.attr, value: s.slice(st.valueStart, end < 0 ? s.length : end) };
 }
 
 /** True when `pos` sits inside a <script> or <style> element (text there is code, not content). */
@@ -146,8 +190,10 @@ function insertedCheck(ins: string, inTag: boolean, ctx: { search: string; repla
   if (insideRawTextElement(ctx.search, ctx.aPos) || insideRawTextElement(ctx.replace, ctx.bPos)) {
     return 'edit touches a script or style block';
   }
-  // Plain words and punctuation only: no code characters at all in text insertions.
-  if (/[<>{}`$\\/=();|]|javascript:|<!--|-->/i.test(ins)) return 'edit adds code to a source file';
+  // Plain words and punctuation only: no code characters, entities or escapes in text insertions.
+  if (/[<>{}`$\\/=();|&#]|javascript:|<!--|-->/i.test(ins)) return 'edit adds code to a source file';
+  const norm = normalizeForCheck(ins);
+  if (BAD_VALUE.test(norm) || /[<>{}()`$]/.test(norm)) return 'edit adds code to a source file';
   return null;
 }
 

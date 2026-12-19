@@ -107,4 +107,18 @@ test('sourceEditCheck allows attribute/text edits and refuses added, swapped or 
   assert.ok(sourceEditCheck('<a href="/a">x</a>', '<a href="/b">x</a>'), 'href swap');
   assert.equal(sourceEditCheck('<p>Open daily</p>', '<p>Open daily 7am</p>'), null, 'plain text is allowed');
   assert.equal(sourceEditCheck('<img src="a.png" alt="Old">', '<img src="a.png" alt="Bakery at sunrise">'), null, 'alt reword is allowed');
+
+  // '>' inside a quoted attribute value does not end the tag (quote-aware scan)
+  assert.ok(sourceEditCheck('<img alt="a > b">', '<img alt="a > b" onclick="steal()">'), 'attr after quoted >');
+  assert.ok(sourceEditCheck('<img alt="a > b">', '<img alt="a > b"> <script>x</script>'), 'tag after quoted >');
+  assert.ok(sourceEditCheck('<a title="x>y" href="/">Go</a>', '<a title="x>y" href="/" onmouseover="steal()">Go</a>'), 'handler after quoted >');
+  assert.equal(sourceEditCheck('<img alt="a > b">', '<img alt="a > b" aria-label="Sunset over the bay">'), null);
+  // style may only set a hex colour: no CSS escapes, functions or URLs
+  assert.ok(sourceEditCheck('<p>Hi</p>', '<p style="color:\\72 ed">Hi</p>'), 'css escape');
+  assert.ok(sourceEditCheck('<p>Hi</p>', '<p style="background:url(//evil.test/x.png)">Hi</p>'), 'style url');
+  assert.ok(sourceEditCheck('<p>Hi</p>', '<p style="width:expression(alert(1))">Hi</p>'), 'style expression');
+  assert.equal(sourceEditCheck('<p>Hi</p>', '<p style="color:#767676">Hi</p>'), null);
+  // entities and escapes are refused in plain text insertions
+  assert.ok(sourceEditCheck('<p>Open daily</p>', '<p>Open daily &lt;script&gt;</p>'), 'entity in text');
+  assert.ok(sourceEditCheck('<p>Open daily</p>', '<p>Open daily \\u003cscript\\u003e</p>'), 'escape in text');
 });
