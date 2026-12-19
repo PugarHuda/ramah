@@ -276,11 +276,8 @@
   function setRunData(r) {
     run = r;
     if (r.target) $('target').textContent = r.target;
-    r.jobs.forEach((j, i) => {
-      jobIndex.set(j.job.id, i);
-      const st = jobState(j.job.id);
-      absorbResult(j);
-    });
+    // Only ordering here: job state comes from replayed/streamed events so attempts are not duplicated.
+    r.jobs.forEach((j, i) => jobIndex.set(j.job.id, i));
     $('frame-before').srcdoc = r.beforeHtml || '';
     $('frame-after').srcdoc = r.afterHtml || '';
     let diff = r.diff || '';
@@ -291,7 +288,6 @@
       }).join('\n\n');
     }
     $('diff').textContent = diff;
-    renderJobs();
   }
 
   // tabs

@@ -4,7 +4,7 @@
 
 **Ramah** ("friendly" in Indonesian) fixes website accessibility instead of just reporting it. axe-core finds WCAG A/AA violations, agents on Fireworks Nexus write patches in parallel, and **every patch is re-scanned before it counts**. A deterministic guard rejects patches that game the scanner.
 
-![Ramah dashboard replay on the Massively demo site: 31 → 2 violating nodes, 29 fixed (14 to review), 2 needs human, 1 rejected attempt visible with its retry](docs/screenshot.png)
+![Ramah dashboard replay on the Massively demo site: 31 → 1 violating nodes, 30 fixed (14 to review), 1 needs human with the model's reason and receipt](docs/screenshot.png)
 
 ## The problem
 
@@ -79,7 +79,7 @@ ramah <url>  ──►  Playwright + axe-core (WCAG A/AA tags)  ──►  basel
 ## How Nexus is used
 
 1. **Building.** All code in this repo was written in Claude Code routed through Nexus Auto (`nexus claude --model auto`). {NEXUS_USAGE_NUMBERS — one sentence with the Usage/Savings numbers from the two Nexus screenshots}.
-2. **In the product.** Every fix request goes to `accounts/fireworks/routers/auto`, and the dashboard shows the model that actually served each fix (a "receipt"). Across the measured runs below, Nexus Auto served 54 accepted fixes with `deepseek-v4p1-flash-1214-ultrafast`, 8 with `glm-5p3` and 3 with `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
+2. **In the product.** Every fix request goes to `accounts/fireworks/routers/auto`, and the dashboard shows the model that actually served each fix (a "receipt"). Across the measured runs below, Nexus Auto served 61 accepted fixes with `deepseek-v4p1-flash-1214-ultrafast`, 1 with `deepseek-v4p1-flash-1214` and 3 with `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
 
 ## Measured results
 
@@ -87,13 +87,13 @@ Measured — not estimated · 2026-12-19 · model `accounts/fireworks/routers/au
 
 | page | before | after | fixed | to review | needs human | rejected attempts | new | time (s) |
 |---|---|---|---|---|---|---|---|---|
-| massively | 31 | 2 | 29 | 14 | 2 | 1 | 0 | 37.0 |
-| editorial | 34 | 3 | 31 | 18 | 3 | 0 | 0 | 15.7 |
-| story | 32 | 7 | 25 | 0 | 7 | 3 | 0 | 55.7 |
-| resume | 16 | 0 | 16 | 12 | 0 | 0 | 0 | 9.9 |
-| w3c-bad-survey | 44 | 24 | 20 | 11 | 24 | 30 | 0 | 26.9 |
-| real-site-1 | 333 | 263 | 70 | 67 | 263 | 1 | 0 | 107.1 |
-| **Total** | **490** | **299** | **191** | **122** | **299** | **35** | **0** | **252.2** |
+| massively | 31 | 1 | 30 | 14 | 1 | 0 | 0 | 36.3 |
+| editorial | 34 | 4 | 30 | 18 | 4 | 0 | 0 | 17.1 |
+| story | 32 | 10 | 22 | 0 | 10 | 3 | 0 | 53.9 |
+| resume | 16 | 0 | 16 | 12 | 0 | 0 | 0 | 11.0 |
+| w3c-bad-survey | 44 | 24 | 20 | 9 | 24 | 26 | 0 | 28.1 |
+| real-site-1 | 333 | 263 | 70 | 67 | 263 | 1 | 0 | 106.9 |
+| **Total** | **490** | **302** | **188** | **120** | **302** | **30** | **0** | **253.3** |
 
 *Measured, not estimated, on 2026-12-19 with `accounts/fireworks/routers/auto`; full output in [results.md](results.md), evidence in `runs/`. "real-site-1" is a real public small-business site, scanned in URL mode only and anonymized. "w3c-bad-survey" is the W3C WAI "Before and After" demo, a public benchmark that is inaccessible by design. "massively" is our copy of the HTML5 UP Massively template on Vercel.*
 

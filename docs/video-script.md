@@ -25,15 +25,15 @@ Record with your own voice. Screen-record the dashboard; your face isn't needed.
 **0:50–2:20 · Live demo** (screen: dashboard on the Massively demo site — `npm start -- https://ramah-demo-site.vercel.app/`)
 1. Run `npm start -- https://ramah-demo-site.vercel.app/`. Say: "This is a real open-source template. Ramah finds **31** violating nodes."
 2. Jobs stream in. Point at the model column: "Each row shows which model Nexus Auto picked for that fix."
-3. Show the rejected attempt (row `link-name`, expanded): "Here the agent returned something that wasn't valid JSON. The verifier rejected the attempt and sent the reason back — the retry fixed the link." (Optional extra: run `npm start -- test/fixtures/broken.html` to show the guard rejecting an `aria-hidden` cheat on the nav button and accepting the retry.)
-4. The final number: "**31** down to **2**. **14** fixes — alt text and colour contrast — are marked for human review, and **2** links need a person because the model asked for confirmation about the images. Ramah says so instead of faking it."
+3. Show the needs-human row (row `link-name`, expanded): "Here the model fixed the link, but it told us a human should confirm the alt text because it cannot see the photo. Ramah marks it needs human instead of pretending." To show rejected attempts, run `npm start -- replay runs/w3c-bad-survey.json` — the W3C "bad" demo has **26** rejected attempts, where the guard refused patches that kept inline handlers.
+4. The final number: "**31** down to **1**. **14** colour-contrast fixes are marked for human review because they change brand colours, and **1** link needs a person because the model asked for confirmation about the image. Ramah says so instead of faking it."
 5. Before/After toggle.
 6. Repo mode (after you have opened the real PR): `npm start -- --repo PugarHuda/ramah-demo-site --pr`, then show the PR on GitHub with its before/after table.
 
 **2:20–2:45 · Close**
-> "My favorite feature about Fireworks Nexus is {say it in your own words — one real example from the build}. In the measured runs, Auto sent most fixes to a fast open model and harder ones to other models, and every row shows the receipt. The measured results on **6** pages are in the README, and judges can replay this exact run without an API key."
+> "My favorite feature about Fireworks Nexus is {say it in your own words — one real example from the build}. In the measured runs, Auto sent most fixes to a fast open model and a few to other models, and every row shows the receipt. The measured results on **6** pages are in the README, and judges can replay this exact run without an API key."
 
-A real routing example from `runs/*.json`: 54 accepted fixes were served by `deepseek-v4p1-flash-1214-ultrafast`, 8 by `glm-5p3`, 3 by `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
+A real routing example from `runs/*.json`: 61 accepted fixes were served by `deepseek-v4p1-flash-1214-ultrafast`, 1 by `deepseek-v4p1-flash-1214`, 3 by `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
 
 ## 3. Nexus screenshots (required, in this order)
 
