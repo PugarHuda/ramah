@@ -288,7 +288,7 @@ async function main(): Promise<void> {
     if ((values.serve === undefined) !== (values.url === undefined)) fail(`ramah: --serve and --url go together\n${USAGE}`, 2);
     let run;
     try {
-      const urls = values.url!.split(',').map((u) => u.trim()).filter(Boolean);
+      const urls = (values.url ?? '').split(',').map((u) => u.trim()).filter(Boolean);
       run = values.serve ? await runFramework({
         input: values.repo,
         serve: values.serve,
