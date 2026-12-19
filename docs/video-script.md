@@ -1,0 +1,53 @@
+# Ramah submission script (prepared 19 Dec 2026)
+
+All numbers below are copied from `results.md` (measured 2026-12-19, `accounts/fireworks/routers/auto`). The video is recorded in **your own voice** — an AI voice disqualifies the entry.
+
+## 1. Description (max 180 characters)
+
+**Ramah fixes accessibility instead of just reporting it: axe-core finds WCAG violations, Nexus agents patch the source in parallel, and every fix is re-scanned before it ships.**
+
+Character count (175, verified with `node -e "console.log('…'.length)"`):
+
+```bash
+node -e "console.log('Ramah fixes accessibility instead of just reporting it: axe-core finds WCAG violations, Nexus agents patch the source in parallel, and every fix is re-scanned before it ships.'.length)"
+```
+
+## 2. Video script (2–3 min, your own voice, English)
+
+Record with your own voice. Screen-record the dashboard; your face isn't needed.
+
+**0:00–0:20 · Problem**
+> "WebAIM checked the top million home pages this year: 95.9% fail basic accessibility checks. In the US there were over 5,000 accessibility lawsuits in 2025, and Europe's Accessibility Act has applied since June 2025. Tools like axe or Lighthouse give small site owners a report, but a report doesn't fix anything. And overlay widgets that claim to fix it got accessiBe a one-million-dollar FTC order."
+
+**0:20–0:50 · What I built**
+> "Ramah, which means 'friendly' in Indonesian, fixes the source code and proves every fix. axe-core finds the violations, agents on Fireworks Nexus write patches in parallel, and each patch is re-scanned in its own browser. A fix only counts if the violation is gone and nothing new appears. A deterministic guard also rejects cheats like hiding content from screen readers."
+
+**0:50–2:20 · Live demo** (screen: dashboard on the Massively demo site — `npm start -- https://ramah-demo-site.vercel.app/`)
+1. Run `npm start -- https://ramah-demo-site.vercel.app/`. Say: "This is a real open-source template. Ramah finds **31** violating nodes."
+2. Jobs stream in. Point at the model column: "Each row shows which model Nexus Auto picked for that fix."
+3. Show the rejected attempt (row `link-name`, expanded): "Here the agent returned something that wasn't valid JSON. The verifier rejected the attempt and sent the reason back — the retry fixed the link." (Optional extra: run `npm start -- test/fixtures/broken.html` to show the guard rejecting an `aria-hidden` cheat on the nav button and accepting the retry.)
+4. The final number: "**31** down to **2**. **14** fixes — alt text and colour contrast — are marked for human review, and **2** links need a person because the model asked for confirmation about the images. Ramah says so instead of faking it."
+5. Before/After toggle.
+6. Repo mode (after you have opened the real PR): `npm start -- --repo PugarHuda/ramah-demo-site --pr`, then show the PR on GitHub with its before/after table.
+
+**2:20–2:45 · Close**
+> "My favorite feature about Fireworks Nexus is {say it in your own words — one real example from the build}. In the measured runs, Auto sent most fixes to a fast open model and harder ones to other models, and every row shows the receipt. The measured results on **6** pages are in the README, and judges can replay this exact run without an API key."
+
+A real routing example from `runs/*.json`: 54 accepted fixes were served by `deepseek-v4p1-flash-1214-ultrafast`, 8 by `glm-5p3`, 3 by `kimi-k3p1-pro-ultrafast`; the 90 contrast fixes were computed deterministically and never sent to a model.
+
+## 3. Nexus screenshots (required, in this order)
+
+1. Nexus **Analytics → Usage**: redact your email and API keys.
+2. Nexus **Savings** (https://nexus.fireworks.ai/savings): redact the same.
+
+Take them after the build is done, so the usage covers the whole project. Add 1–2 sentences on how Nexus helped, and paste those numbers into the `{NEXUS_USAGE_NUMBERS}` slot in `README.md`.
+
+## 4. Checklist before submitting (target 08:00 WIB 21 Dec, hard deadline 11:59 WIB)
+
+- [ ] Public repo `PugarHuda/ramah` pushed; first line of the README discloses AI use (Claude Code via Nexus Auto)
+- [ ] Replace `{REPLAY_URL}` in `README.md` and `JUDGE.md` with the deployed replay URL; replace `{PR_URL}` with the example PR URL; fill `{NEXUS_USAGE_NUMBERS}` in `README.md`
+- [ ] Tag `v1.0.0-submission` pushed
+- [ ] Video uploaded, human voice, says "My favorite feature about Fireworks Nexus is…"
+- [ ] 2 redacted screenshots
+- [ ] Description ≤180 chars (175-char version above)
+- [ ] Replay link and example PR link work in a private/incognito window
