@@ -214,6 +214,8 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 
 ### v1.3 additions (20 Dec 2026)
 
+- **The GitHub Action in repo mode, end to end** on a real repo ([`PugarHuda/ramah-action-test`](https://github.com/PugarHuda/ramah-action-test/pull/1), run `50520484688`): `13 → 0`, 11 LLM calls by `deepseek-v4p1-flash-1214-ultrafast`, PR opened with the `accessibility` label, diff in `index.html`, `about.html`, `css/style.css`, `ramah-report.html`, `ramah-report.pdf` and `ramah-badge.svg` uploaded, gate passed. A second run restored the cached history, force-pushed the same branch and reused PR #1. (Two bugs the real run found are fixed: repo mode crashed reading an undefined `--url`, and the workflow token reports READ in `gh repo view`, so the action now skips that pre-check.) The PR-comment path for `pull_request` events was not exercised (the test repo uses `workflow_dispatch`).
+
 - **Contrast axe cannot decide** (`--incomplete`): text over images, gradients or overlapping content is returned by axe as "incomplete", not as a violation, so most tools never touch it. Ramah collects those nodes, tries an opaque white then black background with the nearest passing text colour, and accepts only when axe can now decide and passes the node with nothing new failing (`test/fixtures/gradient.html`: axe reports 0 violations; Ramah resolves 1 of 1).
 - **Larger React app** (live Nexus Auto run, `runs/framework-react-multi-live.json`): two components render the same `<img className="card-img">`, only one without `alt`. Ramah maps each element by its own tokens and, on a tie, by its parent's text ("Our team" vs "Our menu"): `4 → 0`, the alt and link fixes landed in `src/components/Card.jsx`, the label and contrast in `src/App.jsx`, `Menu.jsx` untouched. The same app runs in CI (`react-e2e` job, real Vite dev server, fake model).
 - **Tailwind**: a contrast fix may swap colour utilities in `className` (`text-gray-400` → `text-gray-700`, `text-[#595959]`); the validator allows only colour utilities, never `hidden`, `sr-only` or `opacity-0`.
@@ -262,8 +264,8 @@ Every item from the previous roadmap is built (see "Roadmap items, measured" abo
 
 1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
 2. Publish a human-labelled precision set built with `ramah precision`.
-3. End-to-end test of the GitHub Action in repo mode on a real pull request (the `--pr` path, labels and superseding are unit-tested with a mocked `gh`, and `--pr` ran for real on the demo site).
-4. Framework mode with one dev server per worker, so large apps are not fixed one job at a time.
+3. Framework mode with one dev server per worker, so large apps are not fixed one job at a time.
+4. Exercise the action's `pull_request` comment path (the repo-mode PR itself is tested end to end).
 
 ## Credits
 
