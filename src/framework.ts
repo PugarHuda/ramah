@@ -151,7 +151,8 @@ export async function devCssColorEdit(
 ): Promise<{ file: string; oldText: string; newText: string; oldValue: string } | null> {
   const found: { file: string; selector: string } | null = await page
     .evaluate((t) => {
-      const el = document.querySelector(t);
+      const w = window as any;
+      const el = w.__ramahResolve ? w.__ramahResolve(t) : document.querySelector(t);
       if (!el) return null;
       let last: { file: string; selector: string } | null = null;
       for (const sheet of Array.from(document.styleSheets)) {
@@ -426,7 +427,8 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
         for (const j of jobs) {
           const html = await cp
             .evaluate((t) => {
-              const el = document.querySelector(t);
+              const w = window as any;
+              const el = w.__ramahResolve ? w.__ramahResolve(t) : document.querySelector(t);
               return (el?.parentElement?.outerHTML ?? '').slice(0, 3000);
             }, j.nodes[0].target)
             .catch(() => '');

@@ -326,7 +326,8 @@ export async function runRepo(opts: RepoOptions): Promise<RunJson> {
           for (const n of j.nodes) list.push(await collectFacts(p, n.target));
           factsBefore.set(j.id, list);
           const parentHtml = await p.evaluate((target) => {
-            const el = document.querySelector(target);
+            const w = window as any;
+            const el = w.__ramahResolve ? w.__ramahResolve(target) : document.querySelector(target);
             const parent = el?.parentElement;
             return (parent ? parent.outerHTML : el?.outerHTML ?? '').slice(0, 2000);
           }, j.nodes[0].target);

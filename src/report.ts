@@ -251,3 +251,47 @@ export function badgeSvg(runs: RunJson[]): string {
 <text x="${lw / 2}" y="14">${esc(left)}</text><text x="${lw + rw / 2}" y="14">${esc(right)}</text></g></svg>
 `;
 }
+
+/** SARIF 2.1.0 for GitHub code scanning: remaining violations of the final scan, one result each. */
+export function sarifJson(runs: RunJson[]): string {
+  const level: Record<string, string> = { critical: 'error', serious: 'error', moderate: 'warning', minor: 'note' };
+  const rules: { id: string; shortDescription: { text: string }; helpUri?: string }[] = [];
+  const ruleIndex = new Map<string, number>();
+  const results: unknown[] = [];
+  for (const r of runs) {
+    for (const n of r.finalNodes ?? []) {
+      if (!ruleIndex.has(n.ruleId)) {
+        ruleIndex.set(n.ruleId, rules.length);
+        rules.push({ id: n.ruleId, shortDescription: { text: n.description || n.ruleId }, ...(n.helpUrl ? { helpUri: n.helpUrl } : {}) });
+      }
+      results.push({
+        ruleId: n.ruleId,
+        ruleIndex: ruleIndex.get(n.ruleId),
+        level: level[n.impact] ?? 'warning',
+        message: { text: `${n.description}${n.failureSummary ? ` — ${n.failureSummary}` : ''}` },
+        locations: [{ physicalLocation: { artifactLocation: { uri: r.target } } }],
+        fingerprints: { ramahTarget: `${r.target}|${n.ruleId}|${n.target}` },
+      });
+    }
+  }
+  return JSON.stringify(
+    {
+      $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+      version: '2.1.0',
+      runs: [
+        {
+          tool: {
+            driver: {
+              name: 'Ramah',
+              informationUri: 'https://github.com/PugarHuda/ramah',
+              rules,
+            },
+          },
+          results,
+        },
+      ],
+    },
+    null,
+    2,
+  );
+}

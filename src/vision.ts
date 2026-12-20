@@ -1,4 +1,5 @@
 import type { Page } from 'playwright';
+import { pierceLocator } from './pierce.ts';
 
 const MAX_BYTES = 1_500_000;
 
@@ -8,7 +9,7 @@ const MAX_BYTES = 1_500_000;
  * otherwise a screenshot of the element after it has scrolled into view and decoded.
  */
 export async function elementImage(page: Page, target: string): Promise<string | undefined> {
-  const loc = page.locator(target).first();
+  const loc = pierceLocator(page, target);
   const src: string | null = await loc
     .evaluate((el) => {
       const img = (el.matches('img') ? el : el.querySelector('img')) as HTMLImageElement | null;

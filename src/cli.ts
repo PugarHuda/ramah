@@ -7,7 +7,7 @@ import { runUrl, scanOnly, collectLinks, remainingAtOrAbove, IMPACTS } from './r
 import { runRepo } from './repo.ts';
 import { fireworksLlm, cachedLlm, type Llm } from './llm.ts';
 import { startDashboard } from './server.ts';
-import { reportHtml, reportMarkdown, appendHistory, badgeSvg, type HistoryPoint } from './report.ts';
+import { reportHtml, reportMarkdown, appendHistory, badgeSvg, sarifJson, type HistoryPoint } from './report.ts';
 import { applyDecisions, parseDecisions, precision } from './decisions.ts';
 import { runFramework } from './framework.ts';
 import { DEFAULT_MODEL, type Impact, type Metrics, type RunJson } from './types.ts';
@@ -35,11 +35,13 @@ const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurre
   --history <file>   append this run to a history file and show the trend in the report
   --pdf <file>       also write the HTML report as a PDF (Chromium print)
   --lang <en|id>     language of the HTML/PDF report (id: Bahasa Indonesia)
-  --badge <file.svg> write a status badge (a11y | before → after) for the site's README`;
+  --badge <file.svg> write a status badge (a11y | before → after) for the site's README
+  --storage-state <f> load a Playwright storage state file (cookies/localStorage) to reach pages behind a login
+  --sarif <file>     write remaining violations as SARIF 2.1.0 (GitHub code scanning upload)`;
 
 let reportLang: 'en' | 'id' = 'en';
 
-async function writeReports(runs: RunJson[], report?: string, summaryMd?: string, history?: string, pdf?: string, badge?: string): Promise<void> {
+async function writeReports(runs: RunJson[], report?: string, summaryMd?: string, history?: string, pdf?: string, badge?: string, sarif?: string): Promise<void> {
   if (badge) {
     fs.mkdirSync(path.dirname(path.resolve(badge)), { recursive: true });
     fs.writeFileSync(badge, badgeSvg(runs));
@@ -56,6 +58,11 @@ async function writeReports(runs: RunJson[], report?: string, summaryMd?: string
     fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
     fs.writeFileSync(file, text());
     console.log(`wrote ${file}`);
+  }
+  if (sarif) {
+    fs.mkdirSync(path.dirname(path.resolve(sarif)), { recursive: true });
+    fs.writeFileSync(sarif, sarifJson(runs));
+    console.log(`wrote ${sarif}`);
   }
   if (pdf) {
     const { chromium } = await import('playwright');
@@ -218,6 +225,8 @@ async function main(): Promise<void> {
         parallel: { type: 'string' },
         spa: { type: 'boolean' },
         lang: { type: 'string' },
+        'storage-state': { type: 'string' },
+        sarif: { type: 'string' },
       },
     });
     values = parsed.values;
@@ -232,6 +241,9 @@ async function main(): Promise<void> {
   reportLang = (values.lang as 'en' | 'id') ?? 'en';
   const only = values.only?.split(',').map((r) => r.trim()).filter(Boolean);
   const failRules = values['fail-rules']?.split(',').map((r) => r.trim()).filter(Boolean);
+  if (values['storage-state'] && !fs.existsSync(values['storage-state'])) {
+    fail(`ramah: --storage-state file not found: ${values['storage-state']}\n${USAGE}`, 2);
+  }
 
   if (first === 'replay') {
     if (!second) fail(`ramah: missing run.json for replay\n${USAGE}`, 2);
@@ -355,13 +367,13 @@ async function main(): Promise<void> {
   const target = resolveTarget(first);
 
   if (values['dry-run']) {
-    const pages = crawl > 1 ? await collectLinks(target, crawl, values.spa) : [target];
+    const pages = crawl > 1 ? await collectLinks(target, crawl, values.spa, values['storage-state']) : [target];
     let total = 0;
     const md: string[] = ['## Ramah accessibility scan (dry run)', '', '| page | violating nodes | jobs |', '|---|---|---|'];
     for (const p of pages) {
       let r;
       try {
-        r = await scanOnly(p, only, maxJobs, values.mobile);
+        r = await scanOnly(p, only, maxJobs, values.mobile, values['storage-state']);
       } catch (e) {
         fail(`ramah: could not load ${p}: ${String((e as Error)?.message ?? e).split('\n')[0]}`, 1);
       }
@@ -400,7 +412,9 @@ async function main(): Promise<void> {
   }
 
   const llm = makeLlm(values.model, values.cache);
-  const pages = crawl > 1 ? await collectLinks(target, crawl, values.spa).catch(() => [target]) : [target];
+  const pages = crawl > 1
+    ? await collectLinks(target, crawl, values.spa, values['storage-state']).catch(() => [target])
+    : [target];
 
   // With --no-open (CI, measure script) there is no dashboard and the CLI exits when the run ends.
   // ponytail: the dashboard streams the first page only; crawl runs are meant for CI and run.json files
@@ -432,6 +446,7 @@ async function main(): Promise<void> {
         both: values.both,
         incomplete: values.incomplete,
         failRules,
+        storageState: values['storage-state'],
         verifyCacheDir: values.cache ? path.join('.ramah', 'verify') : undefined,
         onEvent: dash && i === 0 ? (e) => dash.emit(e) : undefined,
       });
@@ -459,7 +474,7 @@ async function main(): Promise<void> {
     allRuns.push(run);
   }
   if (pages.length > 1) console.log(`total: ${totals.before} → ${totals.after} violating nodes on ${pages.length} pages`);
-  await writeReports(allRuns, values.report, values['summary-md'], values.history, values.pdf, values.badge);
+  await writeReports(allRuns, values.report, values['summary-md'], values.history, values.pdf, values.badge, values.sarif);
 
   if (dash) {
     if (firstRun) dash.setRuns(allRuns);

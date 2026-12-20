@@ -6,13 +6,16 @@ export async function applyFix(page: Page, target: string, fix: AppliedFix, fixI
   return page.evaluate(
     ({ target, fix, fixId }) => {
       const rootSel = target === 'html' || target === 'head' || target === 'body' ? target : null;
+      const w = window as any;
       const el = rootSel
         ? rootSel === 'html'
           ? document.documentElement
           : rootSel === 'head'
             ? document.head
             : document.body
-        : document.querySelector(target);
+        : w.__ramahResolve
+          ? w.__ramahResolve(target)
+          : document.querySelector(target);
       if (!el) return false;
 
       if (fix.kind === 'title') {
@@ -76,7 +79,8 @@ export async function collectFacts(page: Page, selector: string): Promise<Facts>
   return page.evaluate((selector) => {
     const INTERACTIVE = 'a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])';
     const interactiveCount = document.querySelectorAll(INTERACTIVE).length;
-    const root = document.querySelector(selector);
+    const w = window as any;
+    const root = w.__ramahResolve ? w.__ramahResolve(selector) : document.querySelector(selector);
     if (!root) {
       return {
         exists: false,
@@ -142,7 +146,8 @@ export async function collectFacts(page: Page, selector: string): Promise<Facts>
 
 export async function nodeContext(page: Page, target: string): Promise<string> {
   return page.evaluate((target) => {
-    const el = document.querySelector(target);
+    const w = window as any;
+    const el = w.__ramahResolve ? w.__ramahResolve(target) : document.querySelector(target);
     if (!el) return '';
     const parent = el.parentElement;
     return (parent ? parent.outerHTML : el.outerHTML).slice(0, 2000);

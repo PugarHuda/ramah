@@ -1,11 +1,59 @@
 import axe from 'axe-core';
 import type { Page } from 'playwright';
 import type { Impact, ViolationNode } from './types.ts';
+import { flatTarget, installResolve } from './pierce.ts';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
+// axe 4.x does not report iframe content through its frame messenger in this setup, so Ramah
+// scans each same-origin iframe itself (injecting axe into the frame from the parent, which
+// same-origin allows) and prefixes targets with the iframe's selector chain. Cross-origin
+// frames, and iframes inside a shadow root, throw and are skipped.
+export const FRAME_SCAN_SRC = (tags: string[], axeSource: string) => `(async function () {
+  var TAGS = ${JSON.stringify(tags)};
+  var out = [];
+  function sel(el) {
+    if (el.id && /^[A-Za-z][\\w-]*$/.test(el.id)) return '#' + el.id;
+    var parts = [];
+    while (el && el.nodeType === 1 && el.tagName.toLowerCase() !== 'html') {
+      var p = el.tagName.toLowerCase();
+      var sameTag = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.tagName === el.tagName; });
+      if (sameTag.length > 1) p += ':nth-of-type(' + (sameTag.indexOf(el) + 1) + ')';
+      parts.unshift(p);
+      el = el.parentNode;
+      if (el && el.nodeType === 11) return null;
+    }
+    return parts.join(' > ');
+  }
+  async function scanDoc(doc, chain) {
+    var iframes = doc.querySelectorAll('iframe');
+    for (var i = 0; i < iframes.length; i++) {
+      var fr = iframes[i];
+      var win, fdoc;
+      try { win = fr.contentWindow; fdoc = fr.contentDocument; } catch (e) { continue; }
+      if (!win || !fdoc || !fdoc.body) continue;
+      var s = sel(fr);
+      if (!s) continue;
+      var ch = chain.concat([s]);
+      try {
+        if (!win.axe) {
+          var sc = fdoc.createElement('script');
+          sc.textContent = ${JSON.stringify(axeSource)};
+          fdoc.documentElement.appendChild(sc);
+        }
+        var res = await win.axe.run(fdoc, { runOnly: { type: 'tag', values: TAGS }, resultTypes: ['violations'] });
+        out.push({ chain: ch, results: res });
+        await scanDoc(fdoc, ch);
+      } catch (e) { /* cross-origin or CSP: skipped */ }
+    }
+  }
+  await scanDoc(document, []);
+  return out;
+})()`;
+
 export async function scanPage(page: Page): Promise<ViolationNode[]> {
   const script = await page.addScriptTag({ content: axe.source });
+  await installResolve(page);
   try {
     const results = await page.evaluate(
       (tags) =>
@@ -15,29 +63,35 @@ export async function scanPage(page: Page): Promise<ViolationNode[]> {
         }),
       WCAG_TAGS,
     );
-    return normalizeAxe(results);
+    const nodes = normalizeAxe(results);
+    const frames: { chain: string[]; results: any }[] = await page
+      .evaluate(FRAME_SCAN_SRC(WCAG_TAGS, axe.source))
+      .catch(() => []);
+    for (const f of frames ?? []) {
+      nodes.push(...normalizeAxe(f.results, f.chain.join(' >>> ')));
+    }
+    return nodes;
   } finally {
     // Keep page.content() clean: the axe script must not leak into previews or run.json.
     await script.evaluate((el) => el.parentNode?.removeChild(el)).catch(() => {});
   }
 }
 
-export function normalizeAxe(results: any): ViolationNode[] {
+export function normalizeAxe(results: any, prefix = ''): ViolationNode[] {
   const out: ViolationNode[] = [];
   for (const v of results?.violations ?? []) {
     for (const n of v.nodes ?? []) {
       const target: unknown[] = Array.isArray(n.target) ? n.target : [];
-      const nested = target.length > 1 || Array.isArray(target[0]);
       const node: ViolationNode = {
         ruleId: v.id,
         impact: (v.impact ?? 'minor') as Impact,
         description: v.description ?? '',
         helpUrl: v.helpUrl ?? '',
-        target: nested ? '' : String(target[0] ?? ''),
+        // nested chains (["#host", "#btn"] for shadow DOM, ["#frame", "#btn"] for an iframe) stay fixable
+        target: (prefix ? prefix + ' >>> ' : '') + flatTarget(target),
         html: n.html ?? '',
         failureSummary: n.failureSummary ?? '',
       };
-      if (nested) node.unsupported = 'inside iframe or shadow DOM';
       if (v.id === 'color-contrast') {
         const d = n.any?.[0]?.data ?? {};
         node.data = {
@@ -64,6 +118,7 @@ export function nodeKey(n: ViolationNode): string {
  */
 export async function scanIncompleteContrast(page: Page, all = false): Promise<ViolationNode[]> {
   const script = await page.addScriptTag({ content: axe.source });
+  await installResolve(page);
   try {
     const results = await page.evaluate(() =>
       (window as any).axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['incomplete'] }),
@@ -74,13 +129,13 @@ export async function scanIncompleteContrast(page: Page, all = false): Promise<V
         const d = n.any?.[0]?.data ?? {};
         if (!all && !['bgImage', 'bgGradient', 'bgOverlap'].includes(d.messageKey)) continue;
         const target: unknown[] = Array.isArray(n.target) ? n.target : [];
-        if (target.length !== 1 || Array.isArray(target[0])) continue;
+        if (!target.length) continue;
         out.push({
           ruleId: 'color-contrast',
           impact: (v.impact ?? 'serious') as Impact,
           description: v.description ?? '',
           helpUrl: v.helpUrl ?? '',
-          target: String(target[0]),
+          target: flatTarget(target),
           html: n.html ?? '',
           failureSummary: n.any?.[0]?.message ?? '',
           data: { expectedContrastRatio: d.expectedContrastRatio, fontSize: d.fontSize, fontWeight: d.fontWeight },

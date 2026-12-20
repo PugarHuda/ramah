@@ -33,7 +33,7 @@ test('scanPage finds the fixture\'s known violations', async () => {
   }
 });
 
-test('normalize marks nested targets unsupported', () => {
+test('normalize keeps nested targets fixable as "a >>> b" chains', () => {
   const results = {
     violations: [
       {
@@ -55,6 +55,6 @@ test('normalize marks nested targets unsupported', () => {
 
   const nodes = normalizeAxe(results);
   assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].unsupported, 'inside iframe or shadow DOM');
-  assert.equal(nodes[0].target, '');
+  assert.equal(nodes[0].target, '#host >>> #inner');
+  assert.equal(nodes[0].unsupported, undefined);
 });

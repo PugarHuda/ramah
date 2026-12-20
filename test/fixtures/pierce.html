@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Pierce fixture</title></head>
+<body>
+  <h1>Pierce</h1>
+  <div id="host"></div>
+  <iframe id="fr" title="Inner" src="pierce-inner.html"></iframe>
+  <script>
+    const sr = document.getElementById('host').attachShadow({ mode: 'open' });
+    sr.innerHTML = '<a href="#x"><img src="framework/photo.png" height="20"></a>';
+  </script>
+</body>
+</html>

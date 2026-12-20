@@ -37,6 +37,7 @@ export interface RunOptions {
   both?: boolean; // also verify every fix at the phone viewport and report mobile before/after
   incomplete?: boolean; // also resolve contrast axe could not decide (text over images/gradients)
   failRules?: string[]; // rule-scoped gate: these rules must not remain
+  storageState?: string; // Playwright storage state file (cookies/localStorage) for pages behind a login
   verifyCacheDir?: string; // reuse verify verdicts for an identical page + fix (the merge still re-checks)
   onEvent?: (e: RunEvent) => void;
 }
@@ -64,10 +65,10 @@ export function ruleFilter(only?: string[]): (n: ViolationNode) => boolean {
 }
 
 /** Scan without fixing (no LLM, no API key): baseline nodes and the jobs a real run would create. */
-export async function scanOnly(url: string, only?: string[], maxJobs = 60, mobile = false) {
+export async function scanOnly(url: string, only?: string[], maxJobs = 60, mobile = false, storageState?: string) {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage(mobile ? MOBILE : {});
+    const page = await browser.newPage({ ...(mobile ? MOBILE : {}), ...(storageState ? { storageState } : {}) });
     await gotoAndSettle(page, url);
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
     const nodes = (await scanPage(page)).filter(ruleFilter(only));
@@ -119,10 +120,10 @@ export async function spaRoutes(page: Page, url: string, maxClicks = 15): Promis
   return [...found];
 }
 
-export async function collectLinks(url: string, max: number, spa = false): Promise<string[]> {
+export async function collectLinks(url: string, max: number, spa = false, storageState?: string): Promise<string[]> {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ ...(storageState ? { storageState } : {}) });
     let found = [url];
     // ponytail: each visited page adds its links; stops once `max` pages are known or nothing new appears
     for (let i = 0; i < found.length && found.length < max; i++) {
@@ -310,7 +311,8 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     incomplete = false,
     onEvent,
   } = opts;
-  const ctxOpts = mobile ? MOBILE : {};
+  const ctxOpts: Record<string, unknown> = { ...(mobile ? MOBILE : {}) };
+  if (opts.storageState) ctxOpts.storageState = opts.storageState;
   const keep = ruleFilter(only);
   const { llm, usage } = metered(opts.llm);
   const startedAt = new Date().toISOString();
@@ -350,7 +352,8 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         for (const node of await scanIncompleteContrast(page)) {
           const fg = await page
             .evaluate((t) => {
-              const el = document.querySelector(t);
+              const w = window as any;
+              const el = w.__ramahResolve ? w.__ramahResolve(t) : document.querySelector(t);
               if (!el) return '';
               const m = getComputedStyle(el).color.match(/\d+(\.\d+)?/g);
               if (!m) return '';
@@ -359,7 +362,9 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
             .catch(() => '');
           const bg = await page
             .evaluate((t) => {
-              for (let n = document.querySelector(t); n && n !== document.documentElement; n = n.parentElement) {
+              const w0 = window as any;
+              const r0 = w0.__ramahResolve ? w0.__ramahResolve(t) : document.querySelector(t);
+              for (let n = r0; n && n !== document.documentElement; n = n.parentElement) {
                 const m = getComputedStyle(n).backgroundColor.match(/\d+(\.\d+)?/g);
                 if (m && (m.length < 4 || Number(m[3]) === 1) && Number(m[0]) + Number(m[1]) + Number(m[2]) > 0) {
                   return '#' + m.slice(0, 3).map((x) => Math.round(Number(x)).toString(16).padStart(2, '0')).join('');
@@ -371,7 +376,9 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
           // gradient: its average colour keeps the design closest (tried after the element's own solid colour)
           const avg = await page
             .evaluate((t) => {
-              for (let n = document.querySelector(t); n && n !== document.documentElement; n = n.parentElement) {
+              const w1 = window as any;
+              const r1 = w1.__ramahResolve ? w1.__ramahResolve(t) : document.querySelector(t);
+              for (let n = r1; n && n !== document.documentElement; n = n.parentElement) {
                 const bi = getComputedStyle(n).backgroundImage;
                 if (!bi || bi === 'none' || !/gradient/.test(bi)) continue;
                 const cols = [...bi.matchAll(/rgba?\(([^)]+)\)/g)].map((m) => m[1].split(',').map((x) => Number(x.trim())));
@@ -425,8 +432,10 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         contexts.set(job.id, await nodeContext(page, job.nodes[0].target));
         if (job.ruleId === 'color-contrast') {
           const op = await page.evaluate((t) => {
+            const w = window as any;
+            const r = w.__ramahResolve ? w.__ramahResolve(t) : document.querySelector(t);
             let o = 1;
-            for (let n = document.querySelector(t); n && n !== document.documentElement; n = n.parentElement) {
+            for (let n = r; n && n !== document.documentElement; n = n.parentElement) {
               o *= Number(getComputedStyle(n).opacity);
             }
             return o;
@@ -818,8 +827,10 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
 
         const flatTargets = accepted.flatMap((r) => r.job.nodes.map((n) => n.target));
         const depthArr: number[] = await page.evaluate((targets: string[]) => {
+          const w = window as any;
+          const res = w.__ramahResolve;
           return targets.map((t) => {
-            const el = document.querySelector(t);
+            const el = res ? res(t) : document.querySelector(t);
             if (!el) return 9999;
             let d = 0;
             let p = el.parentElement;
@@ -950,6 +961,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       events,
       jobs: results,
       metrics,
+      finalNodes: finalScan.filter(keep),
       beforeHtml,
       afterHtml,
       usage,

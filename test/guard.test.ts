@@ -162,3 +162,23 @@ test('sourceEditCheck allows a hex colour change in a component CSS rule and not
   assert.ok(sourceEditCheck('.hours { width: #999999; }', '.hours { width: #595959; }'), 'not a colour property');
   assert.ok(sourceEditCheck('.hours { color: #999999; }', '.hours { color: #595959; } .x { background: url(//e) }'), 'new rule');
 });
+
+test('sourceEditCheck allows exactly the WordPress language_attributes() insertion after <html', async () => {
+  const { sourceEditCheck } = await import('../src/guard.ts');
+  const p = '<!doctype html>\n<html>\n<head>';
+  assert.equal(
+    sourceEditCheck(p, '<!doctype html>\n<html <?php language_attributes(); ?>>\n<head>'),
+    null,
+    'the canonical WordPress fix',
+  );
+  assert.ok(sourceEditCheck('<body class="x">', '<body class="x" <?php language_attributes(); ?>>'), 'only after <html');
+  assert.ok(
+    sourceEditCheck(p, '<!doctype html>\n<html <?php language_attributes(); echo system($_GET[\'x\']); ?>>\n<head>'),
+    'extra PHP',
+  );
+  assert.ok(sourceEditCheck(p, '<!doctype html>\n<html <?php system($_GET[\'x\']); ?>>\n<head>'), 'other PHP call');
+  assert.ok(
+    sourceEditCheck(p, '<!doctype html>\n<html <?php `rm -rf /`; ?>>\n<head>'),
+    'backticks are not the allowlisted call',
+  );
+});

@@ -312,9 +312,20 @@ const TAILWIND_COLOR =
 
 const JSX_HEX_STYLE = /^\{\{\s*((color|backgroundColor)\s*:\s*'(#[0-9a-f]{3,8})'\s*,?\s*)+\}\}$/i;
 
+// WordPress: the canonical way to declare the page language is the language_attributes() PHP call.
+// Allowed as exactly one insertion inside the opening <html tag; everything else must stay identical
+// (modulo whitespace), so nothing but that call can ride along. Any other PHP tag is still rejected.
+const WP_LANG_CALL = /<\?php\s+language_attributes\s*\(\s*\)\s*;?\s*\?>/;
+
 export function sourceEditCheck(search: string, replace: string): string | null {
   if (search.length + replace.length > 4000) return 'edit too large for a source check';
   if (search === replace) return 'edit changes nothing';
+  const wp = WP_LANG_CALL.exec(replace);
+  if (wp && !WP_LANG_CALL.test(search)) {
+    const insideHtmlTag = /<html\b[^<>]*?\s*$/i.test(replace.slice(0, wp.index));
+    const rest = replace.replace(wp[0], '');
+    if (insideHtmlTag && rest.replace(/\s+/g, '') === search.replace(/\s+/g, '')) return null;
+  }
   for (const h of charHunks(search, replace)) {
     // a JSX style object that only holds hex colours (style={{ color: '#595959' }}) is an allowed attribute edit
     const av0 = attrValueAt(search, h.aPos);
