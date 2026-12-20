@@ -26,7 +26,7 @@ What the live run did (second run, `5 → 0`):
 
 Honest notes:
 
-- In the first run the model declined `html-has-lang`: the WordPress convention is `<?php language_attributes(); ?>`, and adding PHP code is exactly what the source validator refuses, so it stayed "needs human".
+- In the first run the model declined `html-has-lang`: the WordPress convention is `<?php language_attributes(); ?>`, and adding PHP code is exactly what the source validator refuses, so it stayed "needs human". **Since v1.5 that one call is allowlisted**: the source check accepts `<html>` → `<html <?php language_attributes(); ?>>` and nothing else — the edit must be exactly the original text with that call inserted at one point (plus at most one whitespace character), inside the `<html` tag that the quote-aware tag scanner itself opened, outside quoted attribute values and with no `<?`, `<%` or `{` before the point (the HTML scanner is not a PHP lexer, so it refuses rather than guesses). Every other PHP tag is still rejected.
 - Elements that come from post content stored in the database are not in the theme; they end as "needs human: could not find the source file".
 - The logo `<img>` src is built in PHP; Ramah maps it by the file name (`logo.png`) that survives in the template.
 

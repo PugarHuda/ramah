@@ -241,7 +241,7 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - **`--incomplete` keeps the element's own opaque background** when it has one (white, then black, only as fallbacks).
 - Report history has a small labelled bar chart; the dashboard receipt shows mobile, axe-undecided contrast, tab-order change and merge status; crawl waits for network idle on each page (SPA links).
 
-- **The GitHub Action in repo mode, end to end** on a real repo ([`PugarHuda/ramah-action-test`](https://github.com/PugarHuda/ramah-action-test/pull/1), run `50520484688`): `13 → 0`, 11 LLM calls by `deepseek-v4p1-flash-1214-ultrafast`, PR opened with the `accessibility` label, diff in `index.html`, `about.html`, `css/style.css`, `ramah-report.html`, `ramah-report.pdf` and `ramah-badge.svg` uploaded, gate passed. A second run restored the cached history, force-pushed the same branch and reused PR #1. (Two bugs the real run found are fixed: repo mode crashed reading an undefined `--url`, and the workflow token reports READ in `gh repo view`, so the action now skips that pre-check.) The PR-comment path for `pull_request` events was not exercised (the test repo uses `workflow_dispatch`).
+- **The GitHub Action in repo mode, end to end** on a real repo ([`PugarHuda/ramah-action-test`](https://github.com/PugarHuda/ramah-action-test/pull/1), run `50520484688`): `13 → 0`, 11 LLM calls by `deepseek-v4p1-flash-1214-ultrafast`, PR opened with the `accessibility` label, diff in `index.html`, `about.html`, `css/style.css`, `ramah-report.html`, `ramah-report.pdf` and `ramah-badge.svg` uploaded, gate passed. A second run restored the cached history, force-pushed the same branch and reused PR #1. (Two bugs the real run found are fixed: repo mode crashed reading an undefined `--url`, and the workflow token reports READ in `gh repo view`, so the action now skips that pre-check.) The `pull_request` comment path is covered by PR #2 above (run `50576020198`).
 
 - **Contrast axe cannot decide** (`--incomplete`): text over images, gradients or overlapping content is returned by axe as "incomplete", not as a violation, so most tools never touch it. Ramah collects those nodes, tries an opaque white then black background with the nearest passing text colour, and accepts only when axe can now decide and passes the node with nothing new failing (`test/fixtures/gradient.html`: axe reports 0 violations; Ramah resolves 1 of 1).
 - **Larger React app** (live Nexus Auto run, `runs/framework-react-multi-live.json`): two components render the same `<img className="card-img">`, only one without `alt`. Ramah maps each element by its own tokens and, on a tie, by its parent's text ("Our team" vs "Our menu"): `4 → 0`, the alt and link fixes landed in `src/components/Card.jsx`, the label and contrast in `src/App.jsx`, `Menu.jsx` untouched. The same app runs in CI (`react-e2e` job, real Vite dev server, fake model).
@@ -280,19 +280,18 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - Alt text and contrast fixes are suggestions for a human to review.
 - Contrast over background images or gradients is handled only with `--incomplete`, and only by adding a solid background behind the text (always marked for review: it changes the design).
 - Patches that keep an inline handler or `<script>` (common on legacy pages) are rejected by the script check and marked "needs human".
-- Pages behind a login are not supported. iframe and shadow-DOM targets are skipped.
+- Pages behind a login need a Playwright storage state file (`--storage-state state.json`, saved once from a logged-in browser); URL mode only, not framework/repo mode. Violations inside open shadow roots and same-origin iframes are scanned and fixed (targets are written `#host >>> #btn` and resolved through `shadowRoot` / `contentDocument`); cross-origin iframes and iframes inside a shadow root are still skipped, and vision images for iframe targets fall back to text-only.
 - `--crawl` follows same-origin links breadth first; the live dashboard streams the first page, the other pages are in their `run.json` files and the report.
 - The keyboard walk approximates the accessible name (aria-labelledby, aria-label, label, text, image alt, title); it is a check of what a user lands on, not a screen-reader test.
 - Each run is capped at 60 fix jobs, so very large pages keep a remainder (real-site-1 has 333 baseline nodes, so most stay unfixed by design).
 
 ## Roadmap
 
-Every item from the previous roadmap is built (see "Roadmap items, measured" above). Next:
+Every item from the previous roadmap is built (see "Roadmap items, measured" above and "v1.5 additions" below). Next:
 
-1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
+1. Component-level mapping via source maps (framework mode still maps by tokens).
 2. Publish a human-labelled precision set: open the replay site, mark each fix ✓/✗, "Export review", then `ramah precision decisions.json`. This needs human reviewers; Ramah does not label its own fixes.
-3. WordPress: allow the one PHP call themes use for the language (`language_attributes()`) as a recognised, allowlisted edit.
-4. Exercise the action's `pull_request` comment path (the repo-mode PR itself is tested end to end).
+3. A hosted, multi-tenant service (accounts, scheduled scans, org dashboards) — a separate product, not a CLI feature.
 
 ## Credits
 
