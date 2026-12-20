@@ -190,6 +190,8 @@ async function main(): Promise<void> {
     parallel?: string;
     spa?: boolean;
     lang?: string;
+    'storage-state'?: string;
+    sarif?: string;
   };
   let positionals: string[];
   try {

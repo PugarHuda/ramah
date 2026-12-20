@@ -64,9 +64,8 @@ export async function scanPage(page: Page): Promise<ViolationNode[]> {
       WCAG_TAGS,
     );
     const nodes = normalizeAxe(results);
-    const frames: { chain: string[]; results: any }[] = await page
-      .evaluate(FRAME_SCAN_SRC(WCAG_TAGS, axe.source))
-      .catch(() => []);
+    const frames = ((await page.evaluate(FRAME_SCAN_SRC(WCAG_TAGS, axe.source)).catch(() => [])) ??
+      []) as { chain: string[]; results: any }[];
     for (const f of frames ?? []) {
       nodes.push(...normalizeAxe(f.results, f.chain.join(' >>> ')));
     }
