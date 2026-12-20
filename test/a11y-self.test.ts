@@ -137,18 +137,18 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await page.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href);
     const total = await page.locator('.slide').count();
-    assert.equal(total, 12);
+    assert.equal(total, 13);
     // every slide carries its own clip and the narration for the presenter window
     assert.equal(await page.locator('.slide > video.clip').count(), total);
     assert.equal(await page.locator('.slide > aside.notes').count(), total);
     for (let i = 1; i <= total; i++) {
       assert.equal(await page.locator('#count').textContent(), `${i} / ${total}`);
       const clip = await page.locator('.slide.active > video.clip').getAttribute('src');
-      assert.match(clip ?? '', /^clips\/[a-z]+\.mp4$/, `slide ${i} loads its own clip`);
+      assert.match(clip ?? '', /^clips\/[a-z-]+\.mp4$/, `slide ${i} loads its own clip`);
       const nodes = await scanPage(page);
       assert.deepEqual(nodes.map((n) => `${n.ruleId} ${n.target}`), [], `slide ${i} has axe violations`);
       if (i < total) await page.keyboard.press('ArrowRight');
-      if (i === 1) assert.match((await page.textContent('#live')) ?? '', /^Slide 2 of 12: /, 'slide change is announced');
+      if (i === 1) assert.match((await page.textContent('#live')) ?? '', /^Slide 2 of 13: /, 'slide change is announced');
     }
     // text view (T) hides the clips and shows the live HTML slides, also axe-clean
     await page.keyboard.press('t');
@@ -156,7 +156,7 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
     assert.deepEqual((await scanPage(page)).map((n) => `${n.ruleId} ${n.target}`), [], 'text view has axe violations');
     // presenter notes view renders the current slide's narration
     const notes = await browser.newPage({ viewport: { width: 1100, height: 760 } });
-    await notes.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href + '?notes#11');
+    await notes.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href + '?notes#12');
     assert.match((await notes.textContent('#nSay')) ?? '', /My favorite feature about Fireworks Nexus is/);
     assert.deepEqual((await scanPage(notes)).map((n) => `${n.ruleId} ${n.target}`), [], 'notes view has axe violations');
   } finally {
