@@ -155,3 +155,4 @@ test('context tokens pick the right component when the element markup repeats ac
   assert.ok(ctx.includes('Our menu'));
   assert.equal(rankSources(files, tokens, ctx)[0].path, 'src/components/MenuCard.jsx');
 });
+

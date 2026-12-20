@@ -214,7 +214,6 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 
 ### v1.3 additions (20 Dec 2026)
 
-- **Parallel framework pages**: when `--serve` contains `{port}` and several URLs are given, each page gets its own dev server on a free port and up to 3 pages run at once (`--parallel` sets the number).
 - **Trend in the PR / job summary**: `--history` also adds a one-line trend (last 8 runs, before → after) to `--summary-md`.
 - **Live Action demo**: the end-to-end runs live in [`PugarHuda/ramah-action-test`](https://github.com/PugarHuda/ramah-action-test): PR #1 (repo-mode fixes), PR #2 (dry-run PR comment), PR #3 (auto-merged). Its `ramah-pr` and `ramah-auto` workflows show the copy-paste setup.
 
@@ -276,7 +275,7 @@ Every item from the previous roadmap is built (see "Roadmap items, measured" abo
 
 1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
 2. Publish a human-labelled precision set built with `ramah precision`.
-3. Framework mode with one dev server per worker, so large apps are not fixed one job at a time.
+3. Framework mode in parallel: tried (one dev server per page with a `{port}` placeholder) and removed — pages that render the same component race on the same source file. Needs a copy of the repo per worker.
 4. Exercise the action's `pull_request` comment path (the repo-mode PR itself is tested end to end).
 
 ## Credits
