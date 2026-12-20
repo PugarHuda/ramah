@@ -158,6 +158,7 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
     const notes = await browser.newPage({ viewport: { width: 1100, height: 760 } });
     await notes.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href + '?notes#16');
     assert.match((await notes.textContent('#nSay')) ?? '', /My favorite feature about Fireworks Nexus is/);
+    assert.match((await notes.textContent('#nPace')) ?? '', /about \d+ s on this slide · target \d+:\d\d by the end/, 'pacing hint shown');
     assert.deepEqual((await scanPage(notes)).map((n) => `${n.ruleId} ${n.target}`), [], 'notes view has axe violations');
   } finally {
     await browser.close();
