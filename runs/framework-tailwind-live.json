@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "mode": "repo",
+  "target": "C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/react-app",
+  "startedAt": "2026-12-20T03:28:24.089Z",
+  "events": [
+    {
+      "t": 3349,
+      "type": "scan",
+      "target": "http://127.0.0.1:5199/",
+      "nodes": [
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "p",
+          "html": "<p class=\"text-gray-400\">Open daily 7am to 3pm</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#99a1af",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal"
+          },
+          "page": "http://127.0.0.1:5199/"
+        }
+      ]
+    },
+    {
+      "t": 3960,
+      "type": "working",
+      "jobId": "color-contrast-0"
+    },
+    {
+      "t": 7571,
+      "type": "attempt",
+      "jobId": "color-contrast-0",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 3431,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<p className=\"text-gray-400\">Open daily 7am to 3pm</p>",
+          "replace": "<p className=\"text-gray-700\">Open daily 7am to 3pm</p>",
+          "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text."
+      }
+    },
+    {
+      "t": 7571,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-0",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "p",
+              "html": "<p class=\"text-gray-400\">Open daily 7am to 3pm</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#99a1af",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal"
+              },
+              "page": "http://127.0.0.1:5199/"
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 3431,
+            "edit": {
+              "file": "src/App.jsx",
+              "search": "<p className=\"text-gray-400\">Open daily 7am to 3pm</p>",
+              "replace": "<p className=\"text-gray-700\">Open daily 7am to 3pm</p>",
+              "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text.",
+              "confidence": "high",
+              "needs_human_reason": null
+            },
+            "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 3431,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<p className=\"text-gray-400\">Open daily 7am to 3pm</p>",
+            "replace": "<p className=\"text-gray-700\">Open daily 7am to 3pm</p>",
+            "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text."
+        },
+        "reviewLabel": "review suggested"
+      }
+    },
+    {
+      "t": 8295,
+      "type": "final",
+      "metrics": {
+        "before": 1,
+        "fixed": 1,
+        "toReview": 1,
+        "remaining": 0,
+        "rejectedAttempts": 0,
+        "newViolations": 0,
+        "byImpact": {
+          "critical": {
+            "before": 0,
+            "after": 0
+          },
+          "serious": {
+            "before": 1,
+            "after": 0
+          },
+          "moderate": {
+            "before": 0,
+            "after": 0
+          },
+          "minor": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "ms": 8295
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job": {
+        "id": "color-contrast-0",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "p",
+            "html": "<p class=\"text-gray-400\">Open daily 7am to 3pm</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#99a1af",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal"
+            },
+            "page": "http://127.0.0.1:5199/"
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 3431,
+          "edit": {
+            "file": "src/App.jsx",
+            "search": "<p className=\"text-gray-400\">Open daily 7am to 3pm</p>",
+            "replace": "<p className=\"text-gray-700\">Open daily 7am to 3pm</p>",
+            "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 3431,
+        "edit": {
+          "file": "src/App.jsx",
+          "search": "<p className=\"text-gray-400\">Open daily 7am to 3pm</p>",
+          "replace": "<p className=\"text-gray-700\">Open daily 7am to 3pm</p>",
+          "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The muted gray-400 text (#99a1af) on the white background only reaches a 2.6:1 contrast ratio. Swapping the Tailwind utility to text-gray-700 (#374151) keeps the same visible text and layout while raising contrast to roughly 10:1, well above the WCAG AA 4.5:1 threshold for normal-size text."
+      },
+      "reviewLabel": "review suggested"
+    }
+  ],
+  "metrics": {
+    "before": 1,
+    "fixed": 1,
+    "toReview": 1,
+    "remaining": 0,
+    "rejectedAttempts": 0,
+    "newViolations": 0,
+    "byImpact": {
+      "critical": {
+        "before": 0,
+        "after": 0
+      },
+      "serious": {
+        "before": 1,
+        "after": 0
+      },
+      "moderate": {
+        "before": 0,
+        "after": 0
+      },
+      "minor": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "ms": 8295
+  },
+  "beforeHtml": "<!DOCTYPE html><html lang=\"en\"><head>\n  <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\"\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n  <script type=\"module\" src=\"/@vite/client\"></script>\n<meta charset=\"utf-8\"><title>Harbour Café</title><style type=\"text/css\" data-vite-dev-id=\"C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/react-app/src/index.css\">/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties;\n@layer theme, base, components, utilities;\n@layer theme {\n  :root, :host {\n    --font-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\",\n      \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\",\n      \"Segoe UI Symbol\", \"Noto Color Emoji\";\n    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\",\n      \"Courier New\", monospace;\n    --color-gray-400: oklch(70.7% 0.022 261.325);\n    --spacing: 0.25rem;\n    --text-2xl: 1.5rem;\n    --text-2xl--line-height: calc(2 / 1.5);\n    --font-weight-bold: 700;\n    --default-font-family: var(--font-sans);\n    --default-mono-font-family: var(--font-mono);\n  }\n}\n@layer base {\n  *, ::after, ::before, ::backdrop, ::file-selector-button {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n    border: 0 solid;\n  }\n  html, :host {\n    line-height: 1.5;\n    -webkit-text-size-adjust: 100%;\n    tab-size: 4;\n    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\");\n    font-feature-settings: var(--default-font-feature-settings, normal);\n    font-variation-settings: var(--default-font-variation-settings, normal);\n    -webkit-tap-highlight-color: transparent;\n  }\n  hr {\n    height: 0;\n    color: inherit;\n    border-top-width: 1px;\n  }\n  abbr:where([title]) {\n    -webkit-text-decoration: underline dotted;\n    text-decoration: underline dotted;\n  }\n  h1, h2, h3, h4, h5, h6 {\n    font-size: inherit;\n    font-weight: inherit;\n  }\n  a {\n    color: inherit;\n    -webkit-text-decoration: inherit;\n    text-decoration: inherit;\n  }\n  b, strong {\n    font-weight: bolder;\n  }\n  code, kbd, samp, pre {\n    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace);\n    font-feature-settings: var(--default-mono-font-feature-settings, normal);\n    font-variation-settings: var(--default-mono-font-variation-settings, normal);\n    font-size: 1em;\n  }\n  small {\n    font-size: 80%;\n  }\n  sub, sup {\n    font-size: 75%;\n    line-height: 0;\n    position: relative;\n    vertical-align: baseline;\n  }\n  sub {\n    bottom: -0.25em;\n  }\n  sup {\n    top: -0.5em;\n  }\n  table {\n    text-indent: 0;\n    border-color: inherit;\n    border-collapse: collapse;\n  }\n  :-moz-focusring:where(:not(iframe)) {\n    outline: auto;\n  }\n  progress {\n    vertical-align: baseline;\n  }\n  summary {\n    display: list-item;\n  }\n  ol, ul, menu {\n    list-style: none;\n  }\n  img, svg, video, canvas, audio, iframe, embed, object {\n    display: block;\n    vertical-align: middle;\n  }\n  img, video {\n    max-width: 100%;\n    height: auto;\n  }\n  button, input, select, optgroup, textarea, ::file-selector-button {\n    font: inherit;\n    font-feature-settings: inherit;\n    font-variation-settings: inherit;\n    letter-spacing: inherit;\n    color: inherit;\n    border-radius: 0;\n    background-color: transparent;\n    opacity: 1;\n  }\n  :where(select:is([multiple], [size])) optgroup {\n    font-weight: bolder;\n  }\n  :where(select:is([multiple], [size])) optgroup option {\n    padding-inline-start: 20px;\n  }\n  ::file-selector-button {\n    margin-inline-end: 4px;\n  }\n  ::placeholder {\n    opacity: 1;\n  }\n  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {\n    ::placeholder {\n      color: currentcolor;\n      @supports (color: color-mix(in lab, red, red)) {\n        color: color-mix(in oklab, currentcolor 50%, transparent);\n      }\n    }\n  }\n  textarea {\n    resize: vertical;\n  }\n  ::-webkit-search-decoration {\n    -webkit-appearance: none;\n  }\n  ::-webkit-date-and-time-value {\n    min-height: 1lh;\n    text-align: inherit;\n  }\n  ::-webkit-datetime-edit {\n    display: inline-flex;\n  }\n  ::-webkit-datetime-edit-fields-wrapper {\n    padding: 0;\n  }\n  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {\n    padding-block: 0;\n  }\n  ::-webkit-calendar-picker-indicator {\n    line-height: 1;\n  }\n  :-moz-ui-invalid {\n    box-shadow: none;\n  }\n  button, input:where([type=\"button\"], [type=\"reset\"], [type=\"submit\"]), ::file-selector-button {\n    appearance: button;\n  }\n  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {\n    height: auto;\n  }\n  [hidden]:where(:not([hidden=\"until-found\"])) {\n    display: none !important;\n  }\n}\n@layer utilities {\n  .p-6 {\n    padding: calc(var(--spacing) * 6);\n  }\n  .text-2xl {\n    font-size: var(--text-2xl);\n    line-height: var(--tw-leading, var(--text-2xl--line-height));\n  }\n  .font-bold {\n    --tw-font-weight: var(--font-weight-bold);\n    font-weight: var(--font-weight-bold);\n  }\n  .text-gray-400 {\n    color: var(--color-gray-400);\n  }\n}\n@property --tw-font-weight {\n  syntax: \"*\";\n  inherits: false;\n}\n@layer properties {\n  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {\n    *, ::before, ::after, ::backdrop {\n      --tw-font-weight: initial;\n    }\n  }\n}\n</style></head>\n<body><div id=\"root\"><main class=\"p-6\"><h1 class=\"text-2xl font-bold\">Harbour Café</h1><p class=\"text-gray-400\">Open daily 7am to 3pm</p></main></div><script type=\"module\" src=\"/src/main.jsx\"></script>\n</body></html>",
+  "afterHtml": "<!DOCTYPE html><html lang=\"en\"><head>\n  <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\"\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n  <script type=\"module\" src=\"/@vite/client\"></script>\n<meta charset=\"utf-8\"><title>Harbour Café</title><style type=\"text/css\" data-vite-dev-id=\"C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/react-app/src/index.css\">/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties;\n@layer theme, base, components, utilities;\n@layer theme {\n  :root, :host {\n    --font-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\",\n      \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\",\n      \"Segoe UI Symbol\", \"Noto Color Emoji\";\n    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\",\n      \"Courier New\", monospace;\n    --color-gray-400: oklch(70.7% 0.022 261.325);\n    --color-gray-700: oklch(37.3% 0.034 259.733);\n    --spacing: 0.25rem;\n    --text-2xl: 1.5rem;\n    --text-2xl--line-height: calc(2 / 1.5);\n    --font-weight-bold: 700;\n    --default-font-family: var(--font-sans);\n    --default-mono-font-family: var(--font-mono);\n  }\n}\n@layer base {\n  *, ::after, ::before, ::backdrop, ::file-selector-button {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n    border: 0 solid;\n  }\n  html, :host {\n    line-height: 1.5;\n    -webkit-text-size-adjust: 100%;\n    tab-size: 4;\n    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\");\n    font-feature-settings: var(--default-font-feature-settings, normal);\n    font-variation-settings: var(--default-font-variation-settings, normal);\n    -webkit-tap-highlight-color: transparent;\n  }\n  hr {\n    height: 0;\n    color: inherit;\n    border-top-width: 1px;\n  }\n  abbr:where([title]) {\n    -webkit-text-decoration: underline dotted;\n    text-decoration: underline dotted;\n  }\n  h1, h2, h3, h4, h5, h6 {\n    font-size: inherit;\n    font-weight: inherit;\n  }\n  a {\n    color: inherit;\n    -webkit-text-decoration: inherit;\n    text-decoration: inherit;\n  }\n  b, strong {\n    font-weight: bolder;\n  }\n  code, kbd, samp, pre {\n    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace);\n    font-feature-settings: var(--default-mono-font-feature-settings, normal);\n    font-variation-settings: var(--default-mono-font-variation-settings, normal);\n    font-size: 1em;\n  }\n  small {\n    font-size: 80%;\n  }\n  sub, sup {\n    font-size: 75%;\n    line-height: 0;\n    position: relative;\n    vertical-align: baseline;\n  }\n  sub {\n    bottom: -0.25em;\n  }\n  sup {\n    top: -0.5em;\n  }\n  table {\n    text-indent: 0;\n    border-color: inherit;\n    border-collapse: collapse;\n  }\n  :-moz-focusring:where(:not(iframe)) {\n    outline: auto;\n  }\n  progress {\n    vertical-align: baseline;\n  }\n  summary {\n    display: list-item;\n  }\n  ol, ul, menu {\n    list-style: none;\n  }\n  img, svg, video, canvas, audio, iframe, embed, object {\n    display: block;\n    vertical-align: middle;\n  }\n  img, video {\n    max-width: 100%;\n    height: auto;\n  }\n  button, input, select, optgroup, textarea, ::file-selector-button {\n    font: inherit;\n    font-feature-settings: inherit;\n    font-variation-settings: inherit;\n    letter-spacing: inherit;\n    color: inherit;\n    border-radius: 0;\n    background-color: transparent;\n    opacity: 1;\n  }\n  :where(select:is([multiple], [size])) optgroup {\n    font-weight: bolder;\n  }\n  :where(select:is([multiple], [size])) optgroup option {\n    padding-inline-start: 20px;\n  }\n  ::file-selector-button {\n    margin-inline-end: 4px;\n  }\n  ::placeholder {\n    opacity: 1;\n  }\n  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {\n    ::placeholder {\n      color: currentcolor;\n      @supports (color: color-mix(in lab, red, red)) {\n        color: color-mix(in oklab, currentcolor 50%, transparent);\n      }\n    }\n  }\n  textarea {\n    resize: vertical;\n  }\n  ::-webkit-search-decoration {\n    -webkit-appearance: none;\n  }\n  ::-webkit-date-and-time-value {\n    min-height: 1lh;\n    text-align: inherit;\n  }\n  ::-webkit-datetime-edit {\n    display: inline-flex;\n  }\n  ::-webkit-datetime-edit-fields-wrapper {\n    padding: 0;\n  }\n  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {\n    padding-block: 0;\n  }\n  ::-webkit-calendar-picker-indicator {\n    line-height: 1;\n  }\n  :-moz-ui-invalid {\n    box-shadow: none;\n  }\n  button, input:where([type=\"button\"], [type=\"reset\"], [type=\"submit\"]), ::file-selector-button {\n    appearance: button;\n  }\n  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {\n    height: auto;\n  }\n  [hidden]:where(:not([hidden=\"until-found\"])) {\n    display: none !important;\n  }\n}\n@layer utilities {\n  .p-6 {\n    padding: calc(var(--spacing) * 6);\n  }\n  .text-2xl {\n    font-size: var(--text-2xl);\n    line-height: var(--tw-leading, var(--text-2xl--line-height));\n  }\n  .font-bold {\n    --tw-font-weight: var(--font-weight-bold);\n    font-weight: var(--font-weight-bold);\n  }\n  .text-gray-400 {\n    color: var(--color-gray-400);\n  }\n  .text-gray-700 {\n    color: var(--color-gray-700);\n  }\n}\n@property --tw-font-weight {\n  syntax: \"*\";\n  inherits: false;\n}\n@layer properties {\n  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {\n    *, ::before, ::after, ::backdrop {\n      --tw-font-weight: initial;\n    }\n  }\n}\n</style></head>\n<body><div id=\"root\"><main class=\"p-6\"><h1 class=\"text-2xl font-bold\">Harbour Café</h1><p class=\"text-gray-700\">Open daily 7am to 3pm</p></main></div><script type=\"module\" src=\"/src/main.jsx?t=1797737309414\"></script>\n</body></html>",
+  "diff": "commit b48ed52870bf3b02b3dc96000371bdfe2f1d8807\nAuthor: Pugar Huda Mantoro <hudapugar@gmail.com>\nDate:   Sun Dec 20 10:28:32 2026 +0700\n\n    ramah: fix 1 accessibility violations\n    \n    Co-Authored-By: Claude via Fireworks Nexus Auto\n---\n src/App.jsx | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\ndiff --git a/src/App.jsx b/src/App.jsx\nindex 87c80ea..e2c09df 100644\n--- a/src/App.jsx\n+++ b/src/App.jsx\n@@ -3,7 +3,7 @@ export default function App() {\n   return (\n     <main className=\"p-6\">\n       <h1 className=\"text-2xl font-bold\">Harbour Café</h1>\n-      <p className=\"text-gray-400\">Open daily 7am to 3pm</p>\n+      <p className=\"text-gray-700\">Open daily 7am to 3pm</p>\n     </main>\n   );\n }",
+  "usage": {
+    "calls": 1,
+    "cachedCalls": 0,
+    "tokensIn": 542,
+    "tokensOut": 195,
+    "byModel": {
+      "deepseek-v4p1-flash-1214-ultrafast": {
+        "calls": 1,
+        "tokensIn": 542,
+        "tokensOut": 195
+      }
+    }
+  },
+  "repo": {
+    "dir": "..\\..\\..\\Users\\pc\\AppData\\Local\\Temp\\claude\\s\\083378679505\\scratchpad\\react-app",
+    "branch": "ramah/fixes-20261220",
+    "remote": null
+  }
+}

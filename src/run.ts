@@ -36,6 +36,7 @@ export interface RunOptions {
   mobile?: boolean; // scan, fix and verify at a phone viewport (390×844, touch)
   both?: boolean; // also verify every fix at the phone viewport and report mobile before/after
   incomplete?: boolean; // also resolve contrast axe could not decide (text over images/gradients)
+  failRules?: string[]; // rule-scoped gate: these rules must not remain
   verifyCacheDir?: string; // reuse verify verdicts for an identical page + fix (the merge still re-checks)
   onEvent?: (e: RunEvent) => void;
 }
@@ -49,6 +50,12 @@ export function remainingAtOrAbove(m: Metrics, level: Impact): number {
 
 export const MOBILE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 export const NARROW = { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+
+/** Violations left whose rule is in `rules` (final scan), for rule-scoped gates. */
+export function remainingRules(final: ViolationNode[], rules: string[]): number {
+  const set = new Set(rules);
+  return final.filter((n) => set.has(n.ruleId)).length;
+}
 
 export function ruleFilter(only?: string[]): (n: ViolationNode) => boolean {
   if (!only?.length) return () => true;
@@ -80,6 +87,7 @@ export async function collectLinks(url: string, max: number): Promise<string[]> 
     for (let i = 0; i < found.length && found.length < max; i++) {
       try {
         await gotoAndSettle(page, found[i]);
+        await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       } catch {
         continue;
       }
@@ -285,7 +293,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     const images = new Map<string, string>();
     const translucent = new Set<string>();
     let pageTitle = '';
-    let incompleteNodes: { node: ViolationNode; fg: string }[] = [];
+    let incompleteNodes: { node: ViolationNode; fg: string; bg: string }[] = [];
     let keyboardBefore: KeyboardSummary = { stops: 0, unnamed: 0, unnamedExamples: [] };
     let keyboardAfter: KeyboardSummary = keyboardBefore;
 
@@ -307,7 +315,18 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
               return '#' + m.slice(0, 3).map((x) => Math.round(Number(x)).toString(16).padStart(2, '0')).join('');
             }, node.target)
             .catch(() => '');
-          if (fg) incompleteNodes.push({ node, fg });
+          const bg = await page
+            .evaluate((t) => {
+              for (let n = document.querySelector(t); n && n !== document.documentElement; n = n.parentElement) {
+                const m = getComputedStyle(n).backgroundColor.match(/\d+(\.\d+)?/g);
+                if (m && (m.length < 4 || Number(m[3]) === 1) && Number(m[0]) + Number(m[1]) + Number(m[2]) > 0) {
+                  return '#' + m.slice(0, 3).map((x) => Math.round(Number(x)).toString(16).padStart(2, '0')).join('');
+                }
+              }
+              return '';
+            }, node.target)
+            .catch(() => '');
+          if (fg) incompleteNodes.push({ node, fg, bg });
         }
       }
       pageTitle = titleText(
@@ -679,13 +698,15 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     // Contrast axe could not decide: try an opaque white, then black background with the nearest passing
     // text colour. Accepted only if axe can now decide and passes the node, and no rule rose.
     let incompleteResolved = 0;
-    for (const [k, { node, fg }] of incompleteNodes.entries()) {
+    for (const [k, { node, fg, bg: existingBg }] of incompleteNodes.entries()) {
       const job: Job = { id: `incomplete-contrast-${k}`, ruleId: 'color-contrast', nodes: [node] };
       emit({ type: 'working', jobId: job.id });
       const attempts: Attempt[] = [];
       let accepted: Attempt | undefined;
       const ratio = parseRatio(node.data?.expectedContrastRatio ?? '4.5:1');
-      for (const [i, bg] of ['#ffffff', '#000000'].entries()) {
+      // keep the element's own opaque background when it has one; otherwise white, then black
+      const backgrounds = [...new Set([existingBg, '#ffffff', '#000000'].filter(Boolean))];
+      for (const [i, bg] of backgrounds.entries()) {
         const start = Date.now();
         let fix: AppliedFix;
         try {
@@ -847,6 +868,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       mobileResult = { before: mobileBaseline.filter(keep).length, after: final.filter(keep).length };
     }
 
+    const failedRules = opts.failRules?.length ? remainingRules(finalScan.filter(keep), opts.failRules) : 0;
     const metrics = computeMetrics(baselineNodes, finalScan.filter(keep), results, Date.now() - t0);
     emit({ type: 'final', metrics });
 
@@ -864,6 +886,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
       keyboard: { before: keyboardBefore, after: keyboardAfter },
       ...(mobileResult ? { mobile: mobileResult } : {}),
       ...(incomplete ? { incomplete: { found: incompleteNodes.length, resolved: incompleteResolved } } : {}),
+      ...(opts.failRules?.length ? { failedRules } : {}),
     };
   } finally {
     await browser.close();

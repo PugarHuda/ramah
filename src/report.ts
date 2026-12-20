@@ -106,6 +106,29 @@ export function appendHistory(file: string, runs: RunJson[]): HistoryPoint[] {
   return list;
 }
 
+/** Small bar chart of violating nodes before → after per history point (labelled; the table is the text alternative). */
+function trendSvg(history: HistoryPoint[]): string {
+  const w = 720;
+  const h = 180;
+  const max = Math.max(1, ...history.map((x) => x.before));
+  const slot = w / history.length;
+  const bar = Math.min(46, slot * 0.34);
+  const bars = history
+    .map((x, i) => {
+      const cx = i * slot + slot / 2;
+      const hb = Math.round((x.before / max) * 120);
+      const ha = Math.round((x.after / max) * 120);
+      return (
+        `<rect x="${cx - bar - 2}" y="${140 - hb}" width="${bar}" height="${hb}" rx="3" fill="#b9b9b9"/>` +
+        `<rect x="${cx + 2}" y="${140 - ha}" width="${bar}" height="${ha}" rx="3" fill="#2e8540"/>` +
+        `<text x="${cx}" y="${158}" text-anchor="middle" font-size="11" fill="#555">${esc(x.date.slice(5))}</text>` +
+        `<text x="${cx}" y="${174}" text-anchor="middle" font-size="11" fill="#555">${x.before}→${x.after}</text>`
+      );
+    })
+    .join('');
+  return `<svg role="img" aria-label="Trend: grey bars are violations before, green bars after, per run" viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;height:auto;margin-top:8px"><line x1="0" y1="140" x2="${w}" y2="140" stroke="#ccc"/>${bars}</svg>`;
+}
+
 /** Standalone, accessible HTML report an agency can hand to a client. */
 export function reportHtml(runs: RunJson[], title = 'Accessibility report', history: HistoryPoint[] = []): string {
   const t = totals(runs);
@@ -134,7 +157,7 @@ export function reportHtml(runs: RunJson[], title = 'Accessibility report', hist
               `<tr><th scope="row">${esc(h.date)}</th><td>${esc(h.target)}</td><td>${h.before}</td><td>${h.after}</td><td>${h.unnamedBefore === undefined ? '–' : `${h.unnamedBefore} → ${h.unnamedAfter ?? '–'}`}</td><td>${h.calls ?? '–'}</td></tr>`,
           )
           .join('')}</tbody>
-</table></section>`
+</table>${trendSvg(history)}</section>`
       : '';
   return `<!doctype html>
 <html lang="en">

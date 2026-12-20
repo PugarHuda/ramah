@@ -21,6 +21,7 @@ const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurre
        ramah precision <decisions.json> [...]                share of fixes reviewers accepted
   --dry-run          scan and list the jobs a run would create; no LLM calls, no API key
   --fail-on <impact> exit 3 if violations at or above minor|moderate|serious|critical remain (CI gate)
+  --fail-rules <r,r> exit 3 if any violation of these rules remains (e.g. image-alt,label)
   --crawl <n>        also fix up to n-1 same-origin pages linked from the start page
   --vision           attach an element screenshot to alt-text jobs
   --cache            reuse identical LLM answers and verify verdicts from .ramah/ (fast, cheap re-runs)
@@ -171,6 +172,7 @@ async function main(): Promise<void> {
     mobile?: boolean;
     both?: boolean;
     incomplete?: boolean;
+    'fail-rules'?: string;
     serve?: string;
     url?: string;
   };
@@ -202,6 +204,7 @@ async function main(): Promise<void> {
         mobile: { type: 'boolean' },
         both: { type: 'boolean' },
         incomplete: { type: 'boolean' },
+        'fail-rules': { type: 'string' },
         serve: { type: 'string' },
         url: { type: 'string' },
       },
@@ -215,6 +218,7 @@ async function main(): Promise<void> {
   const [first, second] = positionals;
   const failOn = parseImpact(values['fail-on']);
   const only = values.only?.split(',').map((r) => r.trim()).filter(Boolean);
+  const failRules = values['fail-rules']?.split(',').map((r) => r.trim()).filter(Boolean);
 
   if (first === 'replay') {
     if (!second) fail(`ramah: missing run.json for replay\n${USAGE}`, 2);
@@ -339,6 +343,7 @@ async function main(): Promise<void> {
   if (values['dry-run']) {
     const pages = crawl > 1 ? await collectLinks(target, crawl) : [target];
     let total = 0;
+    const md: string[] = ['## Ramah accessibility scan (dry run)', '', '| page | violating nodes | jobs |', '|---|---|---|'];
     for (const p of pages) {
       let r;
       try {
@@ -347,6 +352,7 @@ async function main(): Promise<void> {
         fail(`ramah: could not load ${p}: ${String((e as Error)?.message ?? e).split('\n')[0]}`, 1);
       }
       total += r.nodes.length;
+      md.push(`| ${p} | ${r.nodes.length} | ${r.jobs.length} |`);
       console.log(`${p}: ${r.nodes.length} violating nodes → ${r.jobs.length} jobs (${r.overLimit.length} over limit, ${r.unsupported.length} unsupported)`);
       const byRule = new Map<string, { nodes: number; impact: Impact }>();
       for (const n of r.nodes) {
@@ -361,8 +367,16 @@ async function main(): Promise<void> {
         const at = r.nodes.filter((n) => IMPACTS.indexOf(n.impact) >= IMPACTS.indexOf(failOn)).length;
         if (at > 0) process.exitCode = 3;
       }
+      if (failRules?.length && r.nodes.some((n) => failRules.includes(n.ruleId))) process.exitCode = 3;
     }
     if (pages.length > 1) console.log(`total: ${total} violating nodes on ${pages.length} pages`);
+    md.push('', `**${total}** violating nodes on ${pages.length} page${pages.length === 1 ? '' : 's'}. Scan only: no fixes applied.`, '');
+    if (values['summary-md']) {
+      fs.mkdirSync(path.dirname(path.resolve(values['summary-md'])), { recursive: true });
+      fs.writeFileSync(values['summary-md'], md.join('\n'));
+      console.log(`wrote ${values['summary-md']}`);
+    }
+    if (failRules?.length && process.exitCode === 3) fail(`ramah: violations of ${failRules.join(', ')} found (--fail-rules)`, 3);
     if (process.exitCode === 3) fail(`ramah: violations at or above "${failOn}" found (--fail-on)`, 3);
     return;
   }
@@ -403,6 +417,7 @@ async function main(): Promise<void> {
         mobile: values.mobile,
         both: values.both,
         incomplete: values.incomplete,
+        failRules,
         verifyCacheDir: values.cache ? path.join('.ramah', 'verify') : undefined,
         onEvent: dash && i === 0 ? (e) => dash.emit(e) : undefined,
       });
@@ -420,6 +435,7 @@ async function main(): Promise<void> {
     fs.writeFileSync(out, JSON.stringify(run, null, 2));
     console.log((pages.length > 1 ? `${pageUrl}\n  ` : '') + summary(run.metrics, out));
     if (run.usage) console.log((pages.length > 1 ? '  ' : '') + usageLine(run.usage));
+    if (failRules?.length && run.failedRules) console.log(`${pages.length > 1 ? '  ' : ''}rules still failing: ${failRules.join(', ')} (${run.failedRules} nodes)`);
     if (run.incomplete) console.log(`${pages.length > 1 ? '  ' : ''}undecided contrast (text over images/gradients): ${run.incomplete.resolved} of ${run.incomplete.found} resolved`);
     if (run.mobile) console.log(`${pages.length > 1 ? '  ' : ''}mobile (390×844): ${run.mobile.before} → ${run.mobile.after} violating nodes`);
     totals.before += run.metrics.before;
@@ -434,6 +450,11 @@ async function main(): Promise<void> {
   if (dash) {
     if (firstRun) dash.setRuns(allRuns);
     await new Promise(() => {});
+  }
+  if (failRules?.length) {
+    const left = allRuns.reduce((n, r) => n + (r.failedRules ?? 0), 0);
+    if (left > 0) fail(`ramah: ${left} violation(s) of ${failRules.join(', ')} remain (--fail-rules)`, 3);
+    console.log(`gate passed: no ${failRules.join(', ')} violations`);
   }
   if (failOn) {
     if (totals.atOrAbove > 0) fail(`ramah: ${totals.atOrAbove} violation(s) at or above "${failOn}" remain (--fail-on)`, 3);

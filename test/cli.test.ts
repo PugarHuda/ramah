@@ -108,3 +108,10 @@ test('cli rejects an unknown --fail-on level with code 2', async () => {
   const r = await runCli(['test/fixtures/head.html', '--dry-run', '--fail-on', 'high']);
   assert.equal(r.code, 2);
 });
+
+test('cli --dry-run --fail-rules gates on specific rules', async () => {
+  const bad = await runCli(['test/fixtures/head.html', '--dry-run', '--fail-rules', 'image-alt'], { FIREWORKS_API_KEY: '' });
+  assert.equal(bad.code, 3);
+  const ok = await runCli(['test/fixtures/head.html', '--dry-run', '--fail-rules', 'color-contrast'], { FIREWORKS_API_KEY: '' });
+  assert.equal(ok.code, 0, ok.stderr);
+});

@@ -337,6 +337,10 @@
     if (r.keyboard && r.keyboard.before && r.keyboard.after) {
       parts.push('keyboard: unnamed tab stops <b>' + num(r.keyboard.before.unnamed) + ' → ' + num(r.keyboard.after.unnamed) + '</b> of ' + num(r.keyboard.before.stops));
     }
+    if (r.mobile) parts.push('mobile 390px: <b>' + num(r.mobile.before) + ' → ' + num(r.mobile.after) + '</b>');
+    if (r.incomplete) parts.push('axe-undecided contrast: <b>' + num(r.incomplete.resolved) + ' of ' + num(r.incomplete.found) + '</b> resolved');
+    if (r.keyboard && r.keyboard.after && r.keyboard.after.orderChanged) parts.push('<b>tab order changed</b>');
+    if (r.merged) parts.push('<b>PR merged</b>');
     $('receipt').innerHTML = parts.join(' &nbsp;|&nbsp; ');
     $('receipt').hidden = parts.length === 0;
   }
