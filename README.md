@@ -22,6 +22,7 @@ See [JUDGE.md](JUDGE.md): a replay that needs no API key, an example PR, and the
 
 - Replay site (static, no API key): https://ramah-replay.vercel.app
 - Client report from a real 3-page run (what an agency hands its client): https://ramah-replay.vercel.app/report.html
+- Presentation slides (13 slides, video embedded, press F for fullscreen): https://ramah-replay.vercel.app/slides/
 - Example PR opened by repo mode on the demo site fork: https://github.com/PugarHuda/ramah-demo-site/pull/1
 
 ## Quickstart
