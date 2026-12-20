@@ -29,8 +29,17 @@ inputs:
     description: On pull_request events, post the summary as a PR comment.
     default: 'true'
   github-token:
-    description: Token used to comment on the PR.
+    description: Token used to comment on the PR, post the status check, update the issue and push history.
     default: ${{ github.token }}
+  status-check:
+    description: Post a commit status named "ramah/a11y" (success or failure) so it can be a required check.
+    default: 'true'
+  issue:
+    description: Keep one open issue "Ramah accessibility report" updated with the latest summary (for scheduled runs).
+    default: 'false'
+  history-branch:
+    description: Also commit run history to this branch (permanent trend, unlike the 7-day cache). Empty to disable.
+    default: ''
 runs:
   using: composite
   steps:
@@ -60,6 +69,10 @@ runs:
         RAMAH_ASSUME_PUSH: ${{ inputs.repo != '' && '1' || '' }}
         ACTION_PATH: ${{ github.action_path }}
         INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_STATUS: ${{ inputs.status-check }}
+        INPUT_ISSUE: ${{ inputs.issue }}
+        INPUT_HISTORY_BRANCH: ${{ inputs.history-branch }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
       run: |
@@ -92,6 +105,33 @@ runs:
           if [ -n "$PR_NUMBER" ] && [ "$INPUT_COMMENT" = "true" ]; then
             gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$summary" || echo "could not comment on PR #$PR_NUMBER"
           fi
+        fi
+        # named commit status, usable as a required check
+        if [ "$INPUT_STATUS" = "true" ]; then
+          state=success; desc="no blocking accessibility violations"
+          [ "$code" = "0" ] || { state=failure; desc="accessibility gate failed (exit $code)"; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" -f state="$state" -f context="ramah/a11y" -f description="$desc" -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null || echo "could not post status"
+        fi
+        # one rolling issue with the latest summary
+        if [ "$INPUT_ISSUE" = "true" ] && [ -f "$summary" ]; then
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "Ramah accessibility report in:title" --json number -q '.[0].number' || true)
+          if [ -n "$num" ]; then gh issue edit "$num" --repo "$GITHUB_REPOSITORY" --body-file "$summary" >/dev/null || true
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Ramah accessibility report" --body-file "$summary" >/dev/null || true; fi
+        fi
+        # permanent history on its own branch
+        if [ -n "$INPUT_HISTORY_BRANCH" ] && [ -f .ramah/history.json ] && [ -n "$INPUT_REPO$GITHUB_WORKSPACE" ]; then
+          ws="$GITHUB_WORKSPACE"; hb="$INPUT_HISTORY_BRANCH"
+          tmp="$(mktemp -d)"
+          if git -C "$ws" ls-remote --exit-code origin "refs/heads/$hb" >/dev/null 2>&1; then
+            git -C "$ws" fetch -q origin "$hb" && git -C "$ws" worktree add -q "$tmp" "origin/$hb"
+            ( cd "$tmp" && git checkout -q -B "$hb" )
+          else
+            git -C "$ws" worktree add -q --detach "$tmp" && ( cd "$tmp" && git checkout -q --orphan "$hb" && git rm -rq . >/dev/null 2>&1 || true )
+          fi
+          # merge: keep earlier points from the branch, add today's
+          node -e 'const fs=require("fs");const a=(()=>{try{return JSON.parse(fs.readFileSync(process.argv[1]+"/history.json","utf8"))}catch{return[]}})();const b=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));for(const p of b){const i=a.findIndex(x=>x.target===p.target&&x.date===p.date);if(i>=0)a[i]=p;else a.push(p)}fs.writeFileSync(process.argv[1]+"/history.json",JSON.stringify(a,null,2))' "$tmp" .ramah/history.json
+          ( cd "$tmp" && git add history.json && git -c user.name="ramah[bot]" -c user.email="ramah-bot@users.noreply.github.com" commit -qm "ramah: history $(date -u +%F)" && git push -q origin "HEAD:$hb" ) || echo "could not push history"
+          git -C "$ws" worktree remove --force "$tmp" || true
         fi
         exit $code
     - if: always() && inputs.dry-run != 'true'
