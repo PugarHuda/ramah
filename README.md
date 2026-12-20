@@ -214,6 +214,13 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 
 ### v1.3 additions (20 Dec 2026)
 
+- **Vue 3 SFC, live** (`runs/framework-vue-live.json`, Vite + Vue 3.5): `3 → 0` — alt (with vision) and the colour inside `<style scoped>` both in `src/components/HeroCard.vue`, the label in `src/App.vue`. The source validator now allows exactly one CSS edit form: a hex value change of `color`/`background-color` in an existing rule.
+- **CSS modules, live** (`runs/framework-cssmodules-live.json`): `1 → 0`, but the model set `style={{ color: '#767676' }}` in the JSX rather than editing `App.module.css` (the hashed class name does not match the module file's tokens). Correct and verified, not the ideal edit.
+- **Parallel framework mode**: with `--serve "… --port {port}"` and several paths (`--url /,/about`), each page gets its own **git worktree** and dev server (`--parallel`, default 3). Worker branches are merged into Ramah's branch (identical edits to a shared layout merge cleanly; a conflicting page is reported "needs human"), and every page is re-scanned on the merged sources before anything counts.
+- **Action: named status check, rolling issue, permanent history** (live on the test repo): commit status `ramah/a11y` (success/failure, usable as a required check, needs `statuses: write`), one open issue "Ramah accessibility report" kept up to date (`issue: 'true'`, needs `issues: write`), and `history-branch: ramah-history` commits `history.json` to its own branch so the trend survives the 7-day cache.
+- **Dashboard**: status filter plus "✓ all shown" / "✗ all shown" bulk review.
+- **`--incomplete`** tries the gradient's average colour before white/black; **`--both`** reports the mobile baseline by rule and how many violations exist only on mobile; the verification cache key includes the node's parent markup.
+
 - **Trend in the PR / job summary**: `--history` also adds a one-line trend (last 8 runs, before → after) to `--summary-md`.
 - **Live Action demo**: the end-to-end runs live in [`PugarHuda/ramah-action-test`](https://github.com/PugarHuda/ramah-action-test): PR #1 (repo-mode fixes), PR #2 (dry-run PR comment), PR #3 (auto-merged). Its `ramah-pr` and `ramah-auto` workflows show the copy-paste setup.
 
@@ -275,7 +282,7 @@ Every item from the previous roadmap is built (see "Roadmap items, measured" abo
 
 1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
 2. Publish a human-labelled precision set built with `ramah precision`.
-3. Framework mode in parallel: tried (one dev server per page with a `{port}` placeholder) and removed — pages that render the same component race on the same source file. Needs a copy of the repo per worker.
+3. CSS modules: edit the `.module.css` file instead of falling back to an inline style.
 4. Exercise the action's `pull_request` comment path (the repo-mode PR itself is tested end to end).
 
 ## Credits

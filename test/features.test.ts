@@ -172,6 +172,8 @@ test('--both verifies on mobile too and reports mobile before/after', async () =
   const run = await runUrl({ url: headUrl, llm: altLlm(), both: true });
   assert.ok(run.mobile, 'run.mobile');
   assert.ok(run.mobile!.before >= 3, `mobile before ${run.mobile!.before}`);
+  assert.ok(run.mobile!.byRuleBefore && Object.keys(run.mobile!.byRuleBefore).length > 0, 'mobile baseline by rule');
+  assert.equal(typeof run.mobile!.mobileOnly, 'number');
   assert.equal(run.mobile!.after, 0);
   assert.equal(run.metrics.remaining + run.metrics.newViolations, 0);
 });
@@ -192,7 +194,8 @@ test('--incomplete resolves contrast axe could not decide (text over a gradient)
   assert.deepEqual(run.incomplete, { found: 1, resolved: 1 });
   const j = run.jobs.find((x) => x.job.id.startsWith('incomplete-contrast'))!;
   assert.equal(j.status, 'review');
-  assert.equal((j.accepted!.fix as { background?: string }).background, '#ffffff');
-  assert.match(run.afterHtml, /background-color: (#ffffff|rgb\(255, 255, 255\)) !important/);
+  // the gradient average (#3b3b3b-ish) is tried before white; either way a solid background is chosen
+  assert.ok((j.accepted!.fix as { background?: string }).background, 'solid background');
+  assert.match(run.afterHtml, /background-color: [^;]+ !important/);
   assert.equal(run.metrics.newViolations, 0);
 });

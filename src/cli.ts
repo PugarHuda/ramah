@@ -16,6 +16,7 @@ const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurre
              [--only <rule,rule>] [--crawl <n>] [--vision] [--mobile|--both] [--cache] [--fail-on <impact>] [--dry-run]
        ramah --repo <path|url> [--pr [--auto-merge]] [--vision] [--cache] [--fail-on <impact>]
        ramah --repo <path> --serve "<dev server cmd>" --url <page url> [--pr]   framework sources (JSX, Vue, PHP, templates)
+       ramah --repo <path> --serve "npm run dev -- --port {port}" --url /,/about [--parallel n]   one worktree + server per page
        ramah replay <run.json> [more.json ...]
        ramah apply <repo-run.json> <decisions.json> [--pr]   keep only the fixes a reviewer accepted
        ramah precision <decisions.json> [...]                share of fixes reviewers accepted
@@ -175,6 +176,7 @@ async function main(): Promise<void> {
     'fail-rules'?: string;
     serve?: string;
     url?: string;
+    parallel?: string;
   };
   let positionals: string[];
   try {
@@ -207,6 +209,7 @@ async function main(): Promise<void> {
         'fail-rules': { type: 'string' },
         serve: { type: 'string' },
         url: { type: 'string' },
+        parallel: { type: 'string' },
       },
     });
     values = parsed.values;
@@ -298,6 +301,7 @@ async function main(): Promise<void> {
         serve: values.serve,
         url: urls[0],
         urls,
+        parallel: parsePositiveInt(values.parallel, '--parallel'),
         llm,
         vision: values.vision,
         pr: values.pr,
@@ -437,7 +441,7 @@ async function main(): Promise<void> {
     if (run.usage) console.log((pages.length > 1 ? '  ' : '') + usageLine(run.usage));
     if (failRules?.length && run.failedRules) console.log(`${pages.length > 1 ? '  ' : ''}rules still failing: ${failRules.join(', ')} (${run.failedRules} nodes)`);
     if (run.incomplete) console.log(`${pages.length > 1 ? '  ' : ''}undecided contrast (text over images/gradients): ${run.incomplete.resolved} of ${run.incomplete.found} resolved`);
-    if (run.mobile) console.log(`${pages.length > 1 ? '  ' : ''}mobile (390×844): ${run.mobile.before} → ${run.mobile.after} violating nodes`);
+    if (run.mobile) console.log(`${pages.length > 1 ? '  ' : ''}mobile (390×844): ${run.mobile.before} → ${run.mobile.after} violating nodes${run.mobile.mobileOnly ? ` (${run.mobile.mobileOnly} only on mobile)` : ''}`);
     totals.before += run.metrics.before;
     totals.after += run.metrics.remaining + run.metrics.newViolations;
     if (failOn) totals.atOrAbove += remainingAtOrAbove(run.metrics, failOn);

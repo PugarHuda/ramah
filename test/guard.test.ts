@@ -151,3 +151,14 @@ test('sourceEditCheck allows Tailwind colour-utility swaps in className and noth
   assert.ok(sourceEditCheck(p, '<p className="mt-2 text-sm text-current">Open daily</p>'), 'current');
   assert.equal(sourceEditCheck(p, '<p className="mt-2 text-sm text-gray-700/90">Open daily</p>'), null, 'high alpha ok');
 });
+
+test('sourceEditCheck allows a hex colour change in a component CSS rule and nothing else there', async () => {
+  const { sourceEditCheck } = await import('../src/guard.ts');
+  assert.equal(sourceEditCheck('.hours { color: #999999; }', '.hours { color: #595959; }'), null);
+  assert.equal(sourceEditCheck('.btn { background-color: #ccc; }', '.btn { background-color: #333; }'), null);
+  assert.ok(sourceEditCheck('.hours { color: #999999; }', '.hours { color: #595959; display: none; }'), 'extra declaration');
+  assert.ok(sourceEditCheck('.hours { color: #999999; }', '.hours { color: transparent; }'), 'not hex');
+  assert.ok(sourceEditCheck('.hours { color: #999999; }', '.hours { color: #59595900; }'), 'alpha hex');
+  assert.ok(sourceEditCheck('.hours { width: #999999; }', '.hours { width: #595959; }'), 'not a colour property');
+  assert.ok(sourceEditCheck('.hours { color: #999999; }', '.hours { color: #595959; } .x { background: url(//e) }'), 'new rule');
+});

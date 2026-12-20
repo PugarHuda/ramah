@@ -126,11 +126,155 @@ export interface FrameworkOptions {
   /** ms to wait after writing a file before re-scanning (hot reload). */
   reloadMs?: number;
   vision?: boolean;
+  branch?: string; // internal: worker branch name
+  /** Pages at once when --serve has a {port} placeholder: each worker gets its own git worktree and dev server. */
+  parallel?: number;
   onEvent?: (e: RunEvent) => void;
   gh?: (args: string[]) => string;
 }
 
+async function freePort(): Promise<number> {
+  const net = await import('node:net');
+  return new Promise((resolve) => {
+    const srv = net.createServer().listen(0, '127.0.0.1', () => {
+      const p = (srv.address() as { port: number }).port;
+      srv.close(() => resolve(p));
+    });
+  });
+}
+
+/**
+ * Parallel framework mode. Each page runs in its own git worktree (its own copy of the sources) with its own
+ * dev server, so workers never edit the same file. Worker branches are merged into Ramah's branch; a page whose
+ * merge conflicts is reported "needs human", and every page is re-scanned on the merged sources before counting.
+ */
+async function runFrameworkParallel(opts: FrameworkOptions, paths: string[]): Promise<RunJson> {
+  const { input, serve, pr = false } = opts;
+  const t0 = Date.now();
+  const { dir, remote } = await prepareRepo(input);
+  const base = git(dir, ['rev-parse', 'HEAD']);
+  {
+    // the worker copies live under .ramah/ in the repo; never let git see them
+    const common = path.resolve(dir, git(dir, ['rev-parse', '--git-common-dir']));
+    const ex = path.join(common, 'info', 'exclude');
+    fs.mkdirSync(path.dirname(ex), { recursive: true });
+    const cur = fs.existsSync(ex) ? fs.readFileSync(ex, 'utf8') : '';
+    if (!/^\.ramah\/?$/m.test(cur)) fs.appendFileSync(ex, '\n.ramah/\n');
+  }
+  const branch = `ramah/fixes-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+  const { pool } = await import('./run.ts');
+  const workers = await pool(paths, Math.min(paths.length, opts.parallel ?? 3), async (p) => {
+    const k = paths.indexOf(p);
+    const wt = path.join(dir, '.ramah', 'worktrees', `w${k}`);
+    fs.rmSync(wt, { recursive: true, force: true });
+    git(dir, ['worktree', 'add', '-q', '-f', '--detach', wt, base]);
+    // reuse installed dependencies instead of reinstalling per worker
+    const nm = path.join(dir, 'node_modules');
+    if (fs.existsSync(nm) && !fs.existsSync(path.join(wt, 'node_modules'))) {
+      // keep the link out of git status (worktrees share the repo's info/exclude)
+      const common = path.resolve(dir, git(dir, ['rev-parse', '--git-common-dir']));
+      const ex = path.join(common, 'info', 'exclude');
+      fs.mkdirSync(path.dirname(ex), { recursive: true });
+      const cur = fs.existsSync(ex) ? fs.readFileSync(ex, 'utf8') : '';
+      if (!/^node_modules$/m.test(cur)) fs.appendFileSync(ex, '\nnode_modules\n');
+      fs.symlinkSync(nm, path.join(wt, 'node_modules'), 'junction');
+    }
+    const port = await freePort();
+    const u = `http://127.0.0.1:${port}${p.startsWith('/') ? p : '/' + p}`;
+    const run = await runFramework({ ...opts, input: wt, serve: serve.replace(/\{port\}/g, String(port)), url: u, urls: [u], pr: false, branch: `ramah/worker-${k}` });
+    return { k, p, wt, run };
+  });
+  git(dir, ['checkout', '-B', branch, base]);
+  const conflicts = new Set<number>();
+  for (const w of workers) {
+    if (!w.run.diff) continue;
+    try {
+      git(dir, ['-c', 'user.name=ramah', '-c', 'user.email=ramah@users.noreply.github.com', 'merge', '--no-edit', '-q', `ramah/worker-${w.k}`]);
+    } catch {
+      git(dir, ['merge', '--abort'], true);
+      conflicts.add(w.k);
+    }
+  }
+  // re-scan every page on the merged sources with one dev server
+  const port = await freePort();
+  const child = spawn(serve.replace(/\{port\}/g, String(port)), { cwd: dir, shell: true, stdio: 'ignore', detached: process.platform !== 'win32' });
+  const browser = await chromium.launch();
+  const baseline: ViolationNode[] = [];
+  const final: ViolationNode[] = [];
+  const jobs: JobResult[] = [];
+  try {
+    for (const w of workers) {
+      const u = `http://127.0.0.1:${port}${w.p.startsWith('/') ? w.p : '/' + w.p}`;
+      await waitForServer(u, 60_000, child);
+      const scanEv = w.run.events.find((e) => e.type === 'scan') as any;
+      for (const n of scanEv?.nodes ?? []) baseline.push({ ...n, page: w.p });
+      const page = await browser.newPage();
+      await page.goto(u, { waitUntil: 'load' });
+      await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+      await settle(page);
+      for (const n of await scanPage(page)) final.push({ ...n, page: w.p });
+      await page.close();
+      for (const j of w.run.jobs) {
+        const jj: JobResult = { ...j, job: { ...j.job, id: `w${w.k}-${j.job.id}`, nodes: j.job.nodes.map((n) => ({ ...n, page: w.p })) } };
+        if (conflicts.has(w.k) && jj.accepted) {
+          jj.status = 'needs_human';
+          jj.reason = 'merge conflict with another page’s fix';
+          delete jj.reviewLabel;
+        }
+        jobs.push(jj);
+      }
+    }
+  } finally {
+    await browser.close();
+    try {
+      if (process.platform === 'win32') spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+      else process.kill(-child.pid!, 'SIGTERM');
+    } catch {}
+    for (const w of workers) git(dir, ['worktree', 'remove', '--force', w.wt], true);
+    for (const w of workers) git(dir, ['branch', '-D', `ramah/worker-${w.k}`], true);
+  }
+  const key = (n: ViolationNode) => `${n.page ?? ''}|${n.ruleId}|${n.target}`;
+  const metrics = computeMetrics(baseline, final, jobs, Date.now() - t0, key);
+  const usage = workers.reduce(
+    (acc, w) => {
+      const u = w.run.usage;
+      acc.calls += u?.calls ?? 0;
+      acc.cachedCalls += u?.cachedCalls ?? 0;
+      acc.tokensIn += u?.tokensIn ?? 0;
+      acc.tokensOut += u?.tokensOut ?? 0;
+      for (const [k, m] of Object.entries(u?.byModel ?? {})) {
+        const t = (acc.byModel[k] ??= { calls: 0, tokensIn: 0, tokensOut: 0 });
+        t.calls += m.calls;
+        t.tokensIn += m.tokensIn;
+        t.tokensOut += m.tokensOut;
+      }
+      return acc;
+    },
+    { calls: 0, cachedCalls: 0, tokensIn: 0, tokensOut: 0, byModel: {} } as NonNullable<RunJson['usage']>,
+  );
+  const diff = git(dir, ['diff', '--stat', '-p', `${base}..HEAD`], true);
+  if (diff) fs.writeFileSync(path.resolve('ramah.patch'), git(dir, ['format-patch', '--stdout', `${base}..HEAD`]) + '\n');
+  const run: RunJson = {
+    version: 1,
+    mode: 'repo',
+    target: input,
+    startedAt: new Date(t0).toISOString(),
+    events: workers.flatMap((w) => w.run.events),
+    jobs,
+    metrics,
+    beforeHtml: workers[0]?.run.beforeHtml ?? '',
+    afterHtml: workers[0]?.run.afterHtml ?? '',
+    diff,
+    usage,
+    repo: { dir: path.relative(process.cwd(), dir) || '.', branch, remote },
+  };
+  if (pr && diff) await openPr({ dir, branch, remote, input, run, gh: opts.gh });
+  return run;
+}
+
 export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
+  const paths0 = opts.urls?.length ? opts.urls : [opts.url];
+  if (paths0.length > 1 && opts.serve.includes('{port}') && !opts.branch) return runFrameworkParallel(opts, paths0);
   const { input, serve, url, pr = false, maxJobs = 60, reloadMs = 800, onEvent } = opts;
   const { llm, usage } = metered(opts.llm);
   const t0 = Date.now();
@@ -143,7 +287,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
   };
 
   const { dir, remote } = await prepareRepo(input);
-  const branch = `ramah/fixes-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+  const branch = opts.branch ?? `ramah/fixes-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
   git(dir, ['checkout', '-B', branch]);
   // ponytail: shell command from the user's own CLI flag, run in their repo (like an npm script)
   const child = spawn(serve, { cwd: dir, shell: true, stdio: 'ignore', detached: process.platform !== 'win32' });

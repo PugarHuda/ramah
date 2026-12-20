@@ -320,6 +320,16 @@ export function sourceEditCheck(search: string, replace: string): string | null 
     const av0 = attrValueAt(search, h.aPos);
     const bv0 = attrValueAt(replace, h.bPos);
     if (av0 && bv0 && av0.name === 'style' && bv0.name === 'style' && JSX_HEX_STYLE.test(bv0.value)) continue;
+    // CSS in a component <style> block (Vue/Svelte SFC): only a hex colour value of color/background-color may change
+    if (
+      /^[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(h.del) &&
+      /^[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(h.ins) &&
+      /(^|[;{\s])(color|background-color)\s*:\s*#$/.test(search.slice(0, h.aPos)) &&
+      /^\s*(;|\}|!important)/.test(search.slice(h.aPos + h.del.length)) &&
+      !/[<>]/.test(search)
+    ) {
+      continue;
+    }
     if (insideCode(search, h.aPos) || insideCode(replace, h.bPos)) return 'edit changes code inside an expression or template tag';
     // changing the text of an existing quoted attribute value (alt="Old" → alt="New") is a text edit;
     // only wording attributes qualify, never href/src/style/class or bindings

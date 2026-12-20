@@ -293,7 +293,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     const images = new Map<string, string>();
     const translucent = new Set<string>();
     let pageTitle = '';
-    let incompleteNodes: { node: ViolationNode; fg: string; bg: string }[] = [];
+    let incompleteNodes: { node: ViolationNode; fg: string; bg: string; avg?: string }[] = [];
     let keyboardBefore: KeyboardSummary = { stops: 0, unnamed: 0, unnamedExamples: [] };
     let keyboardAfter: KeyboardSummary = keyboardBefore;
 
@@ -326,7 +326,22 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
               return '';
             }, node.target)
             .catch(() => '');
-          if (fg) incompleteNodes.push({ node, fg, bg });
+          // gradient: its average colour keeps the design closest (tried after the element's own solid colour)
+          const avg = await page
+            .evaluate((t) => {
+              for (let n = document.querySelector(t); n && n !== document.documentElement; n = n.parentElement) {
+                const bi = getComputedStyle(n).backgroundImage;
+                if (!bi || bi === 'none' || !/gradient/.test(bi)) continue;
+                const cols = [...bi.matchAll(/rgba?\(([^)]+)\)/g)].map((m) => m[1].split(',').map((x) => Number(x.trim())));
+                const opaque = cols.filter((c) => c.length < 4 || c[3] === 1);
+                if (!opaque.length) return '';
+                const mean = [0, 1, 2].map((i) => Math.round(opaque.reduce((s, c) => s + c[i], 0) / opaque.length));
+                return '#' + mean.map((x) => x.toString(16).padStart(2, '0')).join('');
+              }
+              return '';
+            }, node.target)
+            .catch(() => '');
+          if (fg) incompleteNodes.push({ node, fg, bg, avg });
         }
       }
       pageTitle = titleText(
@@ -467,7 +482,7 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
             // Per job: the same fix on the same nodes against the same rule counts is the same question,
             // even when unrelated page content changed. The merge and final scan always run fresh.
             createHash('sha256')
-              .update(JSON.stringify([ctxOpts, both, countsKey, job.ruleId, job.nodes.map((n) => [n.target, n.html]), fix, beforeFacts]))
+              .update(JSON.stringify([ctxOpts, both, countsKey, job.ruleId, job.nodes.map((n) => [n.target, n.html]), contexts.get(job.id) ?? '', fix, beforeFacts]))
               .digest('hex') + '.json',
           )
         : null;
@@ -698,14 +713,14 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
     // Contrast axe could not decide: try an opaque white, then black background with the nearest passing
     // text colour. Accepted only if axe can now decide and passes the node, and no rule rose.
     let incompleteResolved = 0;
-    for (const [k, { node, fg, bg: existingBg }] of incompleteNodes.entries()) {
+    for (const [k, { node, fg, bg: existingBg, avg }] of incompleteNodes.entries()) {
       const job: Job = { id: `incomplete-contrast-${k}`, ruleId: 'color-contrast', nodes: [node] };
       emit({ type: 'working', jobId: job.id });
       const attempts: Attempt[] = [];
       let accepted: Attempt | undefined;
       const ratio = parseRatio(node.data?.expectedContrastRatio ?? '4.5:1');
       // keep the element's own opaque background when it has one; otherwise white, then black
-      const backgrounds = [...new Set([existingBg, '#ffffff', '#000000'].filter(Boolean))];
+      const backgrounds = [...new Set([existingBg, avg ?? '', '#ffffff', '#000000'].filter(Boolean))];
       for (const [i, bg] of backgrounds.entries()) {
         const start = Date.now();
         let fix: AppliedFix;
@@ -865,7 +880,20 @@ export async function runUrl(opts: RunOptions): Promise<RunJson> {
         },
         MOBILE,
       );
-      mobileResult = { before: mobileBaseline.filter(keep).length, after: final.filter(keep).length };
+      const byRule = (nodes: ViolationNode[]) => {
+        const m: Record<string, number> = {};
+        for (const n of nodes) m[n.ruleId] = (m[n.ruleId] ?? 0) + 1;
+        return m;
+      };
+      // separate mobile baseline: violations that exist only at the phone viewport
+      const desktopKeys = new Set(allBaseline.map(nodeKey));
+      mobileResult = {
+        before: mobileBaseline.filter(keep).length,
+        after: final.filter(keep).length,
+        byRuleBefore: byRule(mobileBaseline.filter(keep)),
+        byRuleAfter: byRule(final.filter(keep)),
+        mobileOnly: mobileBaseline.filter(keep).filter((n) => !desktopKeys.has(nodeKey(n))).length,
+      };
     }
 
     const failedRules = opts.failRules?.length ? remainingRules(finalScan.filter(keep), opts.failRules) : 0;

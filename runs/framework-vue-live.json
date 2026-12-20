@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "mode": "repo",
+  "target": "C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/vue-app",
+  "startedAt": "2026-12-20T03:49:45.791Z",
+  "events": [
+    {
+      "t": 1918,
+      "type": "scan",
+      "target": "http://127.0.0.1:5198/",
+      "nodes": [
+        {
+          "ruleId": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "target": "p",
+          "html": "<p data-v-1e7662fb=\"\" class=\"hours\">Open daily 7am to 3pm</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": {
+            "fgColor": "#999999",
+            "bgColor": "#ffffff",
+            "expectedContrastRatio": "4.5:1",
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal"
+          },
+          "page": "http://127.0.0.1:5198/"
+        },
+        {
+          "ruleId": "image-alt",
+          "impact": "critical",
+          "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "target": "img",
+          "html": "<img data-v-1e7662fb=\"\" src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+          "page": "http://127.0.0.1:5198/"
+        },
+        {
+          "ruleId": "label",
+          "impact": "critical",
+          "description": "Ensure every form element has a label",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "target": "#newsletter",
+          "html": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+          "page": "http://127.0.0.1:5198/"
+        }
+      ]
+    },
+    {
+      "t": 2639,
+      "type": "working",
+      "jobId": "image-alt-0"
+    },
+    {
+      "t": 5489,
+      "type": "attempt",
+      "jobId": "image-alt-0",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2849,
+        "edit": {
+          "file": "src/components/HeroCard.vue",
+          "search": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" />",
+          "replace": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on the water under an orange sun\" />",
+          "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot."
+      }
+    },
+    {
+      "t": 5490,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "image-alt-0",
+          "ruleId": "image-alt",
+          "nodes": [
+            {
+              "ruleId": "image-alt",
+              "impact": "critical",
+              "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+              "target": "img",
+              "html": "<img data-v-1e7662fb=\"\" src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "page": "http://127.0.0.1:5198/"
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+            "ms": 2849,
+            "edit": {
+              "file": "src/components/HeroCard.vue",
+              "search": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" />",
+              "replace": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on the water under an orange sun\" />",
+              "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot.",
+              "confidence": "high",
+              "needs_human_reason": null
+            },
+            "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2849,
+          "edit": {
+            "file": "src/components/HeroCard.vue",
+            "search": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" />",
+            "replace": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on the water under an orange sun\" />",
+            "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot."
+        },
+        "reviewLabel": "review suggested"
+      }
+    },
+    {
+      "t": 5490,
+      "type": "working",
+      "jobId": "label-1"
+    },
+    {
+      "t": 8031,
+      "type": "attempt",
+      "jobId": "label-1",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2541,
+        "edit": {
+          "file": "src/App.vue",
+          "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+          "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address for newsletter\" />",
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+      }
+    },
+    {
+      "t": 8031,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "label-1",
+          "ruleId": "label",
+          "nodes": [
+            {
+              "ruleId": "label",
+              "impact": "critical",
+              "description": "Ensure every form element has a label",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+              "target": "#newsletter",
+              "html": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "page": "http://127.0.0.1:5198/"
+            }
+          ]
+        },
+        "status": "fixed",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 2541,
+            "edit": {
+              "file": "src/App.vue",
+              "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+              "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address for newsletter\" />",
+              "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+              "confidence": "high",
+              "needs_human_reason": null
+            },
+            "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2541,
+          "edit": {
+            "file": "src/App.vue",
+            "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+            "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address for newsletter\" />",
+            "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+        }
+      }
+    },
+    {
+      "t": 8031,
+      "type": "working",
+      "jobId": "color-contrast-2"
+    },
+    {
+      "t": 12232,
+      "type": "attempt",
+      "jobId": "color-contrast-2",
+      "attempt": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 4086,
+        "edit": {
+          "file": "src/components/HeroCard.vue",
+          "search": ".hours { color: #999999; }",
+          "replace": ".hours { color: #595959; }",
+          "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged."
+      }
+    },
+    {
+      "t": 12232,
+      "type": "done",
+      "result": {
+        "job": {
+          "id": "color-contrast-2",
+          "ruleId": "color-contrast",
+          "nodes": [
+            {
+              "ruleId": "color-contrast",
+              "impact": "serious",
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+              "target": "p",
+              "html": "<p data-v-1e7662fb=\"\" class=\"hours\">Open daily 7am to 3pm</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "data": {
+                "fgColor": "#999999",
+                "bgColor": "#ffffff",
+                "expectedContrastRatio": "4.5:1",
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal"
+              },
+              "page": "http://127.0.0.1:5198/"
+            }
+          ]
+        },
+        "status": "review",
+        "attempts": [
+          {
+            "n": 1,
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "ms": 4086,
+            "edit": {
+              "file": "src/components/HeroCard.vue",
+              "search": ".hours { color: #999999; }",
+              "replace": ".hours { color: #595959; }",
+              "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged.",
+              "confidence": "high",
+              "needs_human_reason": null
+            },
+            "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged."
+          }
+        ],
+        "accepted": {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 4086,
+          "edit": {
+            "file": "src/components/HeroCard.vue",
+            "search": ".hours { color: #999999; }",
+            "replace": ".hours { color: #595959; }",
+            "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged."
+        },
+        "reviewLabel": "review suggested"
+      }
+    },
+    {
+      "t": 12961,
+      "type": "final",
+      "metrics": {
+        "before": 3,
+        "fixed": 3,
+        "toReview": 2,
+        "remaining": 0,
+        "rejectedAttempts": 0,
+        "newViolations": 0,
+        "byImpact": {
+          "critical": {
+            "before": 2,
+            "after": 0
+          },
+          "serious": {
+            "before": 1,
+            "after": 0
+          },
+          "moderate": {
+            "before": 0,
+            "after": 0
+          },
+          "minor": {
+            "before": 0,
+            "after": 0
+          }
+        },
+        "ms": 12961
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job": {
+        "id": "image-alt-0",
+        "ruleId": "image-alt",
+        "nodes": [
+          {
+            "ruleId": "image-alt",
+            "impact": "critical",
+            "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+            "target": "img",
+            "html": "<img data-v-1e7662fb=\"\" src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\">",
+            "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+            "page": "http://127.0.0.1:5198/"
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+          "ms": 2849,
+          "edit": {
+            "file": "src/components/HeroCard.vue",
+            "search": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" />",
+            "replace": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on the water under an orange sun\" />",
+            "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast +vision",
+        "ms": 2849,
+        "edit": {
+          "file": "src/components/HeroCard.vue",
+          "search": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" />",
+          "replace": "<img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on the water under an orange sun\" />",
+          "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The hero image had no alt attribute, so screen readers had no text alternative. Added concise alt text describing the sailboat illustration shown in the screenshot."
+      },
+      "reviewLabel": "review suggested"
+    },
+    {
+      "job": {
+        "id": "label-1",
+        "ruleId": "label",
+        "nodes": [
+          {
+            "ruleId": "label",
+            "impact": "critical",
+            "description": "Ensure every form element has a label",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+            "target": "#newsletter",
+            "html": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\">",
+            "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+            "page": "http://127.0.0.1:5198/"
+          }
+        ]
+      },
+      "status": "fixed",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2541,
+          "edit": {
+            "file": "src/App.vue",
+            "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+            "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address for newsletter\" />",
+            "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 2541,
+        "edit": {
+          "file": "src/App.vue",
+          "search": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />",
+          "replace": "<input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address for newsletter\" />",
+          "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout."
+      }
+    },
+    {
+      "job": {
+        "id": "color-contrast-2",
+        "ruleId": "color-contrast",
+        "nodes": [
+          {
+            "ruleId": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "target": "p",
+            "html": "<p data-v-1e7662fb=\"\" class=\"hours\">Open daily 7am to 3pm</p>",
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "data": {
+              "fgColor": "#999999",
+              "bgColor": "#ffffff",
+              "expectedContrastRatio": "4.5:1",
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal"
+            },
+            "page": "http://127.0.0.1:5198/"
+          }
+        ]
+      },
+      "status": "review",
+      "attempts": [
+        {
+          "n": 1,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 4086,
+          "edit": {
+            "file": "src/components/HeroCard.vue",
+            "search": ".hours { color: #999999; }",
+            "replace": ".hours { color: #595959; }",
+            "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged.",
+            "confidence": "high",
+            "needs_human_reason": null
+          },
+          "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged."
+        }
+      ],
+      "accepted": {
+        "n": 1,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "ms": 4086,
+        "edit": {
+          "file": "src/components/HeroCard.vue",
+          "search": ".hours { color: #999999; }",
+          "replace": ".hours { color: #595959; }",
+          "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged.",
+          "confidence": "high",
+          "needs_human_reason": null
+        },
+        "explanation": "The hours text used #999999 on a white background, giving only 2.84:1 contrast. Darkening the text color to #595959 raises the contrast to about 7:1, which comfortably exceeds the WCAG 2 AA 4.5:1 requirement for normal-size text while keeping the same muted gray appearance and all visible text unchanged."
+      },
+      "reviewLabel": "review suggested"
+    }
+  ],
+  "metrics": {
+    "before": 3,
+    "fixed": 3,
+    "toReview": 2,
+    "remaining": 0,
+    "rejectedAttempts": 0,
+    "newViolations": 0,
+    "byImpact": {
+      "critical": {
+        "before": 2,
+        "after": 0
+      },
+      "serious": {
+        "before": 1,
+        "after": 0
+      },
+      "moderate": {
+        "before": 0,
+        "after": 0
+      },
+      "minor": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "ms": 12961
+  },
+  "beforeHtml": "<!DOCTYPE html><html lang=\"en\"><head>\n  <script type=\"module\" src=\"/@vite/client\"></script>\n<meta charset=\"utf-8\"><title>Harbour Café</title><style type=\"text/css\" data-vite-dev-id=\"C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/vue-app/src/components/HeroCard.vue?vue&amp;type=style&amp;index=0&amp;scoped=1e7662fb&amp;lang.css\">\n.hours[data-v-1e7662fb] { color: #999999;\n}\r\n</style></head>\n<body><div id=\"app\" data-v-app=\"\"><main><h1>Harbour Café</h1><section data-v-1e7662fb=\"\" class=\"hero\"><img data-v-1e7662fb=\"\" src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\"><p data-v-1e7662fb=\"\" class=\"hours\">Open daily 7am to 3pm</p></section><form action=\"/subscribe\"><input type=\"email\" name=\"newsletter_email\" id=\"newsletter\"><button type=\"submit\">Join</button></form></main></div><script type=\"module\" src=\"/src/main.js\"></script>\n</body></html>",
+  "afterHtml": "<!DOCTYPE html><html lang=\"en\"><head>\n  <script type=\"module\" src=\"/@vite/client\"></script>\n<meta charset=\"utf-8\"><title>Harbour Café</title><style type=\"text/css\" data-vite-dev-id=\"C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/vue-app/src/components/HeroCard.vue?vue&amp;type=style&amp;index=0&amp;scoped=1e7662fb&amp;lang.css\">\n.hours[data-v-1e7662fb] { color: #595959;\n}\r\n</style></head>\n<body><div id=\"app\" data-v-app=\"\"><main><h1>Harbour Café</h1><section data-v-1e7662fb=\"\" class=\"hero\"><img data-v-1e7662fb=\"\" src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on the water under an orange sun\"><p data-v-1e7662fb=\"\" class=\"hours\">Open daily 7am to 3pm</p></section><form action=\"/subscribe\"><input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address for newsletter\"><button type=\"submit\">Join</button></form></main></div><script type=\"module\" src=\"/src/main.js?t=1797738595805\"></script>\n</body></html>",
+  "diff": "commit 4e95e58cd1b2023fe98959ee6913d3179f352c79\nAuthor: Pugar Huda Mantoro <hudapugar@gmail.com>\nDate:   Sun Dec 20 10:49:58 2026 +0700\n\n    ramah: fix 3 accessibility violations\n    \n    Co-Authored-By: Claude via Fireworks Nexus Auto\n---\n src/App.vue                 | 2 +-\n src/components/HeroCard.vue | 4 ++--\n 2 files changed, 3 insertions(+), 3 deletions(-)\n\ndiff --git a/src/App.vue b/src/App.vue\nindex a15faec..80dea04 100644\n--- a/src/App.vue\n+++ b/src/App.vue\n@@ -7,7 +7,7 @@ import HeroCard from './components/HeroCard.vue';\n     <h1>Harbour Café</h1>\n     <HeroCard />\n     <form action=\"/subscribe\">\n-      <input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" />\n+      <input type=\"email\" name=\"newsletter_email\" id=\"newsletter\" aria-label=\"Email address for newsletter\" />\n       <button type=\"submit\">Join</button>\n     </form>\n   </main>\ndiff --git a/src/components/HeroCard.vue b/src/components/HeroCard.vue\nindex f209d16..e80cbf2 100644\n--- a/src/components/HeroCard.vue\n+++ b/src/components/HeroCard.vue\n@@ -1,10 +1,10 @@\n <template>\n   <section class=\"hero\">\n-    <img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" />\n+    <img src=\"/photo.png\" class=\"hero-img\" width=\"160\" height=\"100\" alt=\"Illustration of a sailboat on the water under an orange sun\" />\n     <p class=\"hours\">Open daily 7am to 3pm</p>\n   </section>\n </template>\n \n <style scoped>\n-.hours { color: #999999; }\n+.hours { color: #595959; }\n </style>",
+  "usage": {
+    "calls": 3,
+    "cachedCalls": 0,
+    "tokensIn": 1897,
+    "tokensOut": 757,
+    "byModel": {
+      "deepseek-v4p1-flash-1214-ultrafast": {
+        "calls": 3,
+        "tokensIn": 1897,
+        "tokensOut": 757
+      }
+    }
+  },
+  "repo": {
+    "dir": "..\\..\\..\\Users\\pc\\AppData\\Local\\Temp\\claude\\s\\083378679505\\scratchpad\\vue-app",
+    "branch": "ramah/fixes-20261220",
+    "remote": null
+  }
+}

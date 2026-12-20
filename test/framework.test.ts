@@ -156,3 +156,27 @@ test('context tokens pick the right component when the element markup repeats ac
   assert.equal(rankSources(files, tokens, ctx)[0].path, 'src/components/MenuCard.jsx');
 });
 
+
+test('parallel framework mode: one worktree and dev server per page, merged and re-scanned', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-fw-'));
+  fs.cpSync('test/fixtures/framework', dir, { recursive: true });
+  git(dir, ['init']);
+  git(dir, ['config', 'user.name', 'Ramah Test']);
+  git(dir, ['config', 'user.email', 'ramah@example.invalid']);
+  git(dir, ['add', '-A']);
+  git(dir, ['commit', '-m', 'initial']);
+  const caller = fs.mkdtempSync(path.join(os.tmpdir(), 'ramah-caller-'));
+  const orig = process.cwd();
+  process.chdir(caller);
+  try {
+    const run = await runFramework({ input: dir, serve: 'node server.mjs {port}', url: '/', urls: ['/', '/about'], llm: sourceLlm, reloadMs: 50 });
+    // both pages render layout.tpl and both fix html-has-lang there: identical edits merge cleanly
+    assert.equal(run.metrics.remaining + run.metrics.newViolations, 0, JSON.stringify(run.jobs.map((j) => [j.job.ruleId, j.status, j.reason])));
+    assert.equal(new Set(run.jobs.map((j) => j.job.nodes[0].page)).size, 2);
+    assert.match(fs.readFileSync(path.join(dir, 'views/layout.tpl'), 'utf8'), /<html lang="en">/);
+    assert.match(fs.readFileSync(path.join(dir, 'styles.css'), 'utf8'), /color: #7[0-9a-f]{5}/i);
+    assert.equal(git(dir, ['worktree', 'list']).split('\n').length, 1, 'worker worktrees cleaned up');
+  } finally {
+    process.chdir(orig);
+  }
+});

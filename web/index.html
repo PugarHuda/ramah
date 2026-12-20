@@ -95,6 +95,8 @@
     <span id="target"></span>
     <span class="mode" id="mode">replay</span>
     <span class="pages" id="filter-box" hidden><label for="status-filter">Show</label> <select id="status-filter"><option value="">all</option><option value="fixed">fixed</option><option value="review">review</option><option value="needs_human">needs human</option></select></span>
+    <button type="button" class="export" id="accept-all" hidden>✓ all shown</button>
+    <button type="button" class="export" id="reject-all" hidden>✗ all shown</button>
     <button type="button" class="export" id="export-review" hidden>Export review (<span id="review-count">0</span>)</button>
     <label class="export" id="import-review-label" hidden>Import review<input type="file" id="import-review" accept="application/json,.json" class="visually-hidden"></label>
     <span class="pages" id="pages-box" hidden><label for="page-select">Page</label> <select id="page-select"></select></span>
@@ -170,6 +172,8 @@
     $('export-review').hidden = !run;
     $('import-review-label').hidden = !run;
     $('filter-box').hidden = !run;
+    $('accept-all').hidden = !run;
+    $('reject-all').hidden = !run;
   }
 
   if (live) $('mode').textContent = 'live';
@@ -436,6 +440,20 @@
     e.target.value = '';
   });
   $('status-filter').addEventListener('change', renderJobs);
+  // bulk review of the rows currently shown (respects the status filter)
+  const bulk = (v) => {
+    const f = $('status-filter').value;
+    for (const st of jobs.values()) {
+      if (!st.accepted || (f && st.status !== f)) continue;
+      verdicts[st.id] = v;
+      fetch('reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jobId: st.id, verdict: v, ruleId: st.ruleId, model: st.model }) }).catch(() => {});
+    }
+    try { localStorage.setItem(reviewKey(), JSON.stringify(verdicts)); } catch {}
+    updateReviewCount();
+    renderJobs();
+  };
+  $('accept-all').addEventListener('click', () => bulk('accept'));
+  $('reject-all').addEventListener('click', () => bulk('reject'));
   $('export-review').addEventListener('click', () => {
     if (!run) return;
     const decisions = {};

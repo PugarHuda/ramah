@@ -124,3 +124,28 @@ test('replay imports a decisions.json from another reviewer', async () => {
     await dash.close();
   }
 });
+
+test('bulk review marks every shown fix and respects the status filter', async () => {
+  const dash = await startDashboard({ port: 0 });
+  const browser = await chromium.launch();
+  try {
+    dash.setRun(sample);
+    const page = await browser.newPage();
+    await page.goto(dash.url + '/?speed=50');
+    await page.waitForFunction(() => {
+      const t = (document.querySelector('#after')?.textContent ?? '').trim();
+      return t.length > 0 && t !== '–';
+    });
+    const reviewable = sample.jobs.filter((j) => j.accepted && (j.status === 'fixed' || j.status === 'review'));
+    const reviewOnly = reviewable.filter((j) => j.status === 'review').length;
+    await page.selectOption('#status-filter', 'review');
+    await page.click('#reject-all');
+    assert.equal((await page.textContent('#review-count'))?.trim(), String(reviewOnly));
+    await page.selectOption('#status-filter', '');
+    await page.click('#accept-all');
+    assert.equal((await page.textContent('#review-count'))?.trim(), String(reviewable.length));
+  } finally {
+    await browser.close();
+    await dash.close();
+  }
+});
