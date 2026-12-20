@@ -48,6 +48,8 @@ npm start -- https://ramah-demo-site.vercel.app/
 | `--both` | desktop run that also verifies every fix at 390 px and 320 px and reports mobile before → after |
 | `--incomplete` | also fix contrast axe could not decide (text over images/gradients) with a proven solid background |
 | `--history <file>`, `--pdf <file>`, `--badge <file.svg>` | trend table in the report, A4 PDF, status badge |
+| `--spa` | with `--crawl`: also click buttons to find client-side routes |
+| `--lang <en\|id>` | language of the HTML/PDF report |
 | `--pr --auto-merge` | merge only when every fix is `fixed` (none for review) and nothing is left |
 | `--report <file.html>` | standalone, accessible HTML report for the site owner |
 | `--summary-md <file>` | Markdown summary (the GitHub Action posts it as a PR comment) |
@@ -212,6 +214,13 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - Re-run with `--cache`: all 16 model answers came from the cache (`(cached)` receipts), 0 new LLM calls. Verification still runs in full, so the run is not much faster; the saving is tokens.
 - **Ramah audits itself.** `test/a11y-self.test.ts` replays a run in the dashboard, opens a row and switches tab using only the keyboard, then runs axe on the dashboard: 0 violations. Rows are `role="button"` with `aria-expanded`, the preview uses the WAI-ARIA tabs pattern (arrow keys), and focus is always visible.
 
+### v1.4 additions (20 Dec 2026)
+
+- **CSS modules edited in the module file** (live, `runs/framework-cssmodules-live.json`): `1 → 0` with **0 LLM calls** — Ramah reads the dev server's `<style data-vite-dev-id>` to find the source stylesheet, maps the hashed class `_muted_1odbf_1` back to `.muted`, and sets `#999999 → #757575` in `src/App.module.css`. The same path edits plain dev-server CSS files.
+- **`--spa`** (with `--crawl`): clicks buttons, tabs and `[onclick]` controls and records `history.pushState`/`replaceState` targets, so client-side routes that no `<a href>` reaches are crawled too (`test/fixtures/spa.html`: `/menu` and `/contact` found from buttons only).
+- **`--lang id`**: the client report and PDF in Bahasa Indonesia (`<html lang="id">`, still 0 axe violations), for Indonesian small businesses and agencies.
+- **WordPress**: [docs/wordpress.md](docs/wordpress.md) — framework mode against a theme folder with `@wordpress/env`. Marked as a guide: no WordPress run is recorded yet.
+
 ### v1.3 additions (20 Dec 2026)
 
 - **Vue 3 SFC, live** (`runs/framework-vue-live.json`, Vite + Vue 3.5): `3 → 0` — alt (with vision) and the colour inside `<style scoped>` both in `src/components/HeroCard.vue`, the label in `src/App.vue`. The source validator now allows exactly one CSS edit form: a hex value change of `color`/`background-color` in an existing rule.
@@ -281,8 +290,8 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 Every item from the previous roadmap is built (see "Roadmap items, measured" above). Next:
 
 1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
-2. Publish a human-labelled precision set built with `ramah precision`.
-3. CSS modules: edit the `.module.css` file instead of falling back to an inline style.
+2. Publish a human-labelled precision set: open the replay site, mark each fix ✓/✗, "Export review", then `ramah precision decisions.json`. This needs human reviewers; Ramah does not label its own fixes.
+3. A WordPress run recorded end to end (the guide exists; Docker/PHP were not available on the build machine).
 4. Exercise the action's `pull_request` comment path (the repo-mode PR itself is tested end to end).
 
 ## Credits

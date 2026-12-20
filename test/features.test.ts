@@ -199,3 +199,25 @@ test('--incomplete resolves contrast axe could not decide (text over a gradient)
   assert.match(run.afterHtml, /background-color: [^;]+ !important/);
   assert.equal(run.metrics.newViolations, 0);
 });
+
+test('spaRoutes finds client-side routes reached only by buttons', async () => {
+  const http = await import('node:http');
+  const { chromium } = await import('playwright');
+  const { spaRoutes } = await import('../src/run.ts');
+  const html = fs.readFileSync('test/fixtures/spa.html', 'utf8');
+  const srv = http.createServer((_req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end(html);
+  });
+  await new Promise<void>((r) => srv.listen(0, '127.0.0.1', () => r()));
+  const url = `http://127.0.0.1:${(srv.address() as { port: number }).port}/`;
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    const routes = await spaRoutes(page, url);
+    assert.deepEqual(routes.map((u) => new URL(u).pathname).sort(), ['/contact', '/menu']);
+  } finally {
+    await browser.close();
+    srv.close();
+  }
+});

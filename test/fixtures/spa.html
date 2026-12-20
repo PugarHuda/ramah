@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><title>SPA</title></head>
+<body><main>
+<h1 id="title">Home</h1>
+<button type="button" onclick="history.pushState({}, '', '/menu'); document.getElementById('title').textContent='Menu'">Menu</button>
+<button type="button" onclick="history.pushState({}, '', '/contact'); document.getElementById('title').textContent='Contact'">Contact</button>
+</main></body></html>

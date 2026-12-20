@@ -24,6 +24,7 @@ const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurre
   --fail-on <impact> exit 3 if violations at or above minor|moderate|serious|critical remain (CI gate)
   --fail-rules <r,r> exit 3 if any violation of these rules remains (e.g. image-alt,label)
   --crawl <n>        also fix up to n-1 same-origin pages linked from the start page
+  --spa              with --crawl: also click buttons to find client-side routes (history.pushState)
   --vision           attach an element screenshot to alt-text jobs
   --cache            reuse identical LLM answers and verify verdicts from .ramah/ (fast, cheap re-runs)
   --mobile           scan, fix and verify at a phone viewport (390×844, touch)
@@ -33,7 +34,10 @@ const USAGE = `usage: ramah <url|file> [--out <file>] [--model <id>] [--concurre
   --summary-md <f>   write a Markdown summary (PR comment / CI job summary)
   --history <file>   append this run to a history file and show the trend in the report
   --pdf <file>       also write the HTML report as a PDF (Chromium print)
+  --lang <en|id>     language of the HTML/PDF report (id: Bahasa Indonesia)
   --badge <file.svg> write a status badge (a11y | before → after) for the site's README`;
+
+let reportLang: 'en' | 'id' = 'en';
 
 async function writeReports(runs: RunJson[], report?: string, summaryMd?: string, history?: string, pdf?: string, badge?: string): Promise<void> {
   if (badge) {
@@ -43,7 +47,7 @@ async function writeReports(runs: RunJson[], report?: string, summaryMd?: string
   }
   let points: HistoryPoint[] = [];
   if (history) points = appendHistory(history, runs);
-  const html = report ? reportHtml(runs, 'Accessibility report', points) : '';
+  const html = report || pdf ? reportHtml(runs, undefined, points, reportLang) : '';
   for (const [file, text] of [
     [report, () => html],
     [summaryMd, () => reportMarkdown(runs, points)],
@@ -59,7 +63,7 @@ async function writeReports(runs: RunJson[], report?: string, summaryMd?: string
     const browser = await chromium.launch();
     try {
       const page = await browser.newPage();
-      await page.setContent(html || reportHtml(runs, 'Accessibility report', points));
+      await page.setContent(html);
       await page.pdf({ path: pdf, format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
       console.log(`wrote ${pdf}`);
     } finally {
@@ -177,6 +181,8 @@ async function main(): Promise<void> {
     serve?: string;
     url?: string;
     parallel?: string;
+    spa?: boolean;
+    lang?: string;
   };
   let positionals: string[];
   try {
@@ -210,6 +216,8 @@ async function main(): Promise<void> {
         serve: { type: 'string' },
         url: { type: 'string' },
         parallel: { type: 'string' },
+        spa: { type: 'boolean' },
+        lang: { type: 'string' },
       },
     });
     values = parsed.values;
@@ -220,6 +228,8 @@ async function main(): Promise<void> {
 
   const [first, second] = positionals;
   const failOn = parseImpact(values['fail-on']);
+  if (values.lang && values.lang !== 'en' && values.lang !== 'id') fail(`ramah: --lang must be en or id\n${USAGE}`, 2);
+  reportLang = (values.lang as 'en' | 'id') ?? 'en';
   const only = values.only?.split(',').map((r) => r.trim()).filter(Boolean);
   const failRules = values['fail-rules']?.split(',').map((r) => r.trim()).filter(Boolean);
 
@@ -345,7 +355,7 @@ async function main(): Promise<void> {
   const target = resolveTarget(first);
 
   if (values['dry-run']) {
-    const pages = crawl > 1 ? await collectLinks(target, crawl) : [target];
+    const pages = crawl > 1 ? await collectLinks(target, crawl, values.spa) : [target];
     let total = 0;
     const md: string[] = ['## Ramah accessibility scan (dry run)', '', '| page | violating nodes | jobs |', '|---|---|---|'];
     for (const p of pages) {
@@ -390,7 +400,7 @@ async function main(): Promise<void> {
   }
 
   const llm = makeLlm(values.model, values.cache);
-  const pages = crawl > 1 ? await collectLinks(target, crawl).catch(() => [target]) : [target];
+  const pages = crawl > 1 ? await collectLinks(target, crawl, values.spa).catch(() => [target]) : [target];
 
   // With --no-open (CI, measure script) there is no dashboard and the CLI exits when the run ends.
   // ponytail: the dashboard streams the first page only; crawl runs are meant for CI and run.json files

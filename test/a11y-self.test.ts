@@ -111,3 +111,20 @@ test('badge and history: badge reflects totals, report shows the trend table', a
     await browser.close();
   }
 });
+
+test('Indonesian report: lang="id", translated labels, still axe-clean', async () => {
+  const { reportHtml } = await import('../src/report.ts');
+  const sample = JSON.parse(fs.readFileSync('test/fixtures/run.sample.json', 'utf8')) as RunJson;
+  const html = reportHtml([sample], undefined, [], 'id');
+  assert.match(html, /<html lang="id">/);
+  assert.match(html, /Laporan aksesibilitas/);
+  assert.match(html, /bukan sertifikat kepatuhan/);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent(html);
+    assert.deepEqual((await scanPage(page)).map((n) => n.ruleId), []);
+  } finally {
+    await browser.close();
+  }
+});

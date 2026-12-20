@@ -133,6 +133,65 @@ export interface FrameworkOptions {
   gh?: (args: string[]) => string;
 }
 
+/**
+ * Dev servers (Vite) inject each stylesheet as <style data-vite-dev-id="/abs/path/file.css">. Find the rule that sets
+ * the element's colour, map a CSS-modules class (_muted_1odbf_1) back to its source name (.muted), and replace the
+ * colour value in that source file. Returns null when the rule cannot be located exactly once.
+ */
+export async function devCssColorEdit(
+  page: Page,
+  target: string,
+  hex: string,
+  dir: string,
+): Promise<{ file: string; oldText: string; newText: string; oldValue: string } | null> {
+  const found: { file: string; selector: string } | null = await page
+    .evaluate((t) => {
+      const el = document.querySelector(t);
+      if (!el) return null;
+      let last: { file: string; selector: string } | null = null;
+      for (const sheet of Array.from(document.styleSheets)) {
+        const owner = sheet.ownerNode as Element | null;
+        const file = owner?.getAttribute?.('data-vite-dev-id') ?? '';
+        if (!file) continue;
+        let rules: CSSRuleList;
+        try {
+          rules = sheet.cssRules;
+        } catch {
+          continue;
+        }
+        for (const r of Array.from(rules)) {
+          const sr = r as CSSStyleRule;
+          if (!sr.selectorText || !sr.style?.color) continue;
+          try {
+            if (el.matches(sr.selectorText)) last = { file, selector: sr.selectorText };
+          } catch {}
+        }
+      }
+      return last;
+    }, target)
+    .catch(() => null);
+  if (!found) return null;
+  const realDir = fs.realpathSync(dir);
+  let abs: string;
+  try {
+    abs = fs.realpathSync(found.file.replace(/^\/@fs\//, '/'));
+  } catch {
+    return null;
+  }
+  if (!abs.startsWith(realDir + path.sep) || !/\.(css|scss|sass|less)$/i.test(abs)) return null;
+  // CSS modules: _local_hash_n → .local ; plain CSS keeps its selector
+  const selector = found.selector.replace(/\._([A-Za-z][\w-]*?)_[a-z0-9]{5}(_\d+)?\b/g, '.$1');
+  const text = fs.readFileSync(abs, 'utf8');
+  const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+  const re = new RegExp(`(${esc}\\s*\\{[^}]*?(?:^|[;{\\s])color\\s*:\\s*)(#[0-9a-fA-F]{3,8}|[a-zA-Z]+|rgba?\\([^)]*\\))`, 'g');
+  const matches = [...text.matchAll(re)];
+  if (matches.length !== 1) return null;
+  const m = matches[0];
+  const start = m.index! + m[1].length;
+  const newText = text.slice(0, start) + hex + text.slice(start + m[2].length);
+  return { file: path.relative(realDir, abs).replace(/\\/g, '/'), oldText: text, newText, oldValue: m[2] };
+}
+
 async function freePort(): Promise<number> {
   const net = await import('node:net');
   return new Promise((resolve) => {
@@ -411,6 +470,18 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
               const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
               css = await cssColorEdit(browser, u.origin, dir, rel, job.nodes[0].target, hex);
             } catch {}
+            if (!css && hex) {
+              // dev-server stylesheets (Vite, incl. CSS modules): edit the source file the rule came from
+              const vp = await browser.newPage();
+              try {
+                await vp.goto(pageUrl, { waitUntil: 'load' });
+                await vp.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+                css = await devCssColorEdit(vp, job.nodes[0].target, hex, dir);
+              } catch {
+              } finally {
+                await vp.close();
+              }
+            }
             if (css) {
               const abs = path.join(dir, css.file);
               fs.writeFileSync(abs, css.newText);

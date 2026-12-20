@@ -78,7 +78,48 @@ export async function scanOnly(url: string, only?: string[], maxJobs = 60, mobil
 }
 
 /** Same-origin pages reachable from `url` by links, breadth first (including `url`), up to `max`. */
-export async function collectLinks(url: string, max: number): Promise<string[]> {
+/**
+ * Single-page apps: routes reachable only by clicking (router buttons, onClick navigation). Click each control
+ * that is not a plain link or a form submit, record where history.pushState / location changes go, and restore.
+ */
+export async function spaRoutes(page: Page, url: string, maxClicks = 15): Promise<string[]> {
+  const found = new Set<string>();
+  await page.goto(url, { waitUntil: 'load', timeout: 15_000 }).catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
+  const count: number = await page
+    .evaluate(() => document.querySelectorAll('button:not([type="submit"]), [role="link"], [role="tab"], [data-href], [onclick]').length)
+    .catch(() => 0);
+  for (let i = 0; i < Math.min(count, maxClicks); i++) {
+    try {
+      await page.goto(url, { waitUntil: 'load', timeout: 15_000 });
+      await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
+      // ponytail: no helper functions inside evaluate — tsx's keepNames injects __name, which the browser lacks
+      await page.evaluate(() => {
+        const w = window as any;
+        w.__ramahRoutes = [];
+        const push = history.pushState.bind(history);
+        const repl = history.replaceState.bind(history);
+        history.pushState = (st: any, t: string, u?: string | URL | null) => {
+          if (u) w.__ramahRoutes.push(new URL(String(u), location.href).href);
+          return push(st, t, u);
+        };
+        history.replaceState = (st: any, t: string, u?: string | URL | null) => {
+          if (u) w.__ramahRoutes.push(new URL(String(u), location.href).href);
+          return repl(st, t, u);
+        };
+      });
+      const el = page.locator('button:not([type="submit"]), [role="link"], [role="tab"], [data-href], [onclick]').nth(i);
+      if (!(await el.isVisible().catch(() => false))) continue;
+      await el.click({ timeout: 2000, noWaitAfter: true }).catch(() => {});
+      await page.waitForTimeout(300);
+      const pushed: string[] = await page.evaluate(() => (window as any).__ramahRoutes ?? []).catch(() => []);
+      for (const u of [...pushed, page.url()]) if (u !== url) found.add(u);
+    } catch {}
+  }
+  return [...found];
+}
+
+export async function collectLinks(url: string, max: number, spa = false): Promise<string[]> {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -94,7 +135,8 @@ export async function collectLinks(url: string, max: number): Promise<string[]> 
       const hrefs: string[] = await page.evaluate(() =>
         Array.from(document.querySelectorAll('a[href]')).map((a) => (a as HTMLAnchorElement).href),
       );
-      found = sameOriginPages(url, [...found, ...hrefs], max);
+      const routes = spa ? await spaRoutes(page, found[i]) : [];
+      found = sameOriginPages(url, [...found, ...hrefs, ...routes], max);
     }
     // sitemap.xml often lists pages no link on the start page reaches
     if (found.length < max) {
