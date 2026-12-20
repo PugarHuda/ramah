@@ -7,27 +7,51 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 // axe 4.x does not report iframe content through its frame messenger in this setup, so Ramah
 // scans each same-origin iframe itself (injecting axe into the frame from the parent, which
-// same-origin allows) and prefixes targets with the iframe's selector chain. Cross-origin
-// frames, and iframes inside a shadow root, throw and are skipped.
+// same-origin allows) and prefixes targets with the iframe's selector chain. Iframes inside an
+// open shadow root are found too, with the host in the chain ("#host >>> iframe >>> button").
+// Cross-origin frames throw and are skipped (the browser does not allow reading them).
 export const FRAME_SCAN_SRC = (tags: string[], axeSource: string, mode: 'violations' | 'incomplete' = 'violations') => `(async function () {
   var TAGS = ${JSON.stringify(tags)};
   var OPTS = ${mode === 'incomplete' ? "{ runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['incomplete'] }" : "{ runOnly: { type: 'tag', values: TAGS }, resultTypes: ['violations'] }"};
   var out = [];
   function sel(el) {
-    if (el.id && /^[A-Za-z][\\w-]*$/.test(el.id)) return '#' + el.id;
+    // an id shortcut is only valid when the element sits in its own document (not inside a shadow root)
+    if (el.id && /^[A-Za-z][\\w-]*$/.test(el.id) && el.getRootNode() === el.ownerDocument) return '#' + el.id;
     var parts = [];
-    while (el && el.nodeType === 1 && el.tagName.toLowerCase() !== 'html') {
-      var p = el.tagName.toLowerCase();
-      var sameTag = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.tagName === el.tagName; });
-      if (sameTag.length > 1) p += ':nth-of-type(' + (sameTag.indexOf(el) + 1) + ')';
+    var cur = el;
+    while (cur && cur.nodeType === 1 && cur.tagName.toLowerCase() !== 'html') {
+      var p = cur.tagName.toLowerCase();
+      var parent = cur.parentNode;
+      if (parent && parent.nodeType === 11) {
+        var hs = sel(parent.host);
+        if (!hs) return null;
+        parts.unshift(p);
+        return hs + ' >>> ' + parts.join(' > ');
+      }
+      if (!parent || !parent.children) return null;
+      var sameTag = Array.prototype.filter.call(parent.children, function (c) { return c.tagName === cur.tagName; });
+      if (sameTag.length > 1) p += ':nth-of-type(' + (sameTag.indexOf(cur) + 1) + ')';
       parts.unshift(p);
-      el = el.parentNode;
-      if (el && el.nodeType === 11) return null;
+      cur = parent;
     }
     return parts.join(' > ');
   }
+  function iframesIn(doc) {
+    var list = Array.prototype.slice.call(doc.querySelectorAll('iframe'));
+    var walk = function (root) {
+      var els = root.querySelectorAll('*');
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].shadowRoot) {
+          list = list.concat(Array.prototype.slice.call(els[i].shadowRoot.querySelectorAll('iframe')));
+          walk(els[i].shadowRoot);
+        }
+      }
+    };
+    walk(doc);
+    return list;
+  }
   async function scanDoc(doc, chain) {
-    var iframes = doc.querySelectorAll('iframe');
+    var iframes = iframesIn(doc);
     for (var i = 0; i < iframes.length; i++) {
       var fr = iframes[i];
       var win, fdoc;

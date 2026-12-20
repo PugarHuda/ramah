@@ -15,8 +15,8 @@ test('flatTarget serializes nested chains', () => {
   assert.equal(flatTarget(['img[alt=""]']), 'img[alt=""]');
 });
 
-test('scanPage sees violations inside shadow DOM and a same-origin iframe, and applyFix fixes them', async () => {
-  // file:// iframes are cross-origin (null origin), so serve the fixture over HTTP
+// file:// iframes are cross-origin (null origin), so serve the fixtures over HTTP
+async function serveFixtures(): Promise<{ base: string; close: () => void }> {
   const dir = path.resolve('test/fixtures');
   const srv = http.createServer((req, res) => {
     const rel = decodeURIComponent((req.url ?? '/').split('?')[0]).replace(/^\/+/, '');
@@ -29,7 +29,12 @@ test('scanPage sees violations inside shadow DOM and a same-origin iframe, and a
     fs.createReadStream(file).pipe(res);
   });
   await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
-  const base = `http://127.0.0.1:${(srv.address() as any).port}/`;
+  return { base: `http://127.0.0.1:${(srv.address() as any).port}/`, close: () => srv.close() };
+}
+
+test('scanPage sees violations inside shadow DOM and a same-origin iframe, and applyFix fixes them', async () => {
+  const { base, close } = await serveFixtures();
+  const srv = { close };
 
   const browser = await chromium.launch();
   try {
@@ -75,5 +80,32 @@ test('scanPage sees violations inside shadow DOM and a same-origin iframe, and a
   } finally {
     await browser.close();
     srv.close();
+  }
+});
+
+test('an iframe inside an open shadow root is scanned and fixed through the "#host >>> iframe >>> inner" chain', async () => {
+  const { base, close } = await serveFixtures();
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(base + 'pierce-shadow-frame.html');
+    await page.waitForTimeout(500);
+
+    const nodes = await scanPage(page);
+    const button = nodes.find((n) => n.ruleId === 'button-name');
+    assert.ok(button, `button-name inside the shadow-root iframe, got ${nodes.map((n) => n.ruleId).join(', ')}`);
+    assert.equal(button.target, '#shost >>> iframe >>> button');
+    const incomplete = await scanIncompleteContrast(page);
+    assert.ok(incomplete.some((n) => n.target.startsWith('#shost >>> iframe >>> ')), 'incomplete contrast found too');
+
+    const facts = await collectFacts(page, button.target);
+    assert.ok(facts.exists, 'facts resolve through shadow root into the iframe');
+    assert.ok(await applyFix(page, button.target, { kind: 'html', html: '<button aria-label="Close">Close</button>' }, 'p3'));
+
+    const after = await scanPage(page);
+    assert.ok(!after.some((n) => n.ruleId === 'button-name'), `button-name fixed, left: ${after.map((n) => n.ruleId).join(', ')}`);
+  } finally {
+    await browser.close();
+    close();
   }
 });

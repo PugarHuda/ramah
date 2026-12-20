@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shadow frame fixture</title></head>
+<body>
+  <main>
+    <h1>Shadow frame</h1>
+    <div id="shost"></div>
+    <script>
+      const sr = document.getElementById('shost').attachShadow({ mode: 'open' });
+      sr.innerHTML = '<iframe title="Inner" src="pierce-inner.html"></iframe>';
+    </script>
+  </main>
+</body>
+</html>
