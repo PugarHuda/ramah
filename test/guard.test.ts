@@ -203,3 +203,23 @@ test('the WordPress allowlist is exactly one insertion at one point, not a white
   // only inside the html tag
   assert.ok(sourceEditCheck('<body class="x">', '<body class="x" <?php language_attributes(); ?>>'), 'wrong tag');
 });
+
+test('the WordPress insertion point must be the real <html tag, outside code spans and raw text', async () => {
+  const { sourceEditCheck } = await import('../src/guard.ts');
+  // a <?php ... ?> span opened before the point: a differential between scanners is possible, refuse
+  assert.ok(
+    sourceEditCheck('<html <?php if (true) { ?> lang="en">', '<html <?php if (true) { ?> lang="en" <?php language_attributes(); ?>>'),
+    'inside an unclosed code span',
+  );
+  // <html appearing inside a quoted value of an earlier tag must not count as the real tag
+  assert.ok(
+    sourceEditCheck('<div title="<html>"><p>x</p></div>', '<div title="<html><?php language_attributes(); ?>>"><p>x</p></div>'),
+    'fake <html inside an attribute value',
+  );
+  // still allowed: the real opening tag after a php span that closed before it (php inside the
+  // <html tag itself is rejected, because the HTML scanner cannot prove the point is not in a PHP string)
+  assert.equal(
+    sourceEditCheck('<?php get_header(); ?>\n<html>', '<?php get_header(); ?>\n<html <?php language_attributes(); ?>>'),
+    null,
+  );
+});

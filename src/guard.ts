@@ -103,6 +103,7 @@ interface TagState {
   quote: string; // open quote inside the tag, '' when none
   attr: string; // attribute whose value is open (when quote is set)
   valueStart: number; // index after the opening quote
+  start: number; // index of the '<' that opened the tag (-1 when not in a tag)
 }
 
 /** Quote-aware scan of `s` up to `pos`: a '>' inside a quoted value does not close the tag. */
@@ -113,12 +114,14 @@ export function tagStateAt(s: string, pos: number): TagState {
   let attrName = '';
   let afterEq = false;
   let valueStart = -1;
+  let start = -1;
   for (let i = 0; i < pos && i < s.length; i++) {
     const c = s[i];
     if (!inTag) {
       // a tag starts only when '<' is followed by a tag-name start character (HTML tokenizer rule)
       if (c === '<' && /[A-Za-z/!?]/.test(s[i + 1] ?? '')) {
         inTag = true;
+        start = i;
         attrName = '';
         afterEq = false;
       }
@@ -134,7 +137,7 @@ export function tagStateAt(s: string, pos: number): TagState {
     }
     if (c === '"' || c === "'") {
       // a quoted value opens only right after '=' (whitespace allowed); a stray quote fails closed
-      if (!afterEq) return { inTag: true, quote: c, attr: '', valueStart: i + 1 };
+      if (!afterEq) return { inTag: true, quote: c, attr: '', valueStart: i + 1, start };
       quote = c;
       attr = attrName;
       valueStart = i + 1;
@@ -165,7 +168,7 @@ export function tagStateAt(s: string, pos: number): TagState {
     }
     if (/[A-Za-z_:@\[(*#\-]/.test(c)) attrName += c;
   }
-  return { inTag, quote, attr, valueStart };
+  return { inTag, quote, attr, valueStart, start };
 }
 
 /** True when `pos` is between '<' and '>' of a tag (quote-aware). */
@@ -328,8 +331,19 @@ export function sourceEditCheck(search: string, replace: string): string | null 
     for (const ins of variants) {
       for (let p = 0; p <= search.length; p++) {
         if (replace !== search.slice(0, p) + ins + search.slice(p)) continue;
+        // the point must sit inside the tag that tagStateAt itself opened as <html, outside
+        // quoted values, outside any code span and outside <script>/<style>
         const st = tagStateAt(search, p);
-        if (st.inTag && !st.quote && /<html\b[^<>]*$/i.test(search.slice(0, p))) return null;
+        if (
+          st.inTag &&
+          !st.quote &&
+          st.start >= 0 &&
+          /^<html\b/i.test(search.slice(st.start)) &&
+          !insideCode(search, p) &&
+          !insideRawTextElement(search, p)
+        ) {
+          return null;
+        }
       }
     }
   }
