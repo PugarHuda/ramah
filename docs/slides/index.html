@@ -83,7 +83,7 @@
     <div style="font-size:38px;margin-top:30px;color:var(--accent);font-weight:700">Accessibility fixes, verified — not just another report</div>
     <div style="font-size:22px;color:var(--muted);margin-top:24px">Fireworks Ultra-fast Buildathon · Indie track · Nexus Auto (open + closed models)</div>
   
-    <aside class="notes" hidden>Hi, I'm Pugar. This is Ramah, "friendly" in Indonesian. It fixes website accessibility instead of just reporting it.</aside>
+    <aside class="notes" hidden>Hi, I'm Pugar. This is Ramah — it fixes website accessibility, and proves every fix.</aside>
   </section>
 
   <!-- 2 -->
@@ -101,7 +101,7 @@
       <div class="sub">Europe’s Accessibility Act has applied since 28 June 2025.</div>
     </div>
   
-    <aside class="notes" hidden>WebAIM checked the top million home pages this year: 95.9 percent fail basic accessibility checks. In the US there were over five thousand accessibility lawsuits in 2025, and Europe's Accessibility Act has applied since June 2025. Overlay widgets that claim to fix it got accessiBe a one-million-dollar FTC order. The real gap is simple: a report doesn't fix anything.</aside>
+    <aside class="notes" hidden>The top million home pages: 95.9 percent fail basic accessibility checks. Over five thousand US lawsuits in 2025, and Europe's Accessibility Act applies since June 2025. A report doesn't fix anything.</aside>
   </section>
 
   <!-- 3 -->
@@ -117,7 +117,7 @@
       <div class="card step" style="border-left-color:var(--accent)"><div class="t accent">5 · Deliver</div><div class="d">Live dashboard, run.json receipts, HTML client report, repo edits + PR</div></div>
     </div>
   
-    <aside class="notes" hidden>Ramah scans with axe-core, and agents on Fireworks Nexus write fixes in parallel. Then the important part: every fix is proven. It is applied in a fresh browser and re-scanned. A fix only counts if the violation is gone and nothing new appeared. A deterministic guard rejects cheats like hiding content or adding aria-hidden. Contrast is computed, not generated. The result is a dashboard, a report, and a real pull request.</aside>
+    <aside class="notes" hidden>Ramah scans with axe-core, and Nexus agents write fixes in parallel. Then every fix is proven: applied in a fresh browser and re-scanned. It only counts if the violation is gone and nothing new appeared. A guard rejects cheats like hiding content, and contrast is computed, not generated.</aside>
   </section>
 
   <!-- 4 -->
@@ -137,7 +137,7 @@
       </div>
     </div>
   
-    <aside class="notes" hidden>This is a real open-source template, Massively. Ramah found 31 violating nodes. Thirty were fixed and re-scanned. Fourteen colour-contrast fixes are marked for human review, because they change brand colours. One link is marked needs-human: the model said a person should confirm the alt text, because it could not see the photo. Ramah says so instead of faking it. And every row shows which model Nexus Auto picked for that fix: the receipt.</aside>
+    <aside class="notes" hidden>On this real template, Massively: 31 violations down to 1. Thirty fixed and re-scanned, fourteen brand-colour changes marked for human review, one needs a person. And every row shows which model Nexus Auto picked — the receipt.</aside>
   </section>
 
   <!-- 5 -->
@@ -150,7 +150,7 @@
       <div class="card"><div class="lead accent" style="font-weight:800">2 · Replay site — review a fix</div><div class="sub" style="color:var(--text);font-size:21px">Open a row, read the diff, mark it Correct or Wrong; switch page to generic.html (24 → 0).</div></div>
       <div class="card"><div class="lead accent" style="font-weight:800">3 · Client report</div><div class="sub" style="color:var(--text);font-size:21px">What the agency hands its client — with the history trend.</div></div>
     </div>
-    <aside class="notes" hidden>Here is Ramah running live on the Massively demo site. It scans with axe-core, the Nexus Auto router sends each fix to the best model, you can see deepseek, glm and kimi in the receipt, and every fix is verified in a fresh browser: 31 violations became 1 in 42 seconds. Then the replay site: I open a fix, look at the diff, mark it Correct, and switch to the generic page, 24 to 0. Finally the client report with its history trend.</aside>
+    <aside class="notes" hidden>Here it is running live: the Auto router sends each fix to the best model — deepseek, glm, kimi — 31 to 1 in 42 seconds. Then the replay site: I open a fix, read the diff, mark it Correct, switch page — 24 to 0. And the client report.</aside>
   </section>
 
   <!-- 6 -->
@@ -163,7 +163,7 @@
       <div class="card"><div class="lead accent" style="font-weight:800">2 · Vision + templates</div><div class="sub" style="color:var(--text);font-size:21px">The alt text was written while looking at the photo (home.tpl); lang went into layout.tpl. Every template byte kept.</div></div>
       <div class="card"><div class="lead accent" style="font-weight:800">3 · Proven + committed</div><div class="sub" style="color:var(--text);font-size:21px">Re-scanned 3 → 0 in 15 s. The real git diff at the bottom: 2 files, 3 insertions.</div></div>
     </div>
-    <aside class="notes" hidden>This is framework mode running live on a small template app: Ramah started the app's own server, found three violations, and edited the source files that render them. The alt text was written while looking at the picture, and the language attribute went into the layout template. Then it re-scanned and proved the result: three to zero in fifteen seconds. At the bottom is the real commit it made: two files, three insertions.</aside>
+    <aside class="notes" hidden>Framework mode runs your own dev server and edits the source file that renders each element: the alt text written while looking at the photo, the language attribute in the layout. Three to zero in fifteen seconds, with the real commit below.</aside>
   </section>
 
   <!-- 7 -->
@@ -176,7 +176,7 @@
       <div class="card"><div class="lead accent" style="font-weight:800">Action dry-run comment</div><div class="sub" style="color:var(--text);font-size:21px">The bot posts the scan table straight into the pull request (PR #2 on the test repo).</div></div>
       <div class="card"><div class="lead accent" style="font-weight:800">Auto-merge</div><div class="sub" style="color:var(--text);font-size:21px">Deterministic fixes only → the action merged the pull request itself (PR #3).</div></div>
     </div>
-    <aside class="notes" hidden>Repo mode does not stop at a report: it commits and opens a pull request, and here is the real one on the demo site with the diff in the files. In CI, the GitHub Action can run as a dry-run gate and post the scan table straight into the pull request as a comment, that is the bot comment here. And when the fixes are deterministic only, the action can merge the pull request itself: this one was auto-merged.</aside>
+    <aside class="notes" hidden>Repo mode opens a real pull request. The GitHub Action posts the scan table as a PR comment, and when the fixes are deterministic it can merge the pull request itself.</aside>
   </section>
 
   <!-- 8 -->
@@ -189,7 +189,7 @@
       <div class="card"><div class="lead accent" style="font-weight:800">Export review → decisions.json</div><div class="sub" style="color:var(--text);font-size:21px">The reviewer's decisions, downloadable and importable.</div></div>
       <div class="card"><div class="lead accent" style="font-weight:800">ramah precision</div><div class="sub" style="color:var(--text);font-size:21px">66.7% agreement by rule and model. The same file feeds ramah apply: rejected fixes are reverted.</div></div>
     </div>
-    <aside class="notes" hidden>A fix is a suggestion until a person accepts it. On the replay site I open three fixes and mark two Correct and one Wrong, then Export review downloads a decisions file. Feeding that file to ramah precision reports the agreement rate by rule and by model. The same file feeds ramah apply, which reverts the rejected fixes so the pull request only keeps what a human approved.</aside>
+    <aside class="notes" hidden>A fix is a suggestion until a human accepts it. Two Correct, one Wrong, export the decisions file: ramah precision reports the agreement rate, and ramah apply keeps only what the reviewer approved.</aside>
   </section>
 
   <!-- 9 -->
@@ -202,7 +202,7 @@
       <div class="card"><div class="lead accent" style="font-weight:800">--fail-rules link-name</div><div class="sub" style="color:var(--text);font-size:21px">Exit code 3: CI blocks.</div></div>
       <div class="card"><div class="lead accent" style="font-weight:800">--sarif / --badge</div><div class="sub" style="color:var(--text);font-size:21px">SARIF 2.1.0 for GitHub code scanning; a11y | 31 → 1 badge for the README.</div></div>
     </div>
-    <aside class="notes" hidden>And the command line: dry-run scans a whole crawl without an API key and lists every violation by rule. The fail-rules gate exits with code three when a rule you care about is still there, so CI can block. Remaining violations export as SARIF for GitHub code scanning. And a status badge for the README.</aside>
+    <aside class="notes" hidden>The command line: dry-run scans a crawl with no API key, the fail-rules gate exits three so CI can block, SARIF for GitHub code scanning, and a README badge.</aside>
   </section>
 
   <!-- 10 -->
@@ -221,7 +221,7 @@
       </div>
     </div>
   
-    <aside class="notes" hidden>With vision turned on, the model receives the real image file. Here it saw a sailboat and wrote the alt text from what it saw. On the six-page test set, 39 fixes were written while looking at the image. When the screenshot is just a blurred placeholder, it still refuses to guess. And with the cache on, a re-run takes about half the time: 270 seconds down to 131, reusing 17 answers, with the same result.</aside>
+    <aside class="notes" hidden>With vision, the model gets the real image — it saw a sailboat. Thirty-nine fixes were written from the picture. And the cache halves a re-run: 270 seconds down to 131, same result.</aside>
   </section>
 
   <!-- 11 -->
@@ -254,7 +254,7 @@
       </div>
     </div>
   
-    <aside class="notes" hidden>Measured, not estimated, on six pages: 490 violations down to 281. 210 fixes accepted after re-scan. 108 needed no model at all, 39 used vision, 31 were text-only. All six pages cost 118 LLM calls and about 120 thousand tokens. One new violation appeared on the real site, and we report it as-is.</aside>
+    <aside class="notes" hidden>Six pages: 490 violations down to 281. 210 fixes accepted after re-scan, 118 LLM calls in total, and one new violation reported as-is.</aside>
   </section>
 
   <!-- 12 -->
@@ -273,7 +273,7 @@
       </div>
     </div>
   
-    <aside class="notes" hidden>Automated tools miss a lot, so Ramah also tabs through the page like a keyboard user. On three demo pages, stops with no accessible name went from 44 to 4, out of 131 stops. Axe violations on the same pages went from 92 to 4. And Ramah audits itself: its own dashboard, report and these slides pass axe with zero violations, tested in CI.</aside>
+    <aside class="notes" hidden>Keyboard users: unnamed tab stops went from 44 to 4 of 131. And Ramah audits itself — dashboard, report and these slides pass axe with zero violations.</aside>
   </section>
 
   <!-- 13 -->
@@ -287,7 +287,7 @@
       <div class="card"><div class="lead accent" style="font-weight:800">CI gate + weekly bot</div><div class="sub" style="color:var(--text);font-size:22px">GitHub Action with --fail-on serious; --dry-run needs no API key; scheduled run opens a PR when the site regresses.</div></div>
     </div>
   
-    <aside class="notes" hidden>Ramah doesn't stop at advice. Repo mode edits the source, commits, and opens a pull request; there's a real example PR on the demo site. Framework mode runs your own dev server and maps each element back to the component that renders it. On a real React app it went from four violations to zero, every fix in the right file, and a WordPress theme went from five to zero. A GitHub Action gives a CI gate, and a weekly bot opens a PR when a site regresses.</aside>
+    <aside class="notes" hidden>It ships code, not advice: repo mode edits the source and opens a PR; framework mode fixes React, Vue, Tailwind and WordPress — five to zero on a WordPress theme; a weekly bot opens a PR on regressions.</aside>
   </section>
 
   <!-- 14 -->
@@ -307,7 +307,7 @@
       </div>
     </div>
   
-    <aside class="notes" hidden>Version 1.5 handles harder pages. Ramah now fixes violations inside iframes and shadow DOM, reaches pages behind a login, and exports SARIF for GitHub code scanning. On WordPress it uses the theme's own language call, after three rounds of security review: five to zero. And on a large React admin app it made zero false edits: what lives in library code goes to a human, not to a guess.</aside>
+    <aside class="notes" hidden>Version 1.5 handles harder pages: iframes and shadow DOM, pages behind a login, SARIF. On a large React admin app it made zero false edits — library code goes to a human.</aside>
   </section>
 
   <!-- 15 -->
@@ -327,7 +327,7 @@
       </div>
     </div>
   
-    <aside class="notes" hidden>I built all of this with Claude Code routed through Nexus Auto. Over the build week Nexus routed 103 million tokens across open and closed models. One dollar of spend against an estimated thirty on Claude Opus 5.5: 29 dollars saved, 94 percent cache hit rate. And the product itself calls the same Auto router for every fix.</aside>
+    <aside class="notes" hidden>I built this with Claude Code through Nexus Auto: 103 million tokens routed across open and closed models. One dollar of spend against an estimated thirty — 29 saved, 94 percent cache hit rate.</aside>
   </section>
 
   <!-- 16 -->
@@ -339,7 +339,7 @@
     </div>
     <div style="font-size:26px;color:var(--muted);margin-top:26px">…and every single row shows the receipt.</div>
   
-    <aside class="notes" hidden>My favorite feature about Fireworks Nexus is that one endpoint, Auto, picked a fast open model for simple fixes, a stronger one when the fix was harder, and looked at screenshots when I turned on vision. And every single row shows the receipt.</aside>
+    <aside class="notes" hidden>My favorite feature about Fireworks Nexus is one endpoint, Auto: a fast open model for simple fixes, a stronger one for hard ones, vision when I need it — and every row shows the receipt.</aside>
   </section>
 
   <!-- 17 -->
@@ -355,7 +355,7 @@
       <div class="card"><div class="k">These slides as PowerPoint: one clip per slide, script in the speaker notes</div><div class="u"><a href="ramah-presentation.pptx" download>ramah-presentation.pptx</a></div></div>
     </div>
   
-    <aside class="notes" hidden>Judges can replay this exact run without an API key at ramah-replay dot vercel dot app. The code and measured results are on GitHub. Thank you!</aside>
+    <aside class="notes" hidden>Replay it at ramah-replay dot vercel dot app. Thank you!</aside>
   </section>
 
 </div></div>
