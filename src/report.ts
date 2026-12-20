@@ -122,14 +122,14 @@ function trendSvg(history: HistoryPoint[]): string {
       const hb = Math.round((x.before / max) * 120);
       const ha = Math.round((x.after / max) * 120);
       return (
-        `<rect x="${cx - bar - 2}" y="${140 - hb}" width="${bar}" height="${hb}" rx="3" fill="#b9b9b9"/>` +
-        `<rect x="${cx + 2}" y="${140 - ha}" width="${bar}" height="${ha}" rx="3" fill="#2e8540"/>` +
-        `<text x="${cx}" y="${158}" text-anchor="middle" font-size="11" fill="#555">${esc(x.date.slice(5))}</text>` +
-        `<text x="${cx}" y="${174}" text-anchor="middle" font-size="11" fill="#555">${x.before}→${x.after}</text>`
+        `<rect x="${cx - bar - 2}" y="${140 - hb}" width="${bar}" height="${hb}" rx="3" fill="#c9c0ad"/>` +
+        `<rect x="${cx + 2}" y="${140 - ha}" width="${bar}" height="${ha}" rx="3" fill="#1c6b3c"/>` +
+        `<text x="${cx}" y="${158}" text-anchor="middle" font-size="11" fill="#4f483d">${esc(x.date.slice(5))}</text>` +
+        `<text x="${cx}" y="${174}" text-anchor="middle" font-size="11" fill="#4f483d">${x.before}→${x.after}</text>`
       );
     })
     .join('');
-  return `<svg role="img" aria-label="Trend: grey bars are violations before, green bars after, per run" viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;height:auto;margin-top:8px"><line x1="0" y1="140" x2="${w}" y2="140" stroke="#ccc"/>${bars}</svg>`;
+  return `<svg role="img" aria-label="Trend: grey bars are violations before, green bars after, per run" viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;height:auto;margin-top:8px"><line x1="0" y1="140" x2="${w}" y2="140" stroke="#16130f"/>${bars}</svg>`;
 }
 
 /** Standalone, accessible HTML report an agency can hand to a client. */
@@ -191,19 +191,23 @@ export function reportHtml(runs: RunJson[], title?: string, history: HistoryPoin
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · ${esc(date)}</title>
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; max-width: 920px; margin: 0 auto; padding: 24px; }
-  h1 { margin-bottom: 4px; } .sub { color: #555; margin-top: 0; }
-  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
-  .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px 16px; min-width: 150px; }
-  .card b { display: block; font-size: 28px; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
-  th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }
-  thead th { background: #f3f3f3; }
-  code { background: #f3f3f3; padding: 1px 4px; border-radius: 4px; }
-  .where { color: #555; font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; }
-  li { margin-bottom: 10px; } .n { color: #555; font-weight: normal; }
-  footer { color: #555; font-size: 14px; border-top: 1px solid #ddd; margin-top: 32px; padding-top: 12px; }
-  :focus-visible { outline: 2px solid #0057b8; outline-offset: 2px; }
+  body { font: 17px/1.55 "Segoe UI", system-ui, sans-serif; color: #16130f; background: #f2ecdf; max-width: 980px; margin: 0 auto; padding: 36px 28px 48px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 46px; font-weight: 700; letter-spacing: -.015em; line-height: 1.05; margin: 0 0 8px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 27px; margin: 36px 0 12px; border-top: 2px solid #16130f; padding-top: 12px; }
+  .sub { color: #4f483d; margin-top: 0; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 26px 0; border-top: 2px solid #16130f; border-bottom: 1px solid #16130f; }
+  .card { border-left: 1px solid #16130f; padding: 14px 18px 16px; min-width: 0; }
+  .card:first-child { border-left: 0; padding-left: 0; }
+  .card b { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.08; font-weight: 700; }
+  caption { text-align: left; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; font-size: 15px; }
+  th, td { border-bottom: 1px solid rgba(22,19,15,.28); padding: 8px 10px 8px 0; text-align: left; }
+  thead th { background: transparent; border-bottom: 2px solid #16130f; font-family: ui-monospace, Consolas, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  code { background: rgba(22,19,15,.09); padding: 1px 5px; border-radius: 0; font-family: ui-monospace, Consolas, monospace; font-size: .88em; }
+  .where { color: #4f483d; font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; }
+  li { margin-bottom: 12px; } .n { color: #4f483d; font-weight: normal; font-family: Georgia, "Times New Roman", serif; }
+  footer { color: #4f483d; font-size: 14px; border-top: 1px solid #16130f; margin-top: 36px; padding-top: 14px; }
+  :focus-visible { outline: 3px solid #b3261a; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -246,7 +250,7 @@ export function badgeSvg(runs: RunJson[]): string {
   const rw = w(right);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${esc(left)}: ${esc(right)} violating nodes">
 <title>${esc(left)}: ${esc(right)} violating nodes (Ramah, axe-core WCAG A/AA)</title>
-<rect width="${lw}" height="20" fill="#555"/><rect x="${lw}" width="${rw}" height="20" fill="${color}"/>
+<rect width="${lw}" height="20" fill="#4f483d"/><rect x="${lw}" width="${rw}" height="20" fill="${color}"/>
 <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
 <text x="${lw / 2}" y="14">${esc(left)}</text><text x="${lw + rw / 2}" y="14">${esc(right)}</text></g></svg>
 `;
