@@ -214,6 +214,14 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 
 ### v1.3 additions (20 Dec 2026)
 
+- **Tailwind, live** (`runs/framework-tailwind-live.json`, Vite + React 19 + Tailwind v4): `1 → 0`; the model swapped `text-gray-400` → `text-gray-700` in `src/App.jsx` and the validator accepted it.
+- **Auto-merge, live** (``PugarHuda/ramah-action-test` PR #3): a page with only deterministic fixes (`html-has-lang`, `meta-viewport`) was fixed, the PR opened, and `--auto-merge` merged it (squash); the older Ramah PR #1 was closed as superseded.
+- **PR comment, live** (PR #2 on the test repo): the `pull_request` workflow ran the action in dry-run and the bot posted the scan table as a PR comment.
+- **Cache, re-measured** after the per-job key change (`runs/cache-v13-{1,2}.json`): cold 269.7 s → warm 131.5 s, 17 LLM answers from cache and 2 fresh calls (the model is non-deterministic, so a rejected attempt can open a new prompt chain). The earlier 58 → 13 s reading was with the whole-page key; the honest current range is 2× faster, not 4.5×.
+- **`--fail-rules <rules>`**: rule-scoped CI gate (exit 3 if any of those rules remain), in dry-run and real runs.
+- **`--incomplete` keeps the element's own opaque background** when it has one (white, then black, only as fallbacks).
+- Report history has a small labelled bar chart; the dashboard receipt shows mobile, axe-undecided contrast, tab-order change and merge status; crawl waits for network idle on each page (SPA links).
+
 - **The GitHub Action in repo mode, end to end** on a real repo ([`PugarHuda/ramah-action-test`](https://github.com/PugarHuda/ramah-action-test/pull/1), run `50520484688`): `13 → 0`, 11 LLM calls by `deepseek-v4p1-flash-1214-ultrafast`, PR opened with the `accessibility` label, diff in `index.html`, `about.html`, `css/style.css`, `ramah-report.html`, `ramah-report.pdf` and `ramah-badge.svg` uploaded, gate passed. A second run restored the cached history, force-pushed the same branch and reused PR #1. (Two bugs the real run found are fixed: repo mode crashed reading an undefined `--url`, and the workflow token reports READ in `gh repo view`, so the action now skips that pre-check.) The PR-comment path for `pull_request` events was not exercised (the test repo uses `workflow_dispatch`).
 
 - **Contrast axe cannot decide** (`--incomplete`): text over images, gradients or overlapping content is returned by axe as "incomplete", not as a violation, so most tools never touch it. Ramah collects those nodes, tries an opaque white then black background with the nearest passing text colour, and accepts only when axe can now decide and passes the node with nothing new failing (`test/fixtures/gradient.html`: axe reports 0 violations; Ramah resolves 1 of 1).
