@@ -328,6 +328,7 @@ async function main(): Promise<void> {
         parallel: parsePositiveInt(values.parallel, '--parallel'),
         llm,
         vision: values.vision,
+        storageState: values['storage-state'],
         pr: values.pr,
         onEvent: dash ? (e) => dash.emit(e) : undefined,
       }) : await runRepo({

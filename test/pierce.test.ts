@@ -6,7 +6,8 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { scanPage } from '../src/scan.ts';
 import { applyFix, collectFacts, nodeContext } from '../src/apply.ts';
-import { flatTarget, pierceLocator } from '../src/pierce.ts';
+import { flatTarget, pierceLocator, chainLocator } from '../src/pierce.ts';
+import { elementImage } from '../src/vision.ts';
 
 test('flatTarget serializes nested chains', () => {
   assert.equal(flatTarget(['#host', 'a[href="#x"]']), '#host >>> a[href="#x"]');
@@ -52,6 +53,9 @@ test('scanPage sees violations inside shadow DOM and a same-origin iframe, and a
     assert.ok(facts.exists, 'facts resolve inside shadow DOM');
     assert.ok((await nodeContext(page, button.target)).length > 0, 'context resolves inside iframe');
     assert.ok(await pierceLocator(page, link.target).isVisible(), 'locator pierces shadow DOM');
+    assert.equal(await (await chainLocator(page, button.target)).count(), 1, 'chainLocator crosses the iframe');
+    const shot = await elementImage(page, button.target);
+    assert.ok(shot?.startsWith('data:image/png;base64,'), 'vision can screenshot an element inside an iframe');
 
     // fix both, then a fresh scan proves the rules are gone
     assert.ok(await applyFix(page, link.target, { kind: 'html', html: '<a href="#x" aria-label="Bakery logo"><img src="framework/photo.png" height="20" alt=""></a>' }, 'p1'));

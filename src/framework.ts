@@ -120,6 +120,8 @@ async function waitForServer(url: string, ms: number, child?: ChildProcess): Pro
   }
 }
 
+const pageOpts = (o: { storageState?: string }) => (o.storageState ? { storageState: o.storageState } : {});
+
 export interface FrameworkOptions {
   input: string; // repo path or GitHub name/URL
   serve: string; // dev server command, run in the repo
@@ -131,6 +133,7 @@ export interface FrameworkOptions {
   /** ms to wait after writing a file before re-scanning (hot reload). */
   reloadMs?: number;
   vision?: boolean;
+  storageState?: string; // Playwright storage state file (cookies/localStorage) for pages behind a login
   branch?: string; // internal: worker branch name
   /** Pages at once when --serve has a {port} placeholder: each worker gets its own git worktree and dev server. */
   parallel?: number;
@@ -273,7 +276,7 @@ async function runFrameworkParallel(opts: FrameworkOptions, paths: string[]): Pr
       await waitForServer(u, 60_000, child);
       const scanEv = w.run.events.find((e) => e.type === 'scan') as any;
       for (const n of scanEv?.nodes ?? []) baseline.push({ ...n, page: w.p });
-      const page = await browser.newPage();
+      const page = await browser.newPage(pageOpts(opts));
       await page.goto(u, { waitUntil: 'load' });
       await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       await settle(page);
@@ -366,7 +369,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
 
   /** Contrast targets axe could not decide (e.g. transparent or near-invisible text). */
   const undecided = async (pageUrl: string): Promise<Set<string>> => {
-    const page: Page = await browser.newPage();
+    const page: Page = await browser.newPage(pageOpts(opts));
     try {
       await page.goto(pageUrl, { waitUntil: 'load', timeout: 30_000 });
       await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
@@ -378,7 +381,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
   };
 
   const scanFresh = async (pageUrl = url): Promise<{ nodes: ViolationNode[]; html: string }> => {
-    const page: Page = await browser.newPage();
+    const page: Page = await browser.newPage(pageOpts(opts));
     try {
       const resp = await page.goto(pageUrl, { waitUntil: 'load', timeout: 30_000 });
       if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp?.status() ?? 'no response'}`);
@@ -421,7 +424,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
       // parent markup per job: tie-breaker for the source mapping
       const parents = new Map<string, string>();
       {
-        const cp = await browser.newPage();
+        const cp = await browser.newPage(pageOpts(opts));
         await cp.goto(pageUrl, { waitUntil: 'load' }).catch(() => {});
         await cp.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
         for (const j of jobs) {
@@ -437,7 +440,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
         await cp.close();
       }
       if (opts.vision) {
-        const vp = await browser.newPage();
+        const vp = await browser.newPage(pageOpts(opts));
         await vp.goto(pageUrl, { waitUntil: 'load' });
         await settle(vp);
         for (const j of jobs) {
@@ -479,7 +482,7 @@ export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
             } catch {}
             if (!css && hex) {
               // dev-server stylesheets (Vite, incl. CSS modules): edit the source file the rule came from
-              const vp = await browser.newPage();
+              const vp = await browser.newPage(pageOpts(opts));
               try {
                 await vp.goto(pageUrl, { waitUntil: 'load' });
                 await vp.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});

@@ -41,3 +41,37 @@ export function flatTarget(t: unknown[]): string {
 export function pierceLocator(page: Page, target: string) {
   return target.split(' >>> ').reduce((loc, sel) => loc.locator(sel), page.locator('html')).first();
 }
+
+/** Like pierceLocator, but crosses iframe steps with contentFrame() so vision screenshots work
+ *  for targets inside a same-origin iframe too. */
+export async function chainLocator(page: Page, target: string) {
+  const segs = target.split(' >>> ');
+  if (segs.length === 1) return page.locator(segs[0]).first();
+  // which intermediate segments are iframes? (resolved in the page, same walk as __ramahResolve)
+  const kinds: string[] = await page
+    .evaluate((t) => {
+      const chain = t.split(' >>> ');
+      const out: string[] = [];
+      let scope: any = document;
+      for (let k = 0; k < chain.length - 1; k++) {
+        const el = scope.querySelector(chain[k]);
+        if (!el) return [];
+        if (el.tagName === 'IFRAME' || el.tagName === 'FRAME') {
+          out.push('iframe');
+          scope = el.contentDocument;
+        } else if (el.shadowRoot) {
+          out.push('shadow');
+          scope = el.shadowRoot;
+        } else return [];
+        if (!scope) return [];
+      }
+      return out;
+    }, target)
+    .catch(() => [] as string[]);
+  if (!kinds.includes('iframe')) return pierceLocator(page, target);
+  let cur = page.locator(segs[0]);
+  for (let s = 0; s < segs.length - 1; s++) {
+    cur = kinds[s] === 'iframe' ? cur.contentFrame().locator(segs[s + 1]) : cur.locator(segs[s + 1]);
+  }
+  return cur.first();
+}
