@@ -276,7 +276,7 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - **PDF export**: `--pdf <file>` writes the report as an A4 PDF via Chromium print.
 - **Auto-merge (opt-in)**: `--pr --auto-merge` merges only when every accepted fix is status `fixed` (none for review), nothing remains, and no new violation appeared; otherwise it leaves the PR open.
 
-- **Verification cache.** Same page, `--vision --cache --both`, run twice (`runs/massively-both-cache-{1,2}.json`): **58.4 s → 13.0 s**, 0 LLM calls on the second run, identical result (31 → 1). The merge and the final scan always run, so a stale verdict cannot slip through.
+- **Verification cache (superseded number).** An early reading with the old whole-page cache key was 58.4 s → 13.0 s; that key invalidated every verdict when anything on the page changed. The per-job key re-measured it at **269.7 s → 131.5 s** (see "Cache, re-measured" above, `runs/cache-v13-{1,2}.json`), which is the number to quote. The merge and the final scan always run, so a stale verdict cannot slip through.
 - **Desktop + mobile in one run** (`--both`): every fix is also applied at 390×844 and rejected if it makes anything worse there. Demo page: desktop 31 → 1, **mobile 27 → 1**.
 - **Translucent and "disabled" contrast.** Controls styled as disabled (`class="… disabled"`) get `aria-disabled="true"` (WCAG 1.4.3 exempts inactive controls), marked for review; translucent text gets the computed colour and `opacity: 1`, tried only after the colour alone was rejected (`test/fixtures/contrast.html`).
 - **Vision uses the real image file** when the element is or wraps a raster `<img>` (lazy thumbnails screenshot as blank boxes), and falls back per call when the router refuses an image.

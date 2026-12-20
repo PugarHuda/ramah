@@ -45,6 +45,7 @@
   .links .card .k { color: var(--muted); font-size: 19px; }
   .links .card .u { color: var(--accent); font-weight: 700; font-size: 28px; }
   /* chrome */
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   #bar { position: fixed; top: 0; left: 0; height: 4px; background: var(--accent); width: 0; transition: width .2s ease; z-index: 5; }
   #chrome { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; align-items: center; z-index: 5; }
   #chrome button { background: #1d1a2bee; color: var(--text); border: 1px solid #3a3558; border-radius: 10px; font: inherit; font-size: 15px; padding: 8px 12px; cursor: pointer; min-width: 40px; }
@@ -294,6 +295,7 @@
 </div></div>
 
 <div id="count" aria-live="polite">1 / 12</div>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 <div id="chrome">
   <button id="prev" aria-label="Previous slide">←</button>
   <button id="next" aria-label="Next slide">→</button>
@@ -373,6 +375,7 @@
     cur = i;
     slides[cur].classList.add('active');
     count.textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('live').textContent = 'Slide ' + (cur + 1) + ' of ' + slides.length + ': ' + label(cur);
     bar.style.width = ((cur + 1) / slides.length * 100) + '%';
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1));
     if (notesMode) renderNotes(); else { playClip(cur); load(cur + 1); }

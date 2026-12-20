@@ -43,7 +43,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: 'lts/*'
     - shell: bash
@@ -52,7 +52,7 @@ runs:
         npm ci --no-audit --no-fund
         npx playwright install --with-deps chromium
     # run history survives between scheduled runs, so the report can show the trend
-    - uses: actions/cache/restore@v4
+    - uses: actions/cache/restore@v6
       with:
         path: ${{ github.action_path }}/.ramah/history.json
         key: ramah-history-${{ github.repository }}-${{ github.run_id }}
@@ -135,12 +135,12 @@ runs:
         fi
         exit $code
     - if: always() && inputs.dry-run != 'true'
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v6
       with:
         path: ${{ github.action_path }}/.ramah/history.json
         key: ramah-history-${{ github.repository }}-${{ github.run_id }}
     - if: always() && inputs.dry-run != 'true'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ramah-runs
         path: |

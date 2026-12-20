@@ -148,6 +148,7 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
       const nodes = await scanPage(page);
       assert.deepEqual(nodes.map((n) => `${n.ruleId} ${n.target}`), [], `slide ${i} has axe violations`);
       if (i < total) await page.keyboard.press('ArrowRight');
+      if (i === 1) assert.match((await page.textContent('#live')) ?? '', /^Slide 2 of 12: /, 'slide change is announced');
     }
     // text view (T) hides the clips and shows the live HTML slides, also axe-clean
     await page.keyboard.press('t');
