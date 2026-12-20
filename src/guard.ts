@@ -313,8 +313,9 @@ const TAILWIND_COLOR =
 const JSX_HEX_STYLE = /^\{\{\s*((color|backgroundColor)\s*:\s*'(#[0-9a-f]{3,8})'\s*,?\s*)+\}\}$/i;
 
 // WordPress: the canonical way to declare the page language is the language_attributes() PHP call.
-// Allowed as exactly one insertion inside the opening <html tag; everything else must stay identical
-// (modulo whitespace), so nothing but that call can ride along. Any other PHP tag is still rejected.
+// Allowed only as `search` with that one call inserted at a single point (plus at most one space),
+// inside the opening <html tag and outside any quoted attribute value. Nothing else may change.
+// Any other PHP tag is still rejected by the checks below.
 const WP_LANG_CALL = /<\?php\s+language_attributes\s*\(\s*\)\s*;?\s*\?>/;
 
 export function sourceEditCheck(search: string, replace: string): string | null {
@@ -322,9 +323,15 @@ export function sourceEditCheck(search: string, replace: string): string | null 
   if (search === replace) return 'edit changes nothing';
   const wp = WP_LANG_CALL.exec(replace);
   if (wp && !WP_LANG_CALL.test(search)) {
-    const insideHtmlTag = /<html\b[^<>]*?\s*$/i.test(replace.slice(0, wp.index));
-    const rest = replace.replace(wp[0], '');
-    if (insideHtmlTag && rest.replace(/\s+/g, '') === search.replace(/\s+/g, '')) return null;
+    const variants = [wp[0]];
+    for (const ws of [' ', '\n', '\t']) variants.push(ws + wp[0], wp[0] + ws, ws + wp[0] + ws);
+    for (const ins of variants) {
+      for (let p = 0; p <= search.length; p++) {
+        if (replace !== search.slice(0, p) + ins + search.slice(p)) continue;
+        const st = tagStateAt(search, p);
+        if (st.inTag && !st.quote && /<html\b[^<>]*$/i.test(search.slice(0, p))) return null;
+      }
+    }
   }
   for (const h of charHunks(search, replace)) {
     // a JSX style object that only holds hex colours (style={{ color: '#595959' }}) is an allowed attribute edit

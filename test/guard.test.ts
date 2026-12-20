@@ -182,3 +182,24 @@ test('sourceEditCheck allows exactly the WordPress language_attributes() inserti
     'backticks are not the allowlisted call',
   );
 });
+
+test('the WordPress allowlist is exactly one insertion at one point, not a whitespace-normalised match', async () => {
+  const { sourceEditCheck } = await import('../src/guard.ts');
+  // canonical, with a space, on a line of its own, and after existing attributes
+  assert.equal(sourceEditCheck('<html>', '<html <?php language_attributes(); ?>>'), null);
+  assert.equal(sourceEditCheck('<html>', "<html\n<?php language_attributes(); ?>\n>"), null, 'newlines around the call');
+  assert.equal(sourceEditCheck('<html lang="en">', '<html lang="en" <?php language_attributes(); ?>>'), null);
+  // nothing else may change, not even whitespace elsewhere
+  assert.ok(
+    sourceEditCheck('<html lang="en"><body><p>coffee shop</p></body></html>', '<html <?php language_attributes(); ?>><body><p>coffeeshop</p></body></html>'),
+    'text elsewhere changed',
+  );
+  assert.ok(
+    sourceEditCheck('<html  >', '<html <?php language_attributes(); ?>>'),
+    'whitespace removed elsewhere',
+  );
+  // not inside a quoted attribute value
+  assert.ok(sourceEditCheck('<html class="x">', '<html class="<?php language_attributes(); ?>">'), 'inside an attribute value');
+  // only inside the html tag
+  assert.ok(sourceEditCheck('<body class="x">', '<body class="x" <?php language_attributes(); ?>>'), 'wrong tag');
+});
