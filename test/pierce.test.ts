@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { scanPage } from '../src/scan.ts';
+import { scanPage, scanIncompleteContrast } from '../src/scan.ts';
 import { applyFix, collectFacts, nodeContext } from '../src/apply.ts';
 import { flatTarget, pierceLocator, chainLocator } from '../src/pierce.ts';
 import { elementImage } from '../src/vision.ts';
@@ -47,6 +47,13 @@ test('scanPage sees violations inside shadow DOM and a same-origin iframe, and a
     assert.ok(link.target.includes(' >>> '), `nested target serialized: ${link.target}`);
     const button = nodes.find((n) => n.ruleId === 'button-name')!;
     assert.ok(button.target.startsWith('#fr >>> '), `iframe target serialized: ${button.target}`);
+
+    // undecided contrast (--incomplete) is found inside the iframe too
+    const incomplete = await scanIncompleteContrast(page);
+    assert.ok(
+      incomplete.some((n) => n.target.startsWith('#fr >>> ')),
+      `incomplete contrast in iframe, got ${incomplete.map((n) => n.target).join(', ')}`,
+    );
 
     // facts, context and locator resolve through the chain
     const facts = await collectFacts(page, link.target);

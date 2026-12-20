@@ -9,8 +9,9 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // scans each same-origin iframe itself (injecting axe into the frame from the parent, which
 // same-origin allows) and prefixes targets with the iframe's selector chain. Cross-origin
 // frames, and iframes inside a shadow root, throw and are skipped.
-export const FRAME_SCAN_SRC = (tags: string[], axeSource: string) => `(async function () {
+export const FRAME_SCAN_SRC = (tags: string[], axeSource: string, mode: 'violations' | 'incomplete' = 'violations') => `(async function () {
   var TAGS = ${JSON.stringify(tags)};
+  var OPTS = ${mode === 'incomplete' ? "{ runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['incomplete'] }" : "{ runOnly: { type: 'tag', values: TAGS }, resultTypes: ['violations'] }"};
   var out = [];
   function sel(el) {
     if (el.id && /^[A-Za-z][\\w-]*$/.test(el.id)) return '#' + el.id;
@@ -41,7 +42,7 @@ export const FRAME_SCAN_SRC = (tags: string[], axeSource: string) => `(async fun
           sc.textContent = ${JSON.stringify(axeSource)};
           fdoc.documentElement.appendChild(sc);
         }
-        var res = await win.axe.run(fdoc, { runOnly: { type: 'tag', values: TAGS }, resultTypes: ['violations'] });
+        var res = await win.axe.run(fdoc, OPTS);
         out.push({ chain: ch, results: res });
         await scanDoc(fdoc, ch);
       } catch (e) { /* cross-origin or CSP: skipped */ }
@@ -122,28 +123,36 @@ export async function scanIncompleteContrast(page: Page, all = false): Promise<V
     const results = await page.evaluate(() =>
       (window as any).axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['incomplete'] }),
     );
-    const out: ViolationNode[] = [];
-    for (const v of results?.incomplete ?? []) {
-      for (const n of v.nodes ?? []) {
-        const d = n.any?.[0]?.data ?? {};
-        if (!all && !['bgImage', 'bgGradient', 'bgOverlap'].includes(d.messageKey)) continue;
-        const target: unknown[] = Array.isArray(n.target) ? n.target : [];
-        if (!target.length) continue;
-        out.push({
-          ruleId: 'color-contrast',
-          impact: (v.impact ?? 'serious') as Impact,
-          description: v.description ?? '',
-          helpUrl: v.helpUrl ?? '',
-          target: flatTarget(target),
-          html: n.html ?? '',
-          failureSummary: n.any?.[0]?.message ?? '',
-          data: { expectedContrastRatio: d.expectedContrastRatio, fontSize: d.fontSize, fontWeight: d.fontWeight },
-          incomplete: d.messageKey,
-        });
-      }
-    }
+    const out = normalizeIncomplete(results, all);
+    const frames = ((await page.evaluate(FRAME_SCAN_SRC([], axe.source, 'incomplete')).catch(() => [])) ??
+      []) as { chain: string[]; results: any }[];
+    for (const f of frames) out.push(...normalizeIncomplete(f.results, all, f.chain.join(' >>> ')));
     return out;
   } finally {
     await script.evaluate((el) => el.parentNode?.removeChild(el)).catch(() => {});
   }
+}
+
+function normalizeIncomplete(results: any, all: boolean, prefix = ''): ViolationNode[] {
+  const out: ViolationNode[] = [];
+  for (const v of results?.incomplete ?? []) {
+    for (const n of v.nodes ?? []) {
+      const d = n.any?.[0]?.data ?? {};
+      if (!all && !['bgImage', 'bgGradient', 'bgOverlap'].includes(d.messageKey)) continue;
+      const target: unknown[] = Array.isArray(n.target) ? n.target : [];
+      if (!target.length) continue;
+      out.push({
+        ruleId: 'color-contrast',
+        impact: (v.impact ?? 'serious') as Impact,
+        description: v.description ?? '',
+        helpUrl: v.helpUrl ?? '',
+        target: (prefix ? prefix + ' >>> ' : '') + flatTarget(target),
+        html: n.html ?? '',
+        failureSummary: n.any?.[0]?.message ?? '',
+        data: { expectedContrastRatio: d.expectedContrastRatio, fontSize: d.fontSize, fontWeight: d.fontWeight },
+        incomplete: d.messageKey,
+      });
+    }
+  }
+  return out;
 }
