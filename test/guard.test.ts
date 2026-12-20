@@ -216,10 +216,14 @@ test('the WordPress insertion point must be the real <html tag, outside code spa
     sourceEditCheck('<div title="<html>"><p>x</p></div>', '<div title="<html><?php language_attributes(); ?>>"><p>x</p></div>'),
     'fake <html inside an attribute value',
   );
-  // still allowed: the real opening tag after a php span that closed before it (php inside the
-  // <html tag itself is rejected, because the HTML scanner cannot prove the point is not in a PHP string)
-  assert.equal(
+  // PHP or template syntax before the point is refused outright: the HTML scanner is not a PHP
+  // lexer (strings, comments and heredocs could desync it), so even a closed span is not trusted
+  assert.ok(
     sourceEditCheck('<?php get_header(); ?>\n<html>', '<?php get_header(); ?>\n<html <?php language_attributes(); ?>>'),
-    null,
+    'php before the insertion point',
+  );
+  assert.ok(
+    sourceEditCheck('<html class="{{ cls }}">', '<html class="{{ cls }}" <?php language_attributes(); ?>>'),
+    'template syntax before the insertion point',
   );
 });

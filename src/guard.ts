@@ -332,14 +332,16 @@ export function sourceEditCheck(search: string, replace: string): string | null 
       for (let p = 0; p <= search.length; p++) {
         if (replace !== search.slice(0, p) + ins + search.slice(p)) continue;
         // the point must sit inside the tag that tagStateAt itself opened as <html, outside
-        // quoted values, outside any code span and outside <script>/<style>
+        // quoted values and outside <script>/<style>. PHP/template syntax before the point is
+        // refused outright: the HTML scanner is not a PHP lexer, so it cannot prove the point
+        // is outside a PHP string, comment or heredoc.
         const st = tagStateAt(search, p);
         if (
           st.inTag &&
           !st.quote &&
           st.start >= 0 &&
           /^<html\b/i.test(search.slice(st.start)) &&
-          !insideCode(search, p) &&
+          !/<\?|<%|\{/.test(search.slice(0, p)) &&
           !insideRawTextElement(search, p)
         ) {
           return null;
