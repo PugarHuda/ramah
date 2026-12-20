@@ -15,7 +15,7 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; background: #1a1712; color: var(--ink); font-family: var(--sans); overflow: hidden; }
   #viewport { position: fixed; inset: 0; display: grid; place-items: center; }
-  #stage { position: relative; width: 1280px; height: 720px; transform-origin: center center; background: var(--paper); overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%); transform-origin: center center; background: var(--paper); overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
   .slide { position: absolute; inset: 0; padding: 40px 72px 64px; display: none; flex-direction: column; background: var(--paper); color: var(--ink); }
   .slide.active { display: flex; }
   .slide.dark { background: var(--ink); color: var(--paper); }
@@ -98,6 +98,11 @@
   #notesView button { background: transparent; color: var(--paper); border: 1.5px solid var(--paper); border-radius: 0; font: 600 14px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 11px 15px; cursor: pointer; }
   #notesView button:hover { background: var(--paper); color: var(--ink); }
   #notesView button:focus-visible { outline: 3px solid #e8604c; outline-offset: 2px; }
+  @media (max-width: 760px) {
+    #chrome { left: 8px; right: 8px; bottom: 8px; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+    #chrome button { padding: 8px 8px; font-size: 10px; min-width: 32px; }
+    #count { top: 8px; bottom: auto; left: 10px; }
+  }
   @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
 </style>
 </head>
@@ -515,7 +520,7 @@
   });
   function fit() {
     var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-    stage.style.transform = 'scale(' + s + ')';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
   }
   function label(i) { return slides[i] ? slides[i].getAttribute('aria-label') : '—'; }
   var lang = 'en';
