@@ -52,6 +52,21 @@
   #chrome button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   #count { position: fixed; left: 18px; bottom: 16px; color: var(--muted); font-size: 15px; z-index: 5; background: #1d1a2bee; border: 1px solid #3a3558; border-radius: 10px; padding: 8px 12px; }
   #hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); color: #a8a2c4; font-size: 13px; z-index: 4; white-space: nowrap; }
+  /* per-slide clip: the Remotion scene for this slide covers it and holds on its last frame */
+  .slide > video.clip { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; border: 0; border-radius: 0; z-index: 2; background: var(--bg); }
+  body.text-mode .slide > video.clip, .slide.no-clip > video.clip { display: none; }
+  /* presenter notes window */
+  #notesView { display: none; position: fixed; inset: 0; padding: 28px 36px; overflow: auto; background: var(--bg); }
+  body.notes-mode #notesView { display: block; }
+  body.notes-mode #viewport, body.notes-mode #chrome, body.notes-mode #count, body.notes-mode #hint, body.notes-mode #bar { display: none; }
+  #notesView .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 20px; }
+  #notesView .now { font-size: 34px; font-weight: 800; margin: 14px 0 4px; }
+  #notesView .say { font-size: 30px; line-height: 1.5; margin-top: 18px; max-width: 1100px; }
+  #notesView .next { color: var(--muted); font-size: 20px; margin-top: 26px; }
+  #notesView .timer { font-variant-numeric: tabular-nums; color: var(--amber); font-weight: 700; }
+  #notesView .navs { margin-top: 24px; display: flex; gap: 10px; }
+  #notesView button { background: var(--panel); color: var(--text); border: 1px solid #3a3558; border-radius: 10px; font: inherit; font-size: 18px; padding: 10px 16px; cursor: pointer; }
+  #notesView button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
 </style>
 </head>
@@ -60,25 +75,19 @@
 <div id="viewport"><div id="stage" role="region" aria-label="Ramah presentation">
 
   <!-- 1 -->
-  <section class="slide center active" aria-label="Title">
+  <section data-clip="clips/title.mp4" data-poster="clips/title.png" class="slide center active" aria-label="Title">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/title.png"></video>
     <div class="huge">Ramah</div>
     <div style="font-size:32px;color:var(--muted);margin-top:6px">“friendly” in Indonesian</div>
     <div style="font-size:38px;margin-top:30px;color:var(--accent);font-weight:700">Accessibility fixes, verified — not just another report</div>
     <div style="font-size:22px;color:var(--muted);margin-top:24px">Fireworks Ultra-fast Buildathon · Indie track · Nexus Auto (open + closed models)</div>
+  
+    <aside class="notes" hidden>Hi, I'm Pugar. This is Ramah, "friendly" in Indonesian. It fixes website accessibility instead of just reporting it.</aside>
   </section>
 
   <!-- 2 -->
-  <section class="slide" aria-label="Video">
-    <div class="kicker">Watch the run</div>
-    <h1 class="title">2:54 walkthrough, silent</h1>
-    <div class="body">
-      <video id="vid" controls playsinline preload="metadata" poster="screenshot.png" src="ramah-presentation.mp4"></video>
-      <div class="sub">The live narration is read by the presenter; the same 13 slides are in the PPTX with this video embedded.</div>
-    </div>
-  </section>
-
-  <!-- 3 -->
-  <section class="slide" aria-label="The problem">
+  <section data-clip="clips/problem.mp4" data-poster="clips/problem.png" class="slide" aria-label="The problem">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/problem.png"></video>
     <div class="kicker">The problem</div>
     <h1 class="title">A report does not fix anything</h1>
     <div class="body">
@@ -90,10 +99,13 @@
       <div class="lead" style="margin-top:30px">Small businesses and agencies get a list of violations — and still need a developer to act on it.</div>
       <div class="sub">Europe’s Accessibility Act has applied since 28 June 2025.</div>
     </div>
+  
+    <aside class="notes" hidden>WebAIM checked the top million home pages this year: 95.9 percent fail basic accessibility checks. In the US there were over five thousand accessibility lawsuits in 2025, and Europe's Accessibility Act has applied since June 2025. Overlay widgets that claim to fix it got accessiBe a one-million-dollar FTC order. The real gap is simple: a report doesn't fix anything.</aside>
   </section>
 
-  <!-- 4 -->
-  <section class="slide" aria-label="What I built">
+  <!-- 3 -->
+  <section data-clip="clips/flow.mp4" data-poster="clips/flow.png" class="slide" aria-label="What I built">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/flow.png"></video>
     <div class="kicker">What I built</div>
     <h1 class="title">Fix the source. Prove every fix.</h1>
     <div class="body stack">
@@ -103,10 +115,13 @@
       <div class="card step" style="border-left-color:var(--red)"><div class="t red">4 · Guard</div><div class="d">Rejects cheats: hiding content, aria-hidden, empty alt, scripts, new code</div></div>
       <div class="card step" style="border-left-color:var(--accent)"><div class="t accent">5 · Deliver</div><div class="d">Live dashboard, run.json receipts, HTML client report, repo edits + PR</div></div>
     </div>
+  
+    <aside class="notes" hidden>Ramah scans with axe-core, and agents on Fireworks Nexus write fixes in parallel. Then the important part: every fix is proven. It is applied in a fresh browser and re-scanned. A fix only counts if the violation is gone and nothing new appeared. A deterministic guard rejects cheats like hiding content or adding aria-hidden. Contrast is computed, not generated. The result is a dashboard, a report, and a real pull request.</aside>
   </section>
 
-  <!-- 5 -->
-  <section class="slide" aria-label="Demo">
+  <!-- 4 -->
+  <section data-clip="clips/demo.mp4" data-poster="clips/demo.png" class="slide" aria-label="Demo">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/demo.png"></video>
     <div class="kicker">Live run on a real template</div>
     <h1 class="title">Massively demo site: 31 → 1 violating nodes</h1>
     <div class="body">
@@ -120,10 +135,13 @@
         </div>
       </div>
     </div>
+  
+    <aside class="notes" hidden>This is a real open-source template, Massively. Ramah found 31 violating nodes. Thirty were fixed and re-scanned. Fourteen colour-contrast fixes are marked for human review, because they change brand colours. One link is marked needs-human: the model said a person should confirm the alt text, because it could not see the photo. Ramah says so instead of faking it. And every row shows which model Nexus Auto picked for that fix: the receipt.</aside>
   </section>
 
-  <!-- 6 -->
-  <section class="slide" aria-label="Vision and cache">
+  <!-- 5 -->
+  <section data-clip="clips/vision.mp4" data-poster="clips/vision.png" class="slide" aria-label="Vision and cache">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/vision.png"></video>
     <div class="kicker">Vision + cache</div>
     <h1 class="title">The agent looks at the picture</h1>
     <div class="body">
@@ -136,10 +154,13 @@
         </div>
       </div>
     </div>
+  
+    <aside class="notes" hidden>With vision turned on, the model receives the real image file. Here it saw a sailboat and wrote the alt text from what it saw. On the six-page test set, 39 fixes were written while looking at the image. When the screenshot is just a blurred placeholder, it still refuses to guess. And with the cache on, a re-run takes about half the time: 270 seconds down to 131, reusing 17 answers, with the same result.</aside>
   </section>
 
-  <!-- 7 -->
-  <section class="slide" aria-label="Measured results">
+  <!-- 6 -->
+  <section data-clip="clips/results.mp4" data-poster="clips/results.png" class="slide" aria-label="Measured results">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/results.png"></video>
     <div class="kicker">Measured, not estimated</div>
     <h1 class="title">6 pages: 490 → 281 violating nodes</h1>
     <div class="body">
@@ -166,10 +187,13 @@
         </div>
       </div>
     </div>
+  
+    <aside class="notes" hidden>Measured, not estimated, on six pages: 490 violations down to 281. 210 fixes accepted after re-scan. 108 needed no model at all, 39 used vision, 31 were text-only. All six pages cost 118 LLM calls and about 120 thousand tokens. One new violation appeared on the real site, and we report it as-is.</aside>
   </section>
 
-  <!-- 8 -->
-  <section class="slide" aria-label="Beyond axe">
+  <!-- 7 -->
+  <section data-clip="clips/beyond.mp4" data-poster="clips/beyond.png" class="slide" aria-label="Beyond axe">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/beyond.png"></video>
     <div class="kicker">Beyond axe</div>
     <h1 class="title">What a keyboard user actually lands on</h1>
     <div class="body">
@@ -182,10 +206,13 @@
         <div class="card" style="flex:1"><div class="lead" style="font-weight:700">Human in the loop</div><div class="sub" style="font-size:20px">Reviewers mark each fix Correct / Wrong; <code>ramah apply</code> keeps only approved fixes, <code>ramah precision</code> reports agreement.</div></div>
       </div>
     </div>
+  
+    <aside class="notes" hidden>Automated tools miss a lot, so Ramah also tabs through the page like a keyboard user. On three demo pages, stops with no accessible name went from 44 to 4, out of 131 stops. Axe violations on the same pages went from 92 to 4. And Ramah audits itself: its own dashboard, report and these slides pass axe with zero violations, tested in CI.</aside>
   </section>
 
-  <!-- 9 -->
-  <section class="slide" aria-label="Delivery">
+  <!-- 8 -->
+  <section data-clip="clips/delivery.mp4" data-poster="clips/delivery.png" class="slide" aria-label="Delivery">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/delivery.png"></video>
     <div class="kicker">From report to pull request</div>
     <h1 class="title">It ships code, not advice</h1>
     <div class="body stack">
@@ -193,12 +220,15 @@
       <div class="card"><div class="lead accent" style="font-weight:800">Framework sources</div><div class="sub" style="color:var(--text);font-size:22px">Runs your dev server and maps each element to the component that renders it. Live on a Vite + React 19 app: 4 → 0, fixes landed in the right .jsx files; WordPress theme 5 → 0.</div></div>
       <div class="card"><div class="lead accent" style="font-weight:800">CI gate + weekly bot</div><div class="sub" style="color:var(--text);font-size:22px">GitHub Action with --fail-on serious; --dry-run needs no API key; scheduled run opens a PR when the site regresses.</div></div>
     </div>
+  
+    <aside class="notes" hidden>Ramah doesn't stop at advice. Repo mode edits the source, commits, and opens a pull request; there's a real example PR on the demo site. Framework mode runs your own dev server and maps each element back to the component that renders it. On a real React app it went from four violations to zero, every fix in the right file, and a WordPress theme went from five to zero. A GitHub Action gives a CI gate, and a weekly bot opens a PR when a site regresses.</aside>
   </section>
 
-  <!-- 10 -->
-  <section class="slide" aria-label="Also shipped">
+  <!-- 9 -->
+  <section data-clip="clips/shipped.mp4" data-poster="clips/shipped.png" class="slide" aria-label="Also shipped">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/shipped.png"></video>
     <div class="kicker">Also shipped (v1.5)</div>
-    <h1 class="title">Beyond the video</h1>
+    <h1 class="title">Harder pages, honest limits</h1>
     <div class="body">
       <div class="row">
         <div class="card big"><div class="v accent" style="font-size:36px">iframe + shadow DOM</div><div class="l">Violations inside open shadow roots and same-origin iframes are scanned and fixed; targets written <code>#host &gt;&gt;&gt; #btn</code>.</div></div>
@@ -210,10 +240,13 @@
         <div class="card" style="flex:1"><div class="lead" style="font-weight:700">Large React app: react-admin v5</div><div class="sub" style="font-size:20px">22 → 22, 0 false edit: library components reported “needs human”, the model declined an edit that would not fix the theme background.</div></div>
       </div>
     </div>
+  
+    <aside class="notes" hidden>Version 1.5 handles harder pages. Ramah now fixes violations inside iframes and shadow DOM, reaches pages behind a login, and exports SARIF for GitHub code scanning. On WordPress it uses the theme's own language call, after three rounds of security review: five to zero. And on a large React admin app it made zero false edits: what lives in library code goes to a human, not to a guess.</aside>
   </section>
 
-  <!-- 11 -->
-  <section class="slide" aria-label="Nexus usage">
+  <!-- 10 -->
+  <section data-clip="clips/nexus.mp4" data-poster="clips/nexus.png" class="slide" aria-label="Nexus usage">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/nexus.png"></video>
     <div class="kicker">How Nexus is used</div>
     <h1 class="title">Built with Nexus Auto. The product runs on it too.</h1>
     <div class="body">
@@ -227,38 +260,62 @@
         <div class="sub">Measured set: 108 fixes deterministic · 39 with vision (DeepSeek V4.1 Flash, Kimi K3.1 Pro, Claude Opus 5.5) · 31 text-only.</div>
       </div>
     </div>
+  
+    <aside class="notes" hidden>I built all of this with Claude Code routed through Nexus Auto. Over the build week Nexus routed 103 million tokens across open and closed models. One dollar of spend against an estimated thirty on Claude Opus 5.5: 29 dollars saved, 94 percent cache hit rate. And the product itself calls the same Auto router for every fix.</aside>
   </section>
 
-  <!-- 12 -->
-  <section class="slide center" aria-label="Favorite feature" style="background:radial-gradient(900px 600px at 50% 40%, #3a2a6e 0%, var(--bg) 65%)">
+  <!-- 11 -->
+  <section data-clip="clips/favorite.mp4" data-poster="clips/favorite.png" class="slide center" aria-label="Favorite feature" style="background:radial-gradient(900px 600px at 50% 40%, #3a2a6e 0%, var(--bg) 65%)">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/favorite.png"></video>
     <div style="font-size:32px;color:var(--amber);font-weight:700">My favorite feature about Fireworks Nexus is…</div>
     <div style="font-size:44px;font-weight:800;margin-top:26px;line-height:1.25;max-width:1000px">
       one endpoint, Auto — it picked a fast open model for simple fixes, a stronger one when the fix was harder, and looked at screenshots when I turned on vision.
     </div>
     <div style="font-size:26px;color:var(--muted);margin-top:26px">…and every single row shows the receipt.</div>
+  
+    <aside class="notes" hidden>My favorite feature about Fireworks Nexus is that one endpoint, Auto, picked a fast open model for simple fixes, a stronger one when the fix was harder, and looked at screenshots when I turned on vision. And every single row shows the receipt.</aside>
   </section>
 
-  <!-- 13 -->
-  <section class="slide" aria-label="Try it">
+  <!-- 12 -->
+  <section data-clip="clips/links.mp4" data-poster="clips/links.png" class="slide" aria-label="Try it">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/links.png"></video>
     <div class="kicker">Try it</div>
     <h1 class="title">Replay it without an API key</h1>
     <div class="body stack links">
       <div class="card"><div class="k">Replay the exact run</div><div class="u"><a href="https://ramah-replay.vercel.app" target="_blank" rel="noopener">ramah-replay.vercel.app</a></div></div>
       <div class="card"><div class="k">Client report from a 3-page run</div><div class="u"><a href="https://ramah-replay.vercel.app/report.html" target="_blank" rel="noopener">ramah-replay.vercel.app/report.html</a></div></div>
       <div class="card"><div class="k">Code + measured results</div><div class="u"><a href="https://github.com/PugarHuda/ramah" target="_blank" rel="noopener">github.com/PugarHuda/ramah</a></div></div>
-      <div class="card"><div class="k">These slides as PowerPoint, with the video embedded</div><div class="u"><a href="ramah-presentation.pptx" download>ramah-presentation.pptx</a></div></div>
+      <div class="card"><div class="k">These slides as PowerPoint: one clip per slide, script in the speaker notes</div><div class="u"><a href="ramah-presentation.pptx" download>ramah-presentation.pptx</a></div></div>
     </div>
+  
+    <aside class="notes" hidden>Judges can replay this exact run without an API key at ramah-replay dot vercel dot app. The code and measured results are on GitHub. Thank you!</aside>
   </section>
 
 </div></div>
 
-<div id="count" aria-live="polite">1 / 13</div>
+<div id="count" aria-live="polite">1 / 12</div>
 <div id="chrome">
   <button id="prev" aria-label="Previous slide">←</button>
   <button id="next" aria-label="Next slide">→</button>
+  <button id="replay" aria-label="Replay this slide's clip">↺ Replay</button>
+  <button id="textmode" aria-pressed="false" title="Show the slides without video clips (T)">Text view</button>
+  <button id="notesbtn" title="Open the narration to read in a second window (N)">Presenter notes</button>
   <button id="full" aria-label="Toggle fullscreen">⛶ Fullscreen</button>
 </div>
-<div id="hint">← → or Space to move · F for fullscreen · Home / End</div>
+<div id="hint">← → / Space · F fullscreen · R replay clip · N presenter notes · T text view</div>
+
+<main id="notesView" aria-label="Presenter notes">
+  <div class="meta"><span id="nCount">Slide 1 / 12</span><span>elapsed <span class="timer" id="nTimer">0:00</span></span></div>
+  <div class="now" id="nNow"></div>
+  <div class="say" id="nSay"></div>
+  <div class="next" id="nNext"></div>
+  <div class="navs">
+    <button id="nPrev">← Previous</button>
+    <button id="nNextBtn">Next →</button>
+    <button id="nReplay">↺ Replay clip</button>
+  </div>
+  <p class="next">Keep this window on your laptop screen and the slides fullscreen on the other; arrow keys work in both.</p>
+</main>
 
 <script>
 (function () {
@@ -266,55 +323,124 @@
   var stage = document.getElementById('stage');
   var bar = document.getElementById('bar');
   var count = document.getElementById('count');
-  var vid = document.getElementById('vid');
+  var notesMode = /[?&]notes\b/.test(location.search);
+  var chan = 'BroadcastChannel' in window ? new BroadcastChannel('ramah-slides') : null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = 0;
 
+  if (notesMode) document.body.classList.add('notes-mode');
+  if (reduce) setText(true);
+
+  function clipOf(i) { return slides[i] && slides[i].querySelector('video.clip'); }
+  function load(i) {
+    var v = clipOf(i);
+    if (v && !v.getAttribute('src')) { v.src = slides[i].getAttribute('data-clip'); v.preload = 'auto'; }
+    return v;
+  }
+  function playClip(i) {
+    var v = load(i);
+    if (!v || notesMode || document.body.classList.contains('text-mode')) return;
+    slides[i].classList.remove('no-clip');
+    v.style.opacity = '1';
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { slides[i].classList.add('no-clip'); });
+  }
+  slides.forEach(function (s, i) {
+    var v = clipOf(i);
+    if (!v) return;
+    // when the clip ends, hand over to the live HTML slide (same content, crisp, links clickable)
+    v.addEventListener('ended', function () { s.classList.add('no-clip'); });
+    v.addEventListener('error', function () { s.classList.add('no-clip'); });
+  });
   function fit() {
     var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
     stage.style.transform = 'scale(' + s + ')';
   }
-  function show(i) {
+  function label(i) { return slides[i] ? slides[i].getAttribute('aria-label') : '—'; }
+  function notesText(i) { var n = slides[i] && slides[i].querySelector('aside.notes'); return n ? n.textContent : ''; }
+  function renderNotes() {
+    document.getElementById('nCount').textContent = 'Slide ' + (cur + 1) + ' / ' + slides.length;
+    document.getElementById('nNow').textContent = label(cur);
+    document.getElementById('nSay').textContent = notesText(cur);
+    document.getElementById('nNext').textContent = cur + 1 < slides.length ? 'Next: ' + label(cur + 1) : 'Last slide';
+  }
+  function show(i, fromChannel) {
     i = Math.max(0, Math.min(slides.length - 1, i));
-    if (i === cur && slides[cur].classList.contains('active')) return;
+    var prev = clipOf(cur);
+    if (prev) prev.pause();
     slides[cur].classList.remove('active');
     cur = i;
     slides[cur].classList.add('active');
-    if (vid && !slides[cur].contains(vid)) vid.pause();
     count.textContent = (cur + 1) + ' / ' + slides.length;
     bar.style.width = ((cur + 1) / slides.length * 100) + '%';
-    if (history.replaceState) history.replaceState(null, '', '#' + (cur + 1));
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1));
+    if (notesMode) renderNotes(); else { playClip(cur); load(cur + 1); }
+    if (chan && !fromChannel) chan.postMessage({ type: 'goto', i: cur });
+  }
+  function replay(fromChannel) {
+    if (!notesMode) playClip(cur);
+    if (chan && !fromChannel) chan.postMessage({ type: 'replay' });
+  }
+  function setText(on) {
+    document.body.classList.toggle('text-mode', on);
+    var b = document.getElementById('textmode');
+    if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    slides.forEach(function (s, i) { var v = clipOf(i); if (v && on) v.pause(); });
+    if (!on) playClip(cur);
   }
   function toggleFull() {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   }
+  function openNotes() {
+    window.open(location.pathname + '?notes#' + (cur + 1), 'ramah-notes', 'width=1100,height=760');
+  }
+  if (chan) chan.onmessage = function (e) {
+    if (e.data.type === 'goto') show(e.data.i, true);
+    else if (e.data.type === 'replay') replay(true);
+    else if (e.data.type === 'hello' && !notesMode) chan.postMessage({ type: 'goto', i: cur });
+  };
   document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
   document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('replay').addEventListener('click', function () { replay(); });
+  document.getElementById('textmode').addEventListener('click', function () { setText(!document.body.classList.contains('text-mode')); });
+  document.getElementById('notesbtn').addEventListener('click', openNotes);
   document.getElementById('full').addEventListener('click', toggleFull);
+  document.getElementById('nPrev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('nNextBtn').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('nReplay').addEventListener('click', function () { replay(); });
   document.addEventListener('fullscreenchange', function () {
     document.getElementById('full').textContent = document.fullscreenElement ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
     fit();
   });
   document.addEventListener('keydown', function (e) {
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
-      if (e.target === vid) return; // space/arrows belong to the video controls while it has focus
-      e.preventDefault(); show(cur + 1);
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
-      if (e.target === vid) return;
-      e.preventDefault(); show(cur - 1);
-    } else if (e.key === 'Home') { e.preventDefault(); show(0); }
-    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
-    else if (e.key === 'f' || e.key === 'F') { toggleFull(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (k === 'f' || k === 'F') { if (!notesMode) toggleFull(); }
+    else if (k === 'r' || k === 'R') { replay(); }
+    else if (k === 'n' || k === 'N') { if (!notesMode) openNotes(); }
+    else if (k === 't' || k === 'T') { if (!notesMode) setText(!document.body.classList.contains('text-mode')); }
   });
   window.addEventListener('resize', fit);
   fit();
   var start = parseInt((location.hash || '').replace('#', ''), 10);
   cur = isNaN(start) ? 0 : Math.max(1, Math.min(slides.length, start)) - 1;
   slides.forEach(function (s) { s.classList.remove('active'); });
-  slides[cur].classList.add('active');
-  count.textContent = (cur + 1) + ' / ' + slides.length;
-  bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+  show(cur, true);
+  if (notesMode) {
+    var t0 = Date.now();
+    setInterval(function () {
+      var s = Math.floor((Date.now() - t0) / 1000);
+      document.getElementById('nTimer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }, 1000);
+    if (chan) chan.postMessage({ type: 'hello' });
+  }
 })();
 </script>
 </body>
