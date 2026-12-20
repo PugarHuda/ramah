@@ -94,6 +94,7 @@
     <h1>Ramah</h1>
     <span id="target"></span>
     <span class="mode" id="mode">replay</span>
+    <span class="pages" id="filter-box" hidden><label for="status-filter">Show</label> <select id="status-filter"><option value="">all</option><option value="fixed">fixed</option><option value="review">review</option><option value="needs_human">needs human</option></select></span>
     <button type="button" class="export" id="export-review" hidden>Export review (<span id="review-count">0</span>)</button>
     <label class="export" id="import-review-label" hidden>Import review<input type="file" id="import-review" accept="application/json,.json" class="visually-hidden"></label>
     <span class="pages" id="pages-box" hidden><label for="page-select">Page</label> <select id="page-select"></select></span>
@@ -168,6 +169,7 @@
     $('review-count').textContent = String(n);
     $('export-review').hidden = !run;
     $('import-review-label').hidden = !run;
+    $('filter-box').hidden = !run;
   }
 
   if (live) $('mode').textContent = 'live';
@@ -263,7 +265,9 @@
       return ia - ib;
     });
     const openIds = new Set([...box.querySelectorAll('.job.open')].map((el) => el.getAttribute('data-job')));
-    box.innerHTML = list.map(renderJob).join('') || '<div class="empty">No violations found.</div>';
+    const f = $('status-filter').value;
+    const shown = f ? list.filter((st) => st.status === f) : list;
+    box.innerHTML = shown.map(renderJob).join('') || '<div class="empty">' + (list.length ? 'No jobs with this status.' : 'No violations found.') + '</div>';
     for (const el of box.querySelectorAll('.job')) {
       if (openIds.has(el.getAttribute('data-job'))) {
         el.classList.add('open');
@@ -431,6 +435,7 @@
     }
     e.target.value = '';
   });
+  $('status-filter').addEventListener('change', renderJobs);
   $('export-review').addEventListener('click', () => {
     if (!run) return;
     const decisions = {};
