@@ -243,6 +243,26 @@ export async function settle(page: Page): Promise<void> {
       new Promise((r) => setTimeout(r, 2000)),
     ]);
   });
+  // Client-rendered apps keep mounting after the network is idle (a spinner first, the app a moment later).
+  // Wait until the DOM signature stops changing for ~300 ms, capped at 3 s, so baseline and final scans
+  // see the same rendered app.
+  let prev = '';
+  let stableSince = Date.now();
+  const end = Date.now() + 3000;
+  for (;;) {
+    const sig = await page
+      .evaluate(() => `${document.querySelectorAll('*').length}:${document.body?.innerHTML.length ?? 0}`)
+      .catch(() => '');
+    const now = Date.now();
+    if (sig !== prev) {
+      prev = sig;
+      stableSince = now;
+    } else if (now - stableSince >= 300) {
+      break;
+    }
+    if (now > end) break;
+    await new Promise((r) => setTimeout(r, 100));
+  }
 }
 
 async function gotoAndSettle(page: Page, url: string): Promise<void> {

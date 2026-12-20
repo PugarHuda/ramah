@@ -1,6 +1,6 @@
 # Ramah on a WordPress theme
 
-> Status: **run live** on 20 Dec 2026 against a test theme (`examples/wordpress-theme/`) served by WordPress Playground: `5 → 0` and `5 → 1` in two runs (the model is non-deterministic; evidence `runs/framework-wordpress-live*.json`, Indonesian client reports `runs/wordpress-report*.html`).
+> Status: **run live** on 20 Dec 2026 against a test theme (`examples/wordpress-theme/`) served by WordPress Playground: `5 → 0`, `5 → 1` and `5 → 0` in three runs (the model is non-deterministic; evidence `runs/framework-wordpress-live*.json`, Indonesian client reports `runs/wordpress-report*.html`). In the third run the model used the WordPress way for the language: `<html>` → `<html <?php language_attributes(); ?>>`, accepted by the allowlist and verified on the rendered page (7 LLM calls by `deepseek-v4p1-flash-1214-ultrafast`, 4 rejected attempts, 0 needs human).
 
 Ramah fixes the **theme source** (PHP templates and the theme's CSS), not the database content. No Docker or PHP install is needed: [WordPress Playground](https://wordpress.github.io/wordpress-playground/) runs WordPress and PHP in Node.
 
