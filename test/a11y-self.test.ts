@@ -137,7 +137,7 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await page.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href);
     const total = await page.locator('.slide').count();
-    assert.equal(total, 17);
+    assert.equal(total, 18);
     // every slide carries its own clip and the narration for the presenter window
     assert.equal(await page.locator('.slide > video.clip').count(), total);
     assert.equal(await page.locator('.slide > aside.notes').count(), total);
@@ -148,7 +148,7 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
       const nodes = await scanPage(page);
       assert.deepEqual(nodes.map((n) => `${n.ruleId} ${n.target}`), [], `slide ${i} has axe violations`);
       if (i < total) await page.keyboard.press('ArrowRight');
-      if (i === 1) assert.match((await page.textContent('#live')) ?? '', /^Slide 2 of 17: /, 'slide change is announced');
+      if (i === 1) assert.match((await page.textContent('#live')) ?? '', /^Slide 2 of 18: /, 'slide change is announced');
     }
     // text view (T) hides the clips and shows the live HTML slides, also axe-clean
     await page.keyboard.press('t');
@@ -156,7 +156,7 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
     assert.deepEqual((await scanPage(page)).map((n) => `${n.ruleId} ${n.target}`), [], 'text view has axe violations');
     // presenter notes view renders the current slide's narration
     const notes = await browser.newPage({ viewport: { width: 1100, height: 760 } });
-    await notes.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href + '?notes#16');
+    await notes.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href + '?notes#17');
     assert.match((await notes.textContent('#nSay')) ?? '', /My favorite feature about Fireworks Nexus is/);
     assert.match((await notes.textContent('#nPace')) ?? '', /about \d+ s on this slide · target \d+:\d\d by the end/, 'pacing hint shown');
     assert.deepEqual((await scanPage(notes)).map((n) => `${n.ruleId} ${n.target}`), [], 'notes view has axe violations');
