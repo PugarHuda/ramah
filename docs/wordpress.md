@@ -1,24 +1,33 @@
 # Ramah on a WordPress theme
 
-> Status: **guide, not yet exercised end to end.** Framework mode has been run live on template, React (incl. Tailwind and CSS modules) and Vue apps; WordPress uses the same path (PHP templates served by a local server), but no WordPress run has been recorded yet.
+> Status: **run live** on 20 Dec 2026 against a test theme (`examples/wordpress-theme/`) served by WordPress Playground: `5 → 0` and `5 → 1` in two runs (the model is non-deterministic; evidence `runs/framework-wordpress-live*.json`, Indonesian client reports `runs/wordpress-report*.html`).
 
-Ramah fixes the **theme source** (PHP templates and the theme's CSS), not the database content.
+Ramah fixes the **theme source** (PHP templates and the theme's CSS), not the database content. No Docker or PHP install is needed: [WordPress Playground](https://wordpress.github.io/wordpress-playground/) runs WordPress and PHP in Node.
 
 ```bash
-# 1. a local WordPress with your theme mounted (needs Docker)
-npx @wordpress/env start            # serves http://localhost:8888
-
-# 2. point Ramah at the theme folder (a git repo) and at the running site
-npm start -- --repo ./wp-content/themes/my-theme \
-  --serve "npx @wordpress/env start" \
-  --url http://localhost:8888/,http://localhost:8888/sample-page/ \
-  --vision --pr --lang id --report reports/laporan.html
+# serve.cmd (Windows) — or the same line in a shell script
+npx -y @wp-playground/cli@latest server --port=9400 --mount-dir "C:\path\to\my-theme" /wordpress/wp-content/themes/my-theme --blueprint="blueprint.json"
 ```
 
-What happens:
+`blueprint.json` activates the theme: `{ "steps": [ { "step": "activateTheme", "themeFolderName": "my-theme" } ] }`. Then:
 
-- Each violating element is mapped to the theme file that renders it (`header.php`, `template-parts/*.php`, `style.css`) by its classes, ids and text.
-- PHP code is never touched: the source validator only allows added accessibility attributes, text, or a hex colour change in an existing CSS rule. `<?php … ?>` blocks must stay byte-identical.
-- Content stored in the database (post bodies, block attributes) is not in the theme, so those elements end as "needs human: could not find the source file".
+```bash
+npm start -- --repo ./my-theme --serve "serve.cmd" --url http://127.0.0.1:9400/ --vision --lang id --report laporan.html --pr
+```
 
-For a hosted WordPress site you cannot run locally, use URL mode instead: `npm start -- https://example.com --crawl 10 --report laporan.html --lang id` gives the owner a verified list of fixes to apply.
+What the live run did (second run, `5 → 0`):
+
+| violation | file | fix |
+|---|---|---|
+| `html-has-lang` | `header.php` | `<html>` → `<html lang="en">` |
+| `image-alt` (+vision) | `header.php` | `alt` added to the logo `<img>` whose `src` is built in PHP; every `<?php … ?>` block byte-identical |
+| `label` | `index.php` | `aria-label` on the newsletter input |
+| `color-contrast` (deterministic, 0 LLM) | `style.css` | `#aaaaaa` → `#747474` — the stylesheet URL `/wp-content/themes/<theme>/style.css` is mapped to the theme's `style.css` by path suffix |
+
+Honest notes:
+
+- In the first run the model declined `html-has-lang`: the WordPress convention is `<?php language_attributes(); ?>`, and adding PHP code is exactly what the source validator refuses, so it stayed "needs human".
+- Elements that come from post content stored in the database are not in the theme; they end as "needs human: could not find the source file".
+- The logo `<img>` src is built in PHP; Ramah maps it by the file name (`logo.png`) that survives in the template.
+
+For a hosted WordPress site you cannot run locally, use URL mode: `npm start -- https://example.com --crawl 10 --report laporan.html --lang id` gives the owner a verified list of fixes.

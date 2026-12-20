@@ -951,6 +951,14 @@ export async function cssColorEdit(
       baseOffset = off;
     } else if (sourceURL.startsWith(baseUrl + '/')) {
       file = decodeURIComponent(sourceURL.slice(baseUrl.length + 1)).split('?')[0];
+      // served under a prefix (WordPress: /wp-content/themes/<theme>/style.css for <theme>/style.css):
+      // use the longest path suffix that exists in the repo
+      if (!fs.existsSync(path.resolve(dir, file))) {
+        const segs = file.split('/');
+        const hit = segs.map((_, i) => segs.slice(i).join('/')).find((suf) => suf && fs.existsSync(path.resolve(dir, suf)));
+        if (!hit) return null;
+        file = hit;
+      }
       const realAbs = fs.realpathSync(path.resolve(dir, file));
       if (!realAbs.startsWith(realDir + path.sep)) return null;
       text = fs.readFileSync(realAbs, 'utf8');

@@ -12,7 +12,8 @@ const git = (cwd: string, args: string[]) => execFileSync('git', args, { cwd, en
 
 test('sourceTokens and rankSources map an element to the file that renders it', () => {
   const tokens = sourceTokens('<img src="/photo.png" class="hero-photo" width="160" height="100">');
-  assert.deepEqual(tokens, ['/photo.png', 'hero-photo']);
+  assert.deepEqual(tokens, ['/photo.png', 'photo.png', 'hero-photo']);
+  assert.ok(sourceTokens('<img src="http://127.0.0.1:9400/wp-content/themes/t/logo.png" width="120">').includes('logo.png'));
   const ranked = rankSources(
     [
       { path: 'components/Footer.tpl', text: '<img src="/photo.png" class="footer-logo">' },

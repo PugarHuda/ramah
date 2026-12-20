@@ -219,7 +219,7 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 - **CSS modules edited in the module file** (live, `runs/framework-cssmodules-live.json`): `1 → 0` with **0 LLM calls** — Ramah reads the dev server's `<style data-vite-dev-id>` to find the source stylesheet, maps the hashed class `_muted_1odbf_1` back to `.muted`, and sets `#999999 → #757575` in `src/App.module.css`. The same path edits plain dev-server CSS files.
 - **`--spa`** (with `--crawl`): clicks buttons, tabs and `[onclick]` controls and records `history.pushState`/`replaceState` targets, so client-side routes that no `<a href>` reaches are crawled too (`test/fixtures/spa.html`: `/menu` and `/contact` found from buttons only).
 - **`--lang id`**: the client report and PDF in Bahasa Indonesia (`<html lang="id">`, still 0 axe violations), for Indonesian small businesses and agencies.
-- **WordPress**: [docs/wordpress.md](docs/wordpress.md) — framework mode against a theme folder with `@wordpress/env`. Marked as a guide: no WordPress run is recorded yet.
+- **WordPress, live** ([docs/wordpress.md](docs/wordpress.md), `runs/framework-wordpress-live*.json`): a test theme served by WordPress Playground (WordPress + PHP in Node, no Docker): `5 → 0` and `5 → 1` in two runs. Fixes landed in `header.php` (lang; alt on a logo whose `src` is built in PHP, every `<?php … ?>` byte-identical), `index.php` (label) and `style.css` (contrast, deterministic, via path-suffix mapping of `/wp-content/themes/<theme>/style.css`). In the 5 → 1 run the model declined `html-has-lang` because the WordPress way is `<?php language_attributes(); ?>`, which the validator would refuse as added code.
 
 ### v1.3 additions (20 Dec 2026)
 
@@ -291,7 +291,7 @@ Every item from the previous roadmap is built (see "Roadmap items, measured" abo
 
 1. Framework mode on large React/Vue apps, several URLs per run, and component-level mapping via source maps.
 2. Publish a human-labelled precision set: open the replay site, mark each fix ✓/✗, "Export review", then `ramah precision decisions.json`. This needs human reviewers; Ramah does not label its own fixes.
-3. A WordPress run recorded end to end (the guide exists; Docker/PHP were not available on the build machine).
+3. WordPress: allow the one PHP call themes use for the language (`language_attributes()`) as a recognised, allowlisted edit.
 4. Exercise the action's `pull_request` comment path (the repo-mode PR itself is tested end to end).
 
 ## Credits

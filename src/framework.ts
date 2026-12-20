@@ -43,6 +43,11 @@ export function sourceTokens(html: string): string[] {
     const m = attr(n);
     const v = (m?.[2] ?? m?.[3] ?? '').trim();
     if (v && v !== '#' && v.length >= 2) tokens.push(v);
+    // templates often build URLs in code (PHP get_stylesheet_directory_uri() . '/logo.png'): the file name survives
+    if ((n === 'src' || n === 'href') && /\/[^/?#]+\.[a-z0-9]{2,5}([?#].*)?$/i.test(v)) {
+      const base = v.split(/[?#]/)[0].split('/').pop()!;
+      if (base.length >= 5 && base !== v) tokens.push(base);
+    }
   }
   const cls = attr('class');
   for (const c of (cls?.[2] ?? cls?.[3] ?? '').split(/\s+/)) if (c.length >= 3) tokens.push(c);

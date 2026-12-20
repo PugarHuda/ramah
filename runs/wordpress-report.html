@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan aksesibilitas · 2026-12-20</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; max-width: 920px; margin: 0 auto; padding: 24px; }
+  h1 { margin-bottom: 4px; } .sub { color: #555; margin-top: 0; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px 16px; min-width: 150px; }
+  .card b { display: block; font-size: 28px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+  th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+  thead th { background: #f3f3f3; }
+  code { background: #f3f3f3; padding: 1px 4px; border-radius: 4px; }
+  .where { color: #555; font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; }
+  li { margin-bottom: 10px; } .n { color: #555; font-weight: normal; }
+  footer { color: #555; font-size: 14px; border-top: 1px solid #ddd; margin-top: 32px; padding-top: 12px; }
+  :focus-visible { outline: 2px solid #0057b8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Laporan aksesibilitas</h1>
+<p class="sub">C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/wp/theme · 2026-12-20 · dibuat oleh Ramah</p>
+<div class="cards">
+  <div class="card"><b>5 → 1</b>pelanggaran WCAG A/AA otomatis</div>
+  <div class="card"><b>80%</b>sudah diperbaiki dan diverifikasi</div>
+  <div class="card"><b>0 → 0</b>titik Tab tanpa nama (dari 0)</div>
+  <div class="card"><b>1</b>perlu dicek orang</div>
+</div>
+<h2>Halaman</h2>
+<table>
+<caption class="sub">Angka = elemen yang melanggar menurut axe-core; kolom terakhir menelusuri halaman dengan tombol Tab.</caption>
+<thead><tr><th scope="col">halaman</th><th scope="col">sebelum</th><th scope="col">sesudah</th><th scope="col">diperbaiki</th><th scope="col">perlu review</th><th scope="col">perlu orang</th><th scope="col">titik Tab tanpa nama</th></tr></thead>
+<tbody><tr><th scope="row">C:/Users/pc/AppData/Local/Temp/claude/s/083378679505/scratchpad/wp/theme</th><td>5</td><td>1</td><td>4</td><td>2</td><td>1</td><td>–</td></tr></tbody>
+</table>
+
+<section><h2>Perlu dicek orang <span class="n">(2)</span></h2><ul><li><code>html-has-lang</code> <span class="where">http://127.0.0.1:9400/ html</span><br>Confirm the site's primary language; WordPress convention is to use &lt;?php language_attributes(); ?&gt; instead of a hardcoded value.</li><li><code>link-name</code> <span class="where">http://127.0.0.1:9400/ a</span><br>all attempts rejected (last: invalid response: no JSON object found)</li></ul></section>
+<section><h2>Sudah diperbaiki, mohon direview <span class="n">(2)</span></h2><ul><li><code>image-alt</code> <span class="where">http://127.0.0.1:9400/ img</span><br>review suggested: The logo image inside the home link has no alt attribute. The screenshot shows a sailboat on blue water with an orange sun, so a concise text alternative describing the logo and the link's purpose (returning home) is added.</li><li><code>color-contrast</code> <span class="where">http://127.0.0.1:9400/ p</span><br>brand color changed: review: set #aaaaaa to #747474 in style.css</li></ul></section>
+<section><h2>Sudah diperbaiki <span class="n">(1)</span></h2><ul><li><code>label</code> <span class="where">http://127.0.0.1:9400/ #newsletter</span><br>The newsletter email input had no accessible name. Adding an aria-label gives it a programmatic label without altering any visible text or layout, satisfying the label rule.</li></ul></section>
+</main>
+<footer>
+<p>Setiap perbaikan diterapkan di browser baru dan hanya dihitung jika pelanggarannya hilang dan tidak muncul masalah baru. Perubahan warna dan teks alternatif gambar ditandai untuk direview. Alat otomatis hanya menemukan sebagian masalah aksesibilitas (Deque memperkirakan sekitar 57%), jadi laporan ini bukan sertifikat kepatuhan.</p>
+</footer>
+</body>
+</html>
