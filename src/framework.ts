@@ -102,6 +102,16 @@ function hintFor(job: { ruleId: string; nodes: ViolationNode[] }, file: string):
   return syntaxHint(file);
 }
 
+async function freePort(): Promise<number> {
+  const net = await import('node:net');
+  return new Promise((resolve) => {
+    const s = net.createServer().listen(0, '127.0.0.1', () => {
+      const p = (s.address() as any).port;
+      s.close(() => resolve(p));
+    });
+  });
+}
+
 async function waitForServer(url: string, ms: number, child?: ChildProcess): Promise<void> {
   const end = Date.now() + ms;
   for (;;) {
@@ -125,6 +135,7 @@ export interface FrameworkOptions {
   maxJobs?: number;
   /** ms to wait after writing a file before re-scanning (hot reload). */
   reloadMs?: number;
+  parallel?: number; // pages processed at once when --serve has a {port} placeholder (default 3)
   vision?: boolean;
   onEvent?: (e: RunEvent) => void;
   gh?: (args: string[]) => string;
@@ -132,6 +143,55 @@ export interface FrameworkOptions {
 
 export async function runFramework(opts: FrameworkOptions): Promise<RunJson> {
   const { input, serve, url, pr = false, maxJobs = 60, reloadMs = 800, onEvent } = opts;
+  const urls0 = opts.urls?.length ? opts.urls : [url];
+  // Parallel pages: --serve with a {port} placeholder gets one dev server per page.
+  if (urls0.length > 1 && serve.includes('{port}')) {
+    const { pool } = await import('./run.ts');
+    const results = await pool(urls0, Math.min(urls0.length, opts.parallel ?? 3), async (u) => {
+      const port = await freePort();
+      const one = await runFramework({ ...opts, serve: serve.replace(/\{port\}/g, String(port)), url: u, urls: [u], pr: false, onEvent });
+      return one;
+    });
+    const jobs = results.flatMap((r) => r.jobs);
+    const events = results.flatMap((r) => r.events);
+    const baseline = results.flatMap((r) => (r.events.find((e) => e.type === 'scan') as any)?.nodes ?? []);
+    const key = (n: ViolationNode) => `${n.page ?? ''}|${n.ruleId}|${n.target}`;
+    // final nodes: baseline minus every node whose job ended fixed/review and was accepted
+    const fixedKeys = new Set(jobs.filter((j) => j.accepted && (j.status === 'fixed' || j.status === 'review')).flatMap((j) => j.job.nodes.map(key)));
+    const final = baseline.filter((n) => !fixedKeys.has(key(n)));
+    const metrics = computeMetrics(baseline, final, jobs, results.reduce((n, r) => n + r.metrics.ms, 0), key);
+    const usage = results.reduce(
+      (acc, r) => {
+        acc.calls += r.usage?.calls ?? 0;
+        acc.cachedCalls += r.usage?.cachedCalls ?? 0;
+        acc.tokensIn += r.usage?.tokensIn ?? 0;
+        acc.tokensOut += r.usage?.tokensOut ?? 0;
+        for (const [k, m] of Object.entries(r.usage?.byModel ?? {})) {
+          const t = (acc.byModel[k] ??= { calls: 0, tokensIn: 0, tokensOut: 0 });
+          t.calls += m.calls;
+          t.tokensIn += m.tokensIn;
+          t.tokensOut += m.tokensOut;
+        }
+        return acc;
+      },
+      { calls: 0, cachedCalls: 0, tokensIn: 0, tokensOut: 0, byModel: {} } as NonNullable<RunJson['usage']>,
+    );
+    const { dir, remote } = await prepareRepo(input);
+    const branch = results[0].repo?.branch ?? `ramah/fixes-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+    const diffs = results.map((r) => r.diff ?? '').filter(Boolean);
+    const merged: RunJson = {
+      ...results[0],
+      jobs,
+      events,
+      metrics,
+      usage,
+      diff: diffs.join('\n'),
+      prUrl: undefined,
+      repo: { dir: path.relative(process.cwd(), dir) || '.', branch, remote },
+    };
+    if (pr && diffs.length) await openPr({ dir, branch, remote, input, run: merged, gh: opts.gh });
+    return merged;
+  }
   const { llm, usage } = metered(opts.llm);
   const t0 = Date.now();
   const startedAt = new Date().toISOString();

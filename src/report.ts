@@ -42,7 +42,7 @@ function totals(runs: RunJson[]) {
 }
 
 /** Markdown summary for a PR comment or the GitHub job summary. */
-export function reportMarkdown(runs: RunJson[]): string {
+export function reportMarkdown(runs: RunJson[], history: HistoryPoint[] = []): string {
   const t = totals(runs);
   const lines = [
     '## Ramah accessibility check',
@@ -68,6 +68,9 @@ export function reportMarkdown(runs: RunJson[]): string {
   for (const r of runs) for (const j of r.jobs) if (j.accepted) models.set(j.accepted.model, (models.get(j.accepted.model) ?? 0) + 1);
   if (models.size) {
     lines.push('', 'Fixes written by (Fireworks Nexus Auto receipts): ' + [...models].map(([m, n]) => `\`${md(m)}\` ×${n}`).join(', '));
+  }
+  if (history.length > 1) {
+    lines.push('', '**Trend** (violations before → after per run): ' + history.slice(-8).map((h) => `${h.date.slice(5)} ${h.before}→${h.after}`).join(' · '));
   }
   lines.push('', '_Every fix was re-scanned before it counted. Automated checks find only part of accessibility issues; this is not a compliance certificate._');
   return lines.join('\n') + '\n';

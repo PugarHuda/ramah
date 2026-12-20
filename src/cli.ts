@@ -45,7 +45,7 @@ async function writeReports(runs: RunJson[], report?: string, summaryMd?: string
   const html = report ? reportHtml(runs, 'Accessibility report', points) : '';
   for (const [file, text] of [
     [report, () => html],
-    [summaryMd, () => reportMarkdown(runs)],
+    [summaryMd, () => reportMarkdown(runs, points)],
   ] as const) {
     if (!file) continue;
     fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });

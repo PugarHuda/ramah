@@ -214,6 +214,10 @@ Same demo page, `--vision --cache` (evidence `runs/massively-vision.json`, `runs
 
 ### v1.3 additions (20 Dec 2026)
 
+- **Parallel framework pages**: when `--serve` contains `{port}` and several URLs are given, each page gets its own dev server on a free port and up to 3 pages run at once (`--parallel` sets the number).
+- **Trend in the PR / job summary**: `--history` also adds a one-line trend (last 8 runs, before → after) to `--summary-md`.
+- **Live Action demo**: the end-to-end runs live in [`PugarHuda/ramah-action-test`](https://github.com/PugarHuda/ramah-action-test): PR #1 (repo-mode fixes), PR #2 (dry-run PR comment), PR #3 (auto-merged). Its `ramah-pr` and `ramah-auto` workflows show the copy-paste setup.
+
 - **Tailwind, live** (`runs/framework-tailwind-live.json`, Vite + React 19 + Tailwind v4): `1 → 0`; the model swapped `text-gray-400` → `text-gray-700` in `src/App.jsx` and the validator accepted it.
 - **Auto-merge, live** (``PugarHuda/ramah-action-test` PR #3): a page with only deterministic fixes (`html-has-lang`, `meta-viewport`) was fixed, the PR opened, and `--auto-merge` merged it (squash); the older Ramah PR #1 was closed as superseded.
 - **PR comment, live** (PR #2 on the test repo): the `pull_request` workflow ran the action in dry-run and the bot posted the scan table as a PR comment.
