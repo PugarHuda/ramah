@@ -504,7 +504,7 @@
     updatePlay();
   }
   slides.forEach(function (s, i) {
-    var v = clipOf(s);
+    var v = clipOf(i); // bug fix: clipOf takes an index, not the element
     if (!v) return;
     // when the clip ends, hand over to the live HTML slide (same content, crisp, links clickable)
     v.addEventListener('ended', function () { s.classList.add('no-clip'); updatePlay(); });

@@ -170,3 +170,47 @@ test('presentation slide deck is axe-clean on every slide and navigates by keybo
     await browser.close();
   }
 });
+
+test('presentation play controls: P pauses with a centred Play, clicking the video toggles, clip end docks the Play button', async () => {
+  const { pathToFileURL } = await import('node:url');
+  const path = await import('node:path');
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await page.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href + '#2');
+    const vid = '.slide.active video.clip';
+    const state = () =>
+      page.evaluate(() => {
+        const v = document.querySelector('.slide.active video.clip') as HTMLVideoElement;
+        const b = document.getElementById('bigplay')!;
+        return { play: document.getElementById('play')!.textContent, big: b.classList.contains('show'), corner: b.classList.contains('corner'), paused: v.paused, noClip: document.querySelector('.slide.active')!.classList.contains('no-clip') };
+      });
+    await page.waitForFunction((sel) => !(document.querySelector(sel) as HTMLVideoElement).paused, vid, { timeout: 8000 });
+    await page.keyboard.press('p');
+    let s = await state();
+    assert.equal(s.play, '▶ Play');
+    assert.equal(s.paused, true, 'P pauses the clip');
+    assert.equal(s.big, true, 'paused clip shows the Play button');
+    assert.equal(s.corner, false, 'Play sits over the video, not in the corner');
+    await page.locator('#bigplay').click();
+    await page.waitForFunction((sel) => !(document.querySelector(sel) as HTMLVideoElement).paused, vid);
+    await page.locator(vid).click({ position: { x: 200, y: 200 } });
+    await page.waitForFunction((sel) => (document.querySelector(sel) as HTMLVideoElement).paused, vid);
+    s = await state();
+    assert.equal(s.big, true, 'clicking the video pauses and shows Play');
+    await page.locator('#bigplay').click();
+    await page.waitForFunction((sel) => !(document.querySelector(sel) as HTMLVideoElement).paused, vid);
+    await page.evaluate((sel) => { const v = document.querySelector(sel) as HTMLVideoElement; v.currentTime = Math.max(0, v.duration - 0.3); }, vid);
+    await page.waitForFunction(() => document.querySelector('.slide.active')!.classList.contains('no-clip'), undefined, { timeout: 10000 });
+    s = await state();
+    assert.equal(s.corner, true, 'ended clip hands over to the HTML slide and docks Play in the corner');
+    assert.equal(s.play, '▶ Play');
+    await page.locator('#bigplay').click();
+    await page.waitForFunction((sel) => !(document.querySelector(sel) as HTMLVideoElement).paused, vid);
+    s = await state();
+    assert.equal(s.noClip, false);
+    assert.equal(s.big, false);
+  } finally {
+    await browser.close();
+  }
+});
