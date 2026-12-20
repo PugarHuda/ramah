@@ -128,3 +128,23 @@ test('Indonesian report: lang="id", translated labels, still axe-clean', async (
     await browser.close();
   }
 });
+
+test('presentation slide deck is axe-clean on every slide and navigates by keyboard', async () => {
+  const { pathToFileURL } = await import('node:url');
+  const path = await import('node:path');
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await page.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href);
+    const total = await page.locator('.slide').count();
+    assert.ok(total >= 13, `expected at least 13 slides, got ${total}`);
+    for (let i = 1; i <= total; i++) {
+      assert.equal(await page.locator('#count').textContent(), `${i} / ${total}`);
+      const nodes = await scanPage(page);
+      assert.deepEqual(nodes.map((n) => `${n.ruleId} ${n.target}`), [], `slide ${i} has axe violations`);
+      if (i < total) await page.keyboard.press('ArrowRight');
+    }
+  } finally {
+    await browser.close();
+  }
+});
