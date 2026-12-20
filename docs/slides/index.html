@@ -154,6 +154,58 @@
   </section>
 
   <!-- 6 -->
+  <section data-clip="clips/framework-live.mp4" data-poster="clips/framework-live.png" class="slide" aria-label="Framework mode live">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/framework-live.png"></video>
+    <div class="kicker">Framework mode · live</div>
+    <h1 class="title">It edits the source that renders the element</h1>
+    <div class="body stack">
+      <div class="card"><div class="lead accent" style="font-weight:800">1 · Real dev server</div><div class="sub" style="color:var(--text);font-size:21px">Ramah started the app's own server and mapped each element to the file that renders it.</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">2 · Vision + templates</div><div class="sub" style="color:var(--text);font-size:21px">The alt text was written while looking at the photo (home.tpl); lang went into layout.tpl. Every template byte kept.</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">3 · Proven + committed</div><div class="sub" style="color:var(--text);font-size:21px">Re-scanned 3 → 0 in 15 s. The real git diff at the bottom: 2 files, 3 insertions.</div></div>
+    </div>
+    <aside class="notes" hidden>This is framework mode running live on a small template app: Ramah started the app's own server, found three violations, and edited the source files that render them. The alt text was written while looking at the picture, and the language attribute went into the layout template. Then it re-scanned and proved the result: three to zero in fifteen seconds. At the bottom is the real commit it made: two files, three insertions.</aside>
+  </section>
+
+  <!-- 7 -->
+  <section data-clip="clips/pr-ci.mp4" data-poster="clips/pr-ci.png" class="slide" aria-label="Pull request and CI">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/pr-ci.png"></video>
+    <div class="kicker">Repo mode + GitHub Action</div>
+    <h1 class="title">A pull request, a bot comment, an auto-merge</h1>
+    <div class="body stack">
+      <div class="card"><div class="lead accent" style="font-weight:800">Repo mode → PR #1</div><div class="sub" style="color:var(--text);font-size:21px">Real diff in index.html, generic.html, elements.html and style.css on the demo site.</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">Action dry-run comment</div><div class="sub" style="color:var(--text);font-size:21px">The bot posts the scan table straight into the pull request (PR #2 on the test repo).</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">Auto-merge</div><div class="sub" style="color:var(--text);font-size:21px">Deterministic fixes only → the action merged the pull request itself (PR #3).</div></div>
+    </div>
+    <aside class="notes" hidden>Repo mode does not stop at a report: it commits and opens a pull request, and here is the real one on the demo site with the diff in the files. In CI, the GitHub Action can run as a dry-run gate and post the scan table straight into the pull request as a comment, that is the bot comment here. And when the fixes are deterministic only, the action can merge the pull request itself: this one was auto-merged.</aside>
+  </section>
+
+  <!-- 8 -->
+  <section data-clip="clips/review-precision.mp4" data-poster="clips/review-precision.png" class="slide" aria-label="Human review">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/review-precision.png"></video>
+    <div class="kicker">Human in the loop</div>
+    <h1 class="title">Review → decisions.json → ramah precision</h1>
+    <div class="body stack">
+      <div class="card"><div class="lead accent" style="font-weight:800">✓ Correct / ✗ Wrong</div><div class="sub" style="color:var(--text);font-size:21px">Real clicks on the replay site: two fixes accepted, one rejected.</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">Export review → decisions.json</div><div class="sub" style="color:var(--text);font-size:21px">The reviewer's decisions, downloadable and importable.</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">ramah precision</div><div class="sub" style="color:var(--text);font-size:21px">66.7% agreement by rule and model. The same file feeds ramah apply: rejected fixes are reverted.</div></div>
+    </div>
+    <aside class="notes" hidden>A fix is a suggestion until a person accepts it. On the replay site I open three fixes and mark two Correct and one Wrong, then Export review downloads a decisions file. Feeding that file to ramah precision reports the agreement rate by rule and by model. The same file feeds ramah apply, which reverts the rejected fixes so the pull request only keeps what a human approved.</aside>
+  </section>
+
+  <!-- 9 -->
+  <section data-clip="clips/cli-tour.mp4" data-poster="clips/cli-tour.png" class="slide" aria-label="CLI tour">
+    <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/cli-tour.png"></video>
+    <div class="kicker">CLI tour · real output</div>
+    <h1 class="title">Dry-run, CI gate, SARIF, badge</h1>
+    <div class="body stack">
+      <div class="card"><div class="lead accent" style="font-weight:800">--dry-run --crawl 3</div><div class="sub" style="color:var(--text);font-size:21px">92 violating nodes on 3 pages, no API key.</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">--fail-rules link-name</div><div class="sub" style="color:var(--text);font-size:21px">Exit code 3: CI blocks.</div></div>
+      <div class="card"><div class="lead accent" style="font-weight:800">--sarif / --badge</div><div class="sub" style="color:var(--text);font-size:21px">SARIF 2.1.0 for GitHub code scanning; a11y | 31 → 1 badge for the README.</div></div>
+    </div>
+    <aside class="notes" hidden>And the command line: dry-run scans a whole crawl without an API key and lists every violation by rule. The fail-rules gate exits with code three when a rule you care about is still there, so CI can block. Remaining violations export as SARIF for GitHub code scanning. And a status badge for the README.</aside>
+  </section>
+
+  <!-- 10 -->
   <section data-clip="clips/vision.mp4" data-poster="clips/vision.png" class="slide" aria-label="Vision and cache">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/vision.png"></video>
     <div class="kicker">Vision + cache</div>
@@ -172,7 +224,7 @@
     <aside class="notes" hidden>With vision turned on, the model receives the real image file. Here it saw a sailboat and wrote the alt text from what it saw. On the six-page test set, 39 fixes were written while looking at the image. When the screenshot is just a blurred placeholder, it still refuses to guess. And with the cache on, a re-run takes about half the time: 270 seconds down to 131, reusing 17 answers, with the same result.</aside>
   </section>
 
-  <!-- 7 -->
+  <!-- 11 -->
   <section data-clip="clips/results.mp4" data-poster="clips/results.png" class="slide" aria-label="Measured results">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/results.png"></video>
     <div class="kicker">Measured, not estimated</div>
@@ -205,7 +257,7 @@
     <aside class="notes" hidden>Measured, not estimated, on six pages: 490 violations down to 281. 210 fixes accepted after re-scan. 108 needed no model at all, 39 used vision, 31 were text-only. All six pages cost 118 LLM calls and about 120 thousand tokens. One new violation appeared on the real site, and we report it as-is.</aside>
   </section>
 
-  <!-- 8 -->
+  <!-- 12 -->
   <section data-clip="clips/beyond.mp4" data-poster="clips/beyond.png" class="slide" aria-label="Beyond axe">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/beyond.png"></video>
     <div class="kicker">Beyond axe</div>
@@ -224,7 +276,7 @@
     <aside class="notes" hidden>Automated tools miss a lot, so Ramah also tabs through the page like a keyboard user. On three demo pages, stops with no accessible name went from 44 to 4, out of 131 stops. Axe violations on the same pages went from 92 to 4. And Ramah audits itself: its own dashboard, report and these slides pass axe with zero violations, tested in CI.</aside>
   </section>
 
-  <!-- 9 -->
+  <!-- 13 -->
   <section data-clip="clips/delivery.mp4" data-poster="clips/delivery.png" class="slide" aria-label="Delivery">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/delivery.png"></video>
     <div class="kicker">From report to pull request</div>
@@ -238,7 +290,7 @@
     <aside class="notes" hidden>Ramah doesn't stop at advice. Repo mode edits the source, commits, and opens a pull request; there's a real example PR on the demo site. Framework mode runs your own dev server and maps each element back to the component that renders it. On a real React app it went from four violations to zero, every fix in the right file, and a WordPress theme went from five to zero. A GitHub Action gives a CI gate, and a weekly bot opens a PR when a site regresses.</aside>
   </section>
 
-  <!-- 10 -->
+  <!-- 14 -->
   <section data-clip="clips/shipped.mp4" data-poster="clips/shipped.png" class="slide" aria-label="Also shipped">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/shipped.png"></video>
     <div class="kicker">Also shipped (v1.5)</div>
@@ -258,7 +310,7 @@
     <aside class="notes" hidden>Version 1.5 handles harder pages. Ramah now fixes violations inside iframes and shadow DOM, reaches pages behind a login, and exports SARIF for GitHub code scanning. On WordPress it uses the theme's own language call, after three rounds of security review: five to zero. And on a large React admin app it made zero false edits: what lives in library code goes to a human, not to a guess.</aside>
   </section>
 
-  <!-- 11 -->
+  <!-- 15 -->
   <section data-clip="clips/nexus.mp4" data-poster="clips/nexus.png" class="slide" aria-label="Nexus usage">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/nexus.png"></video>
     <div class="kicker">How Nexus is used</div>
@@ -278,7 +330,7 @@
     <aside class="notes" hidden>I built all of this with Claude Code routed through Nexus Auto. Over the build week Nexus routed 103 million tokens across open and closed models. One dollar of spend against an estimated thirty on Claude Opus 5.5: 29 dollars saved, 94 percent cache hit rate. And the product itself calls the same Auto router for every fix.</aside>
   </section>
 
-  <!-- 12 -->
+  <!-- 16 -->
   <section data-clip="clips/favorite.mp4" data-poster="clips/favorite.png" class="slide center" aria-label="Favorite feature" style="background:radial-gradient(900px 600px at 50% 40%, #3a2a6e 0%, var(--bg) 65%)">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/favorite.png"></video>
     <div style="font-size:32px;color:var(--amber);font-weight:700">My favorite feature about Fireworks Nexus is…</div>
@@ -290,7 +342,7 @@
     <aside class="notes" hidden>My favorite feature about Fireworks Nexus is that one endpoint, Auto, picked a fast open model for simple fixes, a stronger one when the fix was harder, and looked at screenshots when I turned on vision. And every single row shows the receipt.</aside>
   </section>
 
-  <!-- 13 -->
+  <!-- 17 -->
   <section data-clip="clips/links.mp4" data-poster="clips/links.png" class="slide" aria-label="Try it">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/links.png"></video>
     <div class="kicker">Try it</div>
@@ -308,7 +360,7 @@
 
 </div></div>
 
-<div id="count" aria-live="polite">1 / 13</div>
+<div id="count" aria-live="polite">1 / 17</div>
 <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 <div id="chrome">
   <button id="prev" aria-label="Previous slide">←</button>

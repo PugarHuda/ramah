@@ -2,7 +2,7 @@
 
 1. **Replay the demo run** (no API key needed): https://ramah-replay.vercel.app
    The page replays the saved `run.json` from the Massively demo site: before → after numbers, every job row with the model that served it, and the Before / After previews.
-2. **Watch the slides** (13 slides, one clip per slide, narration to read in the presenter window; slide 5 is a recorded live run with real clicks): https://ramah-replay.vercel.app/slides/ — press **N** for the script and **F** for fullscreen.
+2. **Watch the slides** (17 slides, one clip per slide, narration to read in the presenter window; slides 5–9 are recorded demos with real clicks: live run, framework mode, PR/CI, review→precision, CLI tour): https://ramah-replay.vercel.app/slides/ — press **N** for the script and **F** for fullscreen.
 3. **Look at the example PR** opened by repo mode on the demo site fork: https://github.com/PugarHuda/ramah-demo-site/pull/1
    Real run (`npm start -- --repo PugarHuda/ramah-demo-site --pr --no-open`), 3 pages (`index.html`, `generic.html`, `elements.html`): `92 → 14 violating nodes · fixed 78 (42 to review) · needs human 14 · rejected attempts 20 · run.json: runs\ramah-demo-site-20261219-1417.json`. The PR diff touches 4 files, +47 −47.
 4. **Open the client report** from a real 3-page run: https://ramah-replay.vercel.app/report.html (axe 92 → 4, unnamed keyboard stops 44 → 4 of 131, what still needs a person and why, with a history trend).
