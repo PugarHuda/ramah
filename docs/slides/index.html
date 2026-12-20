@@ -6,69 +6,97 @@
 <title>Ramah — presentation</title>
 <style>
   :root {
-    --bg: #12101a; --panel: #1d1a2b; --line: #2e2a45; --text: #f4f1ff; --muted: #a8a2c4;
-    --accent: #7cc4ff; --amber: #f5b544; --green: #5fd68b; --red: #ff6b6b;
+    --paper: #f2ecdf; --paper2: #e7dfcc; --ink: #16130f; --ink2: #4f483d;
+    --red: #b3261a; --green: #1c6b3c; --blue: #1b4a8a; --amber: #7a5200;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; background: #07060c; color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; overflow: hidden; }
+  html, body { height: 100%; margin: 0; background: #1a1712; color: var(--ink); font-family: var(--sans); overflow: hidden; }
   #viewport { position: fixed; inset: 0; display: grid; place-items: center; }
-  #stage { position: relative; width: 1280px; height: 720px; transform-origin: center center; background: var(--bg); overflow: hidden; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
-  .slide { position: absolute; inset: 0; padding: 56px 84px; display: none; flex-direction: column; background: radial-gradient(1200px 700px at 15% -10%, #2a1f4a 0%, var(--bg) 55%); }
+  #stage { position: relative; width: 1280px; height: 720px; transform-origin: center center; background: var(--paper); overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+  .slide { position: absolute; inset: 0; padding: 40px 72px 64px; display: none; flex-direction: column; background: var(--paper); color: var(--ink); }
   .slide.active { display: flex; }
-  .slide.center { align-items: center; justify-content: center; text-align: center; background: radial-gradient(900px 600px at 70% 30%, #33235e 0%, var(--bg) 60%); }
-  .kicker { color: var(--accent); font-size: 22px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; }
-  h1.title { font-size: 50px; font-weight: 800; margin: 8px 0 0; line-height: 1.08; }
-  .body { margin-top: 34px; flex: 1; min-height: 0; }
-  .row { display: flex; gap: 20px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; }
-  .big { flex: 1; min-width: 0; }
-  .big .v { font-size: 52px; font-weight: 800; line-height: 1.05; }
-  .big .l { font-size: 19px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
-  .accent { color: var(--accent); } .amber { color: var(--amber); } .green { color: var(--green); } .red { color: var(--red); } .muted { color: var(--muted); }
-  .lead { font-size: 26px; line-height: 1.4; }
-  .sub { font-size: 22px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
-  code { color: var(--accent); font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
-  .step { display: flex; align-items: baseline; gap: 20px; padding: 13px 20px; border-left: 7px solid var(--accent); margin-bottom: 10px; }
-  .step + .step { margin-top: 10px; }
-  .step .t { font-size: 26px; font-weight: 800; min-width: 270px; }
-  .step .d { font-size: 22px; }
-  .stack > * + * { margin-top: 12px; }
-  .shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
-  table { width: 100%; border-collapse: collapse; font-size: 19px; }
-  th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px 14px; background: #252040; }
-  td { padding: 9px 14px; border-top: 1px solid var(--line); }
-  td.after { color: var(--green); font-weight: 700; }
-  .huge { font-size: 120px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
-  .tag { display: inline-block; font-size: 15px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; margin-right: 6px; }
-  video { width: 100%; max-height: 490px; background: #000; border-radius: 12px; border: 1px solid var(--line); display: block; }
-  a { color: var(--accent); }
-  .links .card .k { color: var(--muted); font-size: 19px; }
-  .links .card .u { color: var(--accent); font-weight: 700; font-size: 28px; }
+  .slide.dark { background: var(--ink); color: var(--paper); }
+  .slide.red { background: var(--red); color: var(--paper); }
+  .slide.center { align-items: center; justify-content: center; text-align: center; }
+  .mast { display: flex; align-items: baseline; gap: 14px; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid currentColor; padding-bottom: 9px; flex: 0 0 auto; }
+  .mast .no { font-weight: 700; }
+  .mast .brand { margin-left: auto; }
+  h1.title { font-family: var(--serif); font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -.015em; margin: 20px 0 0; flex: 0 0 auto; }
+  h1.title em { font-style: italic; font-weight: 400; }
+  .body { margin-top: 22px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+  .cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); border-top: 2px solid currentColor; border-bottom: 1px solid currentColor; }
+  .cols > * { padding: 16px 22px 18px; border-left: 1px solid currentColor; min-width: 0; }
+  .cols > *:first-child { border-left: 0; padding-left: 0; }
+  .cols > *:last-child { padding-right: 0; }
+  .stat .n { font-family: var(--serif); font-size: 62px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+  .stat .n.sm { font-size: 32px; line-height: 1.15; letter-spacing: -.01em; }
+  .stat .l { font-size: 18px; line-height: 1.35; color: var(--ink2); margin-top: 9px; }
+  .rows { display: flex; flex-direction: column; }
+  .item { display: grid; grid-template-columns: 250px 1fr; gap: 26px; padding: 13px 0; border-top: 1px solid var(--ink); align-items: baseline; }
+  .item:last-child { border-bottom: 1px solid var(--ink); }
+  .item .h { font-family: var(--serif); font-size: 25px; font-weight: 700; line-height: 1.15; }
+  .item .d { font-size: 20px; line-height: 1.4; color: var(--ink2); }
+  .item .h code, .item .d code { font-size: .86em; }
+  .lead { font-family: var(--serif); font-size: 27px; line-height: 1.3; margin-top: 22px; }
+  .sub { font-size: 19px; line-height: 1.45; color: var(--ink2); margin-top: 8px; }
+  .note { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); margin-top: 14px; }
+  code { font-family: var(--mono); font-size: .88em; background: rgba(22,19,15,.09); padding: 1px 5px; }
+  .red-t { color: var(--red); } .green-t { color: var(--green); } .blue-t { color: var(--blue); } .amber-t { color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  th { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: left; padding: 8px 10px 8px 0; border-bottom: 2px solid var(--ink); font-weight: 600; }
+  td { padding: 8px 10px 8px 0; border-bottom: 1px solid rgba(22,19,15,.3); }
+  td.after { color: var(--green); font-weight: 700; font-family: var(--serif); font-size: 21px; }
+  td.muted { color: var(--ink2); font-size: 16px; }
+  .plate { border: 1.5px solid var(--ink); background: #fff; padding: 6px; display: block; }
+  .plate img { display: block; width: 100%; }
+  .split { display: flex; gap: 30px; align-items: flex-start; }
+  .vstack { display: flex; flex-direction: column; }
+  .vstack > .stat { border-top: 1px solid var(--ink); padding: 10px 0 12px; }
+  .vstack > .stat:last-of-type { border-bottom: 1px solid var(--ink); }
+  .vstack .stat .n { font-size: 46px; }
+  .vstack .stat .l { margin-top: 4px; font-size: 17px; }
+  a { color: var(--blue); }
+  .links .lk { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 11px 0; border-top: 1px solid var(--ink); align-items: baseline; }
+  .links .lk:last-child { border-bottom: 1px solid var(--ink); }
+  .links .k { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+  .links .u { font-family: var(--serif); font-size: 25px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+  .links .u:hover { color: var(--red); }
+  /* per-slide clip: the clip for this slide covers it and holds on its last frame */
+  video { width: 100%; max-height: 490px; background: #000; border-radius: 0; border: 1px solid var(--ink); display: block; }
+  .slide > video.clip { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; border: 0; z-index: 2; background: var(--ink); }
+  body.text-mode .slide > video.clip, .slide.no-clip > video.clip { display: none; }
+  /* play button that floats on the slide when its clip is not playing */
+  #bigplay { position: absolute; right: 22px; bottom: 82px; z-index: 6; display: none; align-items: center; gap: 9px; background: var(--ink); color: var(--paper); border: 0; border-left: 6px solid var(--red); font: 700 15px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 14px 20px; cursor: pointer; box-shadow: 4px 4px 0 var(--red); }
+  #bigplay.show { display: inline-flex; }
+  #bigplay:hover { background: var(--red); color: #fff; }
+  #bigplay:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   /* chrome */
   .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  #bar { position: fixed; top: 0; left: 0; height: 4px; background: var(--accent); width: 0; transition: width .2s ease; z-index: 5; }
-  #chrome { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; align-items: center; z-index: 5; }
-  #chrome button { background: #1d1a2bee; color: var(--text); border: 1px solid #3a3558; border-radius: 10px; font: inherit; font-size: 15px; padding: 8px 12px; cursor: pointer; min-width: 40px; }
-  #chrome button:hover { border-color: var(--accent); }
-  #chrome button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  #count { position: fixed; left: 18px; bottom: 16px; color: var(--muted); font-size: 15px; z-index: 5; background: #1d1a2bee; border: 1px solid #3a3558; border-radius: 10px; padding: 8px 12px; }
-  #hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); color: #a8a2c4; font-size: 13px; z-index: 4; white-space: nowrap; }
-  /* per-slide clip: the Remotion scene for this slide covers it and holds on its last frame */
-  .slide > video.clip { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; border: 0; border-radius: 0; z-index: 2; background: var(--bg); }
-  body.text-mode .slide > video.clip, .slide.no-clip > video.clip { display: none; }
+  #bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); width: 0; transition: width .2s ease; z-index: 5; }
+  #chrome { position: fixed; right: 16px; bottom: 14px; display: flex; gap: 6px; align-items: center; z-index: 5; }
+  #chrome button { background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 0; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 10px 12px; cursor: pointer; min-width: 40px; }
+  #chrome button:hover { background: var(--ink); color: var(--paper); }
+  #chrome button:focus-visible { outline: 3px solid #e8604c; outline-offset: 2px; }
+  #chrome #play { color: var(--red); border: 1.5px solid var(--red); font-weight: 700; }
+  #chrome #play:hover { background: var(--red); color: #fff; }
+  #count { position: fixed; left: 18px; bottom: 20px; color: var(--paper); font: 600 13px var(--mono); letter-spacing: .12em; z-index: 5; }
   /* presenter notes window */
-  #notesView { display: none; position: fixed; inset: 0; padding: 28px 36px; overflow: auto; background: var(--bg); }
+  #notesView { display: none; position: fixed; inset: 0; padding: 28px 36px; overflow: auto; background: var(--ink); color: var(--paper); }
   body.notes-mode #notesView { display: block; }
-  body.notes-mode #viewport, body.notes-mode #chrome, body.notes-mode #count, body.notes-mode #hint, body.notes-mode #bar { display: none; }
-  #notesView .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 20px; }
-  #notesView .now { font-size: 34px; font-weight: 800; margin: 14px 0 4px; }
-  #notesView .pace { color: var(--muted); font-size: 18px; margin-top: 4px; }
-  #notesView .say { font-size: 30px; line-height: 1.5; margin-top: 18px; max-width: 1100px; }
-  #notesView .next { color: var(--muted); font-size: 20px; margin-top: 26px; }
-  #notesView .timer { font-variant-numeric: tabular-nums; color: var(--amber); font-weight: 700; }
+  body.notes-mode #viewport, body.notes-mode #chrome, body.notes-mode #count, body.notes-mode #bar { display: none; }
+  #notesView .meta { display: flex; justify-content: space-between; color: #b8ae9a; font-family: var(--mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #b8ae9a; padding-bottom: 10px; }
+  #notesView .now { font-family: var(--serif); font-size: 36px; font-weight: 700; margin: 16px 0 4px; }
+  #notesView .pace { color: #b8ae9a; font-family: var(--mono); font-size: 14px; letter-spacing: .04em; margin-top: 4px; }
+  #notesView .say { font-size: 31px; line-height: 1.5; margin-top: 20px; max-width: 1100px; }
+  #notesView .next { color: #b8ae9a; font-size: 18px; margin-top: 26px; }
+  #notesView .timer { font-variant-numeric: tabular-nums; color: #ffb43a; font-weight: 700; }
   #notesView .navs { margin-top: 24px; display: flex; gap: 10px; }
-  #notesView button { background: var(--panel); color: var(--text); border: 1px solid #3a3558; border-radius: 10px; font: inherit; font-size: 18px; padding: 10px 16px; cursor: pointer; }
-  #notesView button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #notesView button { background: transparent; color: var(--paper); border: 1.5px solid var(--paper); border-radius: 0; font: 600 14px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 11px 15px; cursor: pointer; }
+  #notesView button:hover { background: var(--paper); color: var(--ink); }
+  #notesView button:focus-visible { outline: 3px solid #e8604c; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
 </style>
 </head>
@@ -77,339 +105,331 @@
 <div id="viewport"><div id="stage" role="region" aria-label="Ramah presentation">
 
   <!-- 1 -->
-  <section data-clip="clips/title.mp4" data-poster="clips/title.png" class="slide center active" aria-label="Title">
+  <section data-clip="clips/title.mp4" data-poster="clips/title.png" class="slide dark center active" aria-label="Title">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/title.png"></video>
-    <div class="huge">Ramah</div>
-    <div style="font-size:32px;color:var(--muted);margin-top:6px">“friendly” in Indonesian</div>
-    <div style="font-size:38px;margin-top:30px;color:var(--accent);font-weight:700">Accessibility fixes, verified — not just another report</div>
-    <div style="font-size:22px;color:var(--muted);margin-top:24px">Fireworks Ultra-fast Buildathon · Indie track · Nexus Auto (open + closed models)</div>
-  
-    <aside class="notes" data-id="Hai, saya Pugar. Ini Ramah — ia memperbaiki aksesibilitas website, dan membuktikan setiap perbaikan." hidden>Hi, I'm Pugar. This is Ramah — it fixes website accessibility, and proves every fix.</aside>
+    <div style="font-family:var(--mono);font-size:15px;letter-spacing:.22em;text-transform:uppercase;opacity:.8">Fireworks Ultra-fast Buildathon · Indie track</div>
+    <div style="font-family:var(--serif);font-size:190px;font-weight:700;line-height:.95;letter-spacing:-.03em;margin-top:14px">Ramah</div>
+    <div style="width:120px;border-top:3px solid var(--red);margin:26px auto 0"></div>
+    <div style="font-family:var(--serif);font-style:italic;font-size:40px;line-height:1.25;margin-top:24px;max-width:960px">Accessibility fixes, verified — not just another report.</div>
+    <div style="font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:28px">“friendly” in Indonesian · Nexus Auto, open + closed models</div>
+    <aside class="notes" data-id="Hai, saya Pugar. Ini Ramah — ia memperbaiki aksesibilitas website, dan membuktikan setiap perbaikan." hidden>Hi, I&#x27;m Pugar. This is Ramah — it fixes website accessibility, and proves every fix.</aside>
   </section>
 
   <!-- 2 -->
   <section data-clip="clips/problem.mp4" data-poster="clips/problem.png" class="slide" aria-label="The problem">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/problem.png"></video>
-    <div class="kicker">The problem</div>
-    <h1 class="title">A report does not fix anything</h1>
+    <div class="mast"><span class="no">02</span><span>The problem</span><span class="brand">Ramah</span></div>
+    <h1 class="title">A report does not fix anything.</h1>
     <div class="body">
-      <div class="row">
-        <div class="card big"><div class="v red">95.9%</div><div class="l">of the top 1M home pages fail basic WCAG checks (WebAIM Million 2026)</div></div>
-        <div class="card big"><div class="v amber">5,114</div><div class="l">US digital accessibility lawsuits in 2025 (UsableNet)</div></div>
-        <div class="card big"><div class="v red">$1M</div><div class="l">FTC order against accessiBe for misleading “overlay” claims (2025)</div></div>
+      <div class="cols" style="--n:3">
+        <div class="stat"><div class="n red-t">95.9%</div><div class="l">of the top 1M home pages fail basic WCAG checks (WebAIM Million 2026)</div></div>
+        <div class="stat"><div class="n amber-t">5,114</div><div class="l">US digital accessibility lawsuits in 2025 (UsableNet)</div></div>
+        <div class="stat"><div class="n red-t">$1M</div><div class="l">FTC order against accessiBe for misleading “overlay” claims (2025)</div></div>
       </div>
-      <div class="lead" style="margin-top:30px">Small businesses and agencies get a list of violations — and still need a developer to act on it.</div>
-      <div class="sub">Europe’s Accessibility Act has applied since 28 June 2025.</div>
+      <div class="lead">Small businesses and agencies get a list of violations — and still need a developer to act on it.</div>
+      <div class="note">Europe’s Accessibility Act has applied since 28 June 2025.</div>
     </div>
-  
-    <aside class="notes" data-id="Sejuta homepage teratas: 95,9 persen gagal cek aksesibilitas dasar. Lebih dari lima ribu gugatan hukum di AS pada 2025, dan Accessibility Act Eropa berlaku sejak Juni 2025. Laporan tidak memperbaiki apa-apa." hidden>The top million home pages: 95.9 percent fail basic accessibility checks. Over five thousand US lawsuits in 2025, and Europe's Accessibility Act applies since June 2025. A report doesn't fix anything.</aside>
+    <aside class="notes" data-id="Sejuta homepage teratas: 95,9 persen gagal cek aksesibilitas dasar. Lebih dari lima ribu gugatan hukum di AS pada 2025, dan Accessibility Act Eropa berlaku sejak Juni 2025. Laporan tidak memperbaiki apa-apa." hidden>The top million home pages: 95.9 percent fail basic accessibility checks. Over five thousand US lawsuits in 2025, and Europe&#x27;s Accessibility Act applies since June 2025. A report doesn&#x27;t fix anything.</aside>
   </section>
 
   <!-- 3 -->
   <section data-clip="clips/flow.mp4" data-poster="clips/flow.png" class="slide" aria-label="What I built">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/flow.png"></video>
-    <div class="kicker">What I built</div>
-    <h1 class="title">Fix the source. Prove every fix.</h1>
-    <div class="body stack">
-      <div class="card step" style="border-left-color:var(--accent)"><div class="t accent">1 · Scan</div><div class="d">Playwright + axe-core finds WCAG A/AA violations</div></div>
-      <div class="card step" style="border-left-color:var(--amber)"><div class="t amber">2 · Fix in parallel</div><div class="d">Fireworks Nexus agents (routers/auto) write patches; contrast is computed, not generated</div></div>
-      <div class="card step" style="border-left-color:var(--green)"><div class="t green">3 · Verify every fix</div><div class="d">Fresh browser: apply → re-scan. Counts only if the rule is gone and nothing new appeared</div></div>
-      <div class="card step" style="border-left-color:var(--red)"><div class="t red">4 · Guard</div><div class="d">Rejects cheats: hiding content, aria-hidden, empty alt, scripts, new code</div></div>
-      <div class="card step" style="border-left-color:var(--accent)"><div class="t accent">5 · Deliver</div><div class="d">Live dashboard, run.json receipts, HTML client report, repo edits + PR</div></div>
+    <div class="mast"><span class="no">03</span><span>What I built</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Fix the source. <em>Prove every fix.</em></h1>
+    <div class="body">
+      <div class="rows">
+        <div class="item"><div class="h">1 · Scan</div><div class="d">Playwright + axe-core finds WCAG A/AA violations</div></div>
+        <div class="item"><div class="h">2 · Fix in parallel</div><div class="d">Fireworks Nexus agents (<code>routers/auto</code>) write patches; contrast is computed, not generated</div></div>
+        <div class="item"><div class="h">3 · Verify every fix</div><div class="d">Fresh browser: apply → re-scan. Counts only if the rule is gone and nothing new appeared</div></div>
+        <div class="item"><div class="h">4 · Guard</div><div class="d">Rejects cheats: hiding content, <code>aria-hidden</code>, empty alt, scripts, new code</div></div>
+        <div class="item"><div class="h">5 · Deliver</div><div class="d">Live dashboard, <code>run.json</code> receipts, HTML client report, repo edits + PR</div></div>
+      </div>
     </div>
-  
     <aside class="notes" data-id="Ramah memindai dengan axe-core, dan agen Nexus menulis perbaikan secara paralel. Lalu setiap perbaikan dibuktikan: diterapkan di browser baru dan dipindai ulang. Hanya dihitung kalau pelanggarannya hilang dan tidak ada yang baru muncul. Guard menolak cara curang seperti menyembunyikan konten, dan kontras dihitung, bukan dikarang." hidden>Ramah scans with axe-core, and Nexus agents write fixes in parallel. Then every fix is proven: applied in a fresh browser and re-scanned. It only counts if the violation is gone and nothing new appeared. A guard rejects cheats like hiding content, and contrast is computed, not generated.</aside>
   </section>
 
   <!-- 4 -->
   <section data-clip="clips/different.mp4" data-poster="clips/different.png" class="slide" aria-label="Why it's different">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/different.png"></video>
-    <div class="kicker">Why it’s different</div>
-    <h1 class="title">Not a list. Not an overlay. A loop that proves it.</h1>
-    <div class="body" style="margin-top:24px">
-      <div class="row">
-        <div class="card big" style="border-left:7px solid var(--muted)">
-          <div style="font-size:25px;font-weight:800;color:var(--muted)">Scanners &amp; linters</div>
-          <div style="font-size:15px;color:var(--muted);margin-top:6px;line-height:1.3">Lighthouse · axe DevTools · WAVE · axe Linter · AccessLint</div>
-          <div style="font-size:20px;margin-top:14px;line-height:1.35">Report violations, or suggest fixes in a diff. Nothing is applied or re-checked.</div>
-        </div>
-        <div class="card big" style="border-left:7px solid var(--red)">
-          <div style="font-size:25px;font-weight:800;color:var(--red)">Overlays</div>
-          <div style="font-size:15px;color:var(--muted);margin-top:6px;line-height:1.3">accessiBe · UserWay</div>
-          <div style="font-size:20px;margin-top:14px;line-height:1.35">A script on the visitor’s page. FTC fined accessiBe $1M in 2025 over overlay claims.</div>
-        </div>
-        <div class="card big" style="border-left:7px solid var(--amber)">
-          <div style="font-size:25px;font-weight:800;color:var(--amber)">Static auto-fixers</div>
-          <div style="font-size:15px;color:var(--muted);margin-top:6px;line-height:1.3">a11yfix · altcheck · aria-autofixer</div>
-          <div style="font-size:20px;margin-top:14px;line-height:1.35">Edit source text or guess Tailwind classes. Re-scan the HTML, never the rendered page.</div>
-        </div>
-        <div class="card big" style="border-left:7px solid var(--green)">
-          <div style="font-size:25px;font-weight:800;color:var(--green)">Ramah</div>
-          <div style="font-size:15px;color:var(--muted);margin-top:6px;line-height:1.3">this project</div>
-          <div style="font-size:20px;margin-top:14px;line-height:1.35">Edits the source, then re-scans in a fresh browser. Accepted only if the rule is gone and nothing new appeared.</div>
-        </div>
+    <div class="mast"><span class="no">04</span><span>Why it’s different</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Not a list. Not an overlay. <em>A loop that proves it.</em></h1>
+    <div class="body">
+      <div class="cols" style="--n:4">
+        <div><div class="h" style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink2)">Scanners &amp; linters</div>
+          <div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);margin-top:6px;line-height:1.45">Lighthouse · axe DevTools · WAVE · axe Linter · AccessLint</div>
+          <div style="font-size:18px;line-height:1.4;margin-top:12px">Report violations, or suggest fixes in a diff. Nothing is applied or re-checked.</div></div>
+        <div><div class="h" style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--red)">Overlays</div>
+          <div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);margin-top:6px;line-height:1.45">accessiBe · UserWay</div>
+          <div style="font-size:18px;line-height:1.4;margin-top:12px">A script on the visitor’s page. FTC fined accessiBe $1M in 2025 over overlay claims.</div></div>
+        <div><div class="h" style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--amber)">Static auto-fixers</div>
+          <div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);margin-top:6px;line-height:1.45">a11yfix · altcheck · aria-autofixer</div>
+          <div style="font-size:18px;line-height:1.4;margin-top:12px">Edit source text or guess Tailwind classes. Re-scan the HTML, never the rendered page.</div></div>
+        <div><div class="h" style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--green)">Ramah</div>
+          <div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);margin-top:6px;line-height:1.45">this project</div>
+          <div style="font-size:18px;line-height:1.4;margin-top:12px">Edits the source, then re-scans in a fresh browser. Accepted only if the rule is gone and nothing new appeared.</div></div>
       </div>
-      <div class="lead" style="margin-top:22px">Ramah closes the loop: <b>fix → fresh browser → re-scan → accept or reject.</b></div>
-      <div class="sub">URL · pull request · framework · WordPress · iframe &amp; shadow DOM.</div>
+      <div class="lead">Ramah closes the loop: <b>fix → fresh browser → re-scan → accept or reject.</b></div>
+      <div class="note">URL · pull request · framework · WordPress · iframe &amp; shadow DOM.</div>
     </div>
-
-    <aside class="notes" data-id="Yang lain menemukan masalah. Scanner dan linter memberi daftar; overlay menaruh script di halaman pengunjung; static fixer mengedit teks tanpa merender halamannya. Ramah memperbaiki sumbernya, lalu membuktikannya di browser baru — URL, pull request, framework, WordPress, bahkan iframe dan shadow DOM." hidden>Others find problems. Scanners and linters hand you a list; overlays put a script on the visitor's page; static fixers edit text without rendering it. Ramah fixes the source, then proves it in a fresh browser — URL, pull request, framework, WordPress, even iframes and shadow DOM.</aside>
+    <aside class="notes" data-id="Yang lain menemukan masalah. Scanner dan linter memberi daftar; overlay menaruh script di halaman pengunjung; static fixer mengedit teks tanpa merender halamannya. Ramah memperbaiki sumbernya, lalu membuktikannya di browser baru — URL, pull request, framework, WordPress, bahkan iframe dan shadow DOM." hidden>Others find problems. Scanners and linters hand you a list; overlays put a script on the visitor&#x27;s page; static fixers edit text without rendering it. Ramah fixes the source, then proves it in a fresh browser — URL, pull request, framework, WordPress, even iframes and shadow DOM.</aside>
   </section>
 
   <!-- 5 -->
   <section data-clip="clips/demo.mp4" data-poster="clips/demo.png" class="slide" aria-label="Demo">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/demo.png"></video>
-    <div class="kicker">Live run on a real template</div>
-    <h1 class="title">Massively demo site: 31 → 1 violating nodes</h1>
+    <div class="mast"><span class="no">05</span><span>Live run on a real template</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Massively demo site: 31 → 1 violating nodes.</h1>
     <div class="body">
-      <div class="row" style="align-items:flex-start">
-        <div style="flex:0 0 60%"><img class="shot" src="screenshot.png" alt="Ramah dashboard showing the Massively run: 31 before, 1 after, 30 fixed"></div>
-        <div style="flex:1" class="stack">
-          <div class="card big"><div class="v green">30</div><div class="l">fixed and re-scanned</div></div>
-          <div class="card big"><div class="v amber">14</div><div class="l">marked for human review (brand colours)</div></div>
-          <div class="card big"><div class="v red">1</div><div class="l">needs a person: model refused to guess</div></div>
-          <div class="sub" style="font-size:18px;margin-top:6px">Every row shows the model Nexus Auto picked for that fix — the receipt.</div>
+      <div class="split">
+        <div style="flex:0 0 60%"><div class="plate"><img src="screenshot.png" alt="Ramah dashboard showing the Massively run: 31 before, 1 after, 30 fixed"></div></div>
+        <div class="vstack" style="flex:1">
+          <div class="stat"><div class="n green-t">30</div><div class="l">fixed and re-scanned</div></div>
+          <div class="stat"><div class="n amber-t">14</div><div class="l">marked for human review (brand colours)</div></div>
+          <div class="stat"><div class="n red-t">1</div><div class="l">needs a person: model refused to guess</div></div>
+          <div class="note" style="text-transform:none;letter-spacing:.02em;font-size:13px">Every row shows the model Nexus Auto picked for that fix — the receipt.</div>
         </div>
       </div>
     </div>
-  
     <aside class="notes" data-id="Di template asli ini, Massively: 31 pelanggaran turun jadi 1. Tiga puluh diperbaiki dan dipindai ulang, empat belas perubahan warna brand ditandai untuk ditinjau manusia, satu butuh manusia. Dan setiap baris menunjukkan model mana yang dipilih Nexus Auto — kuitansinya." hidden>On this real template, Massively: 31 violations down to 1. Thirty fixed and re-scanned, fourteen brand-colour changes marked for human review, one needs a person. And every row shows which model Nexus Auto picked — the receipt.</aside>
   </section>
 
-  <!-- 5 -->
+  <!-- 6 -->
   <section data-clip="clips/live-demo.mp4" data-poster="clips/live-demo.png" class="slide" aria-label="Live demo">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/live-demo.png"></video>
-    <div class="kicker">Live demo · real run, real clicks</div>
-    <h1 class="title">End to end: scan → fix → verify → review → report</h1>
-    <div class="body stack">
-      <div class="card"><div class="lead accent" style="font-weight:800">1 · Live dashboard — Ramah running for real</div><div class="sub" style="color:var(--text);font-size:21px">Nexus Auto routes each fix (deepseek, glm and kimi in the receipt); every fix is re-scanned in a fresh browser: 31 → 1 in 42 seconds.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">2 · Replay site — review a fix</div><div class="sub" style="color:var(--text);font-size:21px">Open a row, read the diff, mark it Correct or Wrong; switch page to generic.html (24 → 0).</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">3 · Client report</div><div class="sub" style="color:var(--text);font-size:21px">What the agency hands its client — with the history trend.</div></div>
+    <div class="mast"><span class="no">06</span><span>Live demo · real run, real clicks</span><span class="brand">Ramah</span></div>
+    <h1 class="title">End to end: scan → fix → verify → review → report.</h1>
+    <div class="body">
+      <div class="rows">
+        <div class="item"><div class="h">1 · Live dashboard</div><div class="d">Ramah running for real: Nexus Auto routes each fix (deepseek, glm and kimi in the receipt); every fix is re-scanned in a fresh browser — 31 → 1 in 42 seconds.</div></div>
+        <div class="item"><div class="h">2 · Replay site</div><div class="d">Review a fix: open a row, read the diff, mark it Correct or Wrong; switch page to <code>generic.html</code> (24 → 0).</div></div>
+        <div class="item"><div class="h">3 · Client report</div><div class="d">What the agency hands its client — with the history trend.</div></div>
+      </div>
     </div>
     <aside class="notes" data-id="Ini dia berjalan langsung: router Auto mengirim tiap perbaikan ke model terbaik — deepseek, glm, kimi — 31 ke 1 dalam 42 detik. Lalu situs replay: saya buka satu perbaikan, baca diff-nya, tandai Correct, ganti halaman — 24 ke 0. Dan laporan klien." hidden>Here it is running live: the Auto router sends each fix to the best model — deepseek, glm, kimi — 31 to 1 in 42 seconds. Then the replay site: I open a fix, read the diff, mark it Correct, switch page — 24 to 0. And the client report.</aside>
   </section>
 
-  <!-- 6 -->
+  <!-- 7 -->
   <section data-clip="clips/framework-live.mp4" data-poster="clips/framework-live.png" class="slide" aria-label="Framework mode live">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/framework-live.png"></video>
-    <div class="kicker">Framework mode · live</div>
-    <h1 class="title">It edits the source that renders the element</h1>
-    <div class="body stack">
-      <div class="card"><div class="lead accent" style="font-weight:800">1 · Real dev server</div><div class="sub" style="color:var(--text);font-size:21px">Ramah started the app's own server and mapped each element to the file that renders it.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">2 · Vision + templates</div><div class="sub" style="color:var(--text);font-size:21px">The alt text was written while looking at the photo (home.tpl); lang went into layout.tpl. Every template byte kept.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">3 · Proven + committed</div><div class="sub" style="color:var(--text);font-size:21px">Re-scanned 3 → 0 in 15 s. The real git diff at the bottom: 2 files, 3 insertions.</div></div>
+    <div class="mast"><span class="no">07</span><span>Framework mode · live</span><span class="brand">Ramah</span></div>
+    <h1 class="title">It edits the source that renders the element.</h1>
+    <div class="body">
+      <div class="rows">
+        <div class="item"><div class="h">1 · Real dev server</div><div class="d">Ramah started the app’s own server and mapped each element to the file that renders it.</div></div>
+        <div class="item"><div class="h">2 · Vision + templates</div><div class="d">The alt text was written while looking at the photo (<code>home.tpl</code>); <code>lang</code> went into <code>layout.tpl</code>. Every template byte kept.</div></div>
+        <div class="item"><div class="h">3 · Proven + committed</div><div class="d">Re-scanned 3 → 0 in 15 s. The real git diff at the bottom: 2 files, 3 insertions.</div></div>
+      </div>
     </div>
     <aside class="notes" data-id="Mode framework menjalankan dev server kamu sendiri dan mengedit file sumber yang merender tiap elemen: alt text ditulis sambil melihat fotonya, atribut bahasa di layout. Tiga ke nol dalam lima belas detik, dengan commit aslinya di bawah." hidden>Framework mode runs your own dev server and edits the source file that renders each element: the alt text written while looking at the photo, the language attribute in the layout. Three to zero in fifteen seconds, with the real commit below.</aside>
   </section>
 
-  <!-- 7 -->
+  <!-- 8 -->
   <section data-clip="clips/pr-ci.mp4" data-poster="clips/pr-ci.png" class="slide" aria-label="Pull request and CI">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/pr-ci.png"></video>
-    <div class="kicker">Repo mode + GitHub Action</div>
-    <h1 class="title">A pull request, a bot comment, an auto-merge</h1>
-    <div class="body stack">
-      <div class="card"><div class="lead accent" style="font-weight:800">Repo mode → PR #1</div><div class="sub" style="color:var(--text);font-size:21px">Real diff in index.html, generic.html, elements.html and style.css on the demo site.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">Action dry-run comment</div><div class="sub" style="color:var(--text);font-size:21px">The bot posts the scan table straight into the pull request (PR #2 on the test repo).</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">Auto-merge</div><div class="sub" style="color:var(--text);font-size:21px">Deterministic fixes only → the action merged the pull request itself (PR #3).</div></div>
+    <div class="mast"><span class="no">08</span><span>Repo mode + GitHub Action</span><span class="brand">Ramah</span></div>
+    <h1 class="title">A pull request, a bot comment, an auto-merge.</h1>
+    <div class="body">
+      <div class="rows">
+        <div class="item"><div class="h">Repo mode → PR #1</div><div class="d">Real diff in <code>index.html</code>, <code>generic.html</code>, <code>elements.html</code> and <code>style.css</code> on the demo site.</div></div>
+        <div class="item"><div class="h">Action dry-run comment</div><div class="d">The bot posts the scan table straight into the pull request (PR #2 on the test repo).</div></div>
+        <div class="item"><div class="h">Auto-merge</div><div class="d">Deterministic fixes only → the action merged the pull request itself (PR #3).</div></div>
+      </div>
     </div>
     <aside class="notes" data-id="Mode repo membuka pull request sungguhan. GitHub Action memposting tabel scan sebagai komentar PR, dan kalau perbaikannya deterministik, ia bisa merge pull request itu sendiri." hidden>Repo mode opens a real pull request. The GitHub Action posts the scan table as a PR comment, and when the fixes are deterministic it can merge the pull request itself.</aside>
   </section>
 
-  <!-- 8 -->
+  <!-- 9 -->
   <section data-clip="clips/review-precision.mp4" data-poster="clips/review-precision.png" class="slide" aria-label="Human review">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/review-precision.png"></video>
-    <div class="kicker">Human in the loop</div>
-    <h1 class="title">Review → decisions.json → ramah precision</h1>
-    <div class="body stack">
-      <div class="card"><div class="lead accent" style="font-weight:800">✓ Correct / ✗ Wrong</div><div class="sub" style="color:var(--text);font-size:21px">Real clicks on the replay site: two fixes accepted, one rejected.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">Export review → decisions.json</div><div class="sub" style="color:var(--text);font-size:21px">The reviewer's decisions, downloadable and importable.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">ramah precision</div><div class="sub" style="color:var(--text);font-size:21px">66.7% agreement by rule and model. The same file feeds ramah apply: rejected fixes are reverted.</div></div>
+    <div class="mast"><span class="no">09</span><span>Human in the loop</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Review → decisions.json → ramah precision.</h1>
+    <div class="body">
+      <div class="rows">
+        <div class="item"><div class="h">Correct / Wrong</div><div class="d">Real clicks on the replay site: two fixes accepted, one rejected.</div></div>
+        <div class="item"><div class="h">Export review</div><div class="d"><code>decisions.json</code> — the reviewer’s decisions, downloadable and importable.</div></div>
+        <div class="item"><div class="h">ramah precision</div><div class="d">66.7% agreement by rule and model. The same file feeds <code>ramah apply</code>: rejected fixes are reverted.</div></div>
+      </div>
     </div>
     <aside class="notes" data-id="Sebuah perbaikan tetap saran sampai manusia menerimanya. Dua Correct, satu Wrong, ekspor file keputusan: ramah precision melaporkan tingkat kesepakatan, dan ramah apply hanya menyimpan yang disetujui reviewer." hidden>A fix is a suggestion until a human accepts it. Two Correct, one Wrong, export the decisions file: ramah precision reports the agreement rate, and ramah apply keeps only what the reviewer approved.</aside>
   </section>
 
-  <!-- 9 -->
+  <!-- 10 -->
   <section data-clip="clips/cli-tour.mp4" data-poster="clips/cli-tour.png" class="slide" aria-label="CLI tour">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/cli-tour.png"></video>
-    <div class="kicker">CLI tour · real output</div>
-    <h1 class="title">Dry-run, CI gate, SARIF, badge</h1>
-    <div class="body stack">
-      <div class="card"><div class="lead accent" style="font-weight:800">--dry-run --crawl 3</div><div class="sub" style="color:var(--text);font-size:21px">92 violating nodes on 3 pages, no API key.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">--fail-rules link-name</div><div class="sub" style="color:var(--text);font-size:21px">Exit code 3: CI blocks.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">--sarif / --badge</div><div class="sub" style="color:var(--text);font-size:21px">SARIF 2.1.0 for GitHub code scanning; a11y | 31 → 1 badge for the README.</div></div>
+    <div class="mast"><span class="no">10</span><span>CLI tour · real output</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Dry-run, CI gate, SARIF, badge.</h1>
+    <div class="body">
+      <div class="rows">
+        <div class="item"><div class="h"><code>--dry-run --crawl 3</code></div><div class="d">92 violating nodes on 3 pages, no API key.</div></div>
+        <div class="item"><div class="h"><code>--fail-rules link-name</code></div><div class="d">Exit code 3: CI blocks.</div></div>
+        <div class="item"><div class="h"><code>--sarif</code> / <code>--badge</code></div><div class="d">SARIF 2.1.0 for GitHub code scanning; a11y | 31 → 1 badge for the README.</div></div>
+      </div>
     </div>
     <aside class="notes" data-id="Command line-nya: dry-run memindai crawl tanpa API key, gerbang fail-rules keluar dengan kode tiga supaya CI bisa memblokir, SARIF untuk GitHub code scanning, dan badge README." hidden>The command line: dry-run scans a crawl with no API key, the fail-rules gate exits three so CI can block, SARIF for GitHub code scanning, and a README badge.</aside>
   </section>
 
-  <!-- 10 -->
+  <!-- 11 -->
   <section data-clip="clips/vision.mp4" data-poster="clips/vision.png" class="slide" aria-label="Vision and cache">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/vision.png"></video>
-    <div class="kicker">Vision + cache</div>
-    <h1 class="title">The agent looks at the picture</h1>
+    <div class="mast"><span class="no">11</span><span>Vision + cache</span><span class="brand">Ramah</span></div>
+    <h1 class="title">The agent looks at the picture.</h1>
     <div class="body">
-      <div class="row" style="align-items:center">
-        <img class="shot" style="width:420px;flex:0 0 auto" src="photo.png" alt="Photo of a sailboat on blue water with an orange sun">
-        <div class="stack" style="flex:1">
-          <div class="card"><div class="lead">With <code>--vision</code>, the model receives the real image file.</div><div class="sub">On the 6-page set: <b style="color:var(--text)">39 fixes</b> written while looking at the image.</div></div>
-          <div class="card"><div class="lead">When the screenshot shows only a blurred placeholder, it says “needs human” instead of guessing.</div></div>
-          <div class="card"><div class="lead"><code>--cache</code> re-run: <b class="green">269.7 s → 131.5 s</b>, 17 answers from cache, same result.</div></div>
+      <div class="split" style="align-items:center">
+        <div style="flex:0 0 360px"><div class="plate"><img src="photo.png" alt="Photo of a sailboat on blue water with an orange sun"></div></div>
+        <div class="rows" style="flex:1">
+          <div class="item" style="grid-template-columns:200px 1fr"><div class="h"><code>--vision</code></div><div class="d">The model receives the real image file. On the 6-page set: <b>39 fixes</b> written while looking at the image.</div></div>
+          <div class="item" style="grid-template-columns:200px 1fr"><div class="h">Placeholder</div><div class="d">When the screenshot shows only a blurred placeholder, it says “needs human” instead of guessing.</div></div>
+          <div class="item" style="grid-template-columns:200px 1fr"><div class="h"><code>--cache</code></div><div class="d">Re-run: <b class="green-t">269.7 s → 131.5 s</b>, 17 answers from cache, same result.</div></div>
         </div>
       </div>
     </div>
-  
     <aside class="notes" data-id="Dengan vision, model menerima gambar aslinya — ia melihat perahu layar. Tiga puluh sembilan perbaikan ditulis dari gambarnya. Dan cache memangkas separuh waktu run ulang: 270 detik jadi 131, hasil sama." hidden>With vision, the model gets the real image — it saw a sailboat. Thirty-nine fixes were written from the picture. And the cache halves a re-run: 270 seconds down to 131, same result.</aside>
   </section>
 
-  <!-- 11 -->
+  <!-- 12 -->
   <section data-clip="clips/results.mp4" data-poster="clips/results.png" class="slide" aria-label="Measured results">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/results.png"></video>
-    <div class="kicker">Measured, not estimated</div>
-    <h1 class="title">6 pages: 490 → 281 violating nodes</h1>
+    <div class="mast"><span class="no">12</span><span>Measured, not estimated</span><span class="brand">Ramah</span></div>
+    <h1 class="title">6 pages: 490 → 281 violating nodes.</h1>
     <div class="body">
-      <div class="row">
+      <div class="split">
         <div style="flex:0 0 56%">
-          <div class="card" style="padding:0;overflow:hidden">
-            <table>
-              <thead><tr><th>page</th><th>before</th><th>after</th><th>notes</th></tr></thead>
-              <tbody>
-                <tr><td><b>massively</b></td><td>31</td><td class="after">1</td><td class="muted">14 review · 1 human</td></tr>
-                <tr><td><b>editorial</b></td><td>34</td><td class="after">0</td><td class="muted">18 review</td></tr>
-                <tr><td><b>story</b></td><td>32</td><td class="after">1</td><td class="muted">2 review · 1 human</td></tr>
-                <tr><td><b>resume</b></td><td>16</td><td class="after">0</td><td class="muted">12 review</td></tr>
-                <tr><td><b>w3c-bad-survey</b></td><td>44</td><td class="after">15</td><td class="muted">11 review · 15 human</td></tr>
-                <tr><td><b>real-site-1</b></td><td>333</td><td class="after">264</td><td class="muted">60-job cap</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <table>
+            <thead><tr><th>page</th><th>before</th><th>after</th><th>notes</th></tr></thead>
+            <tbody>
+              <tr><td><b>massively</b></td><td>31</td><td class="after">1</td><td class="muted">14 review · 1 human</td></tr>
+              <tr><td><b>editorial</b></td><td>34</td><td class="after">0</td><td class="muted">18 review</td></tr>
+              <tr><td><b>story</b></td><td>32</td><td class="after">1</td><td class="muted">2 review · 1 human</td></tr>
+              <tr><td><b>resume</b></td><td>16</td><td class="after">0</td><td class="muted">12 review</td></tr>
+              <tr><td><b>w3c-bad-survey</b></td><td>44</td><td class="after">15</td><td class="muted">11 review · 15 human</td></tr>
+              <tr><td><b>real-site-1</b></td><td>333</td><td class="after">264</td><td class="muted">60-job cap</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div style="flex:1" class="stack">
-          <div class="card big"><div class="v green">210</div><div class="l">fixes accepted after re-scan</div></div>
-          <div class="card big"><div class="v accent">118</div><div class="l">LLM calls · ~120k tokens for all 6 pages</div></div>
-          <div class="sub" style="font-size:17px">1 new violation on real-site-1 is reported as-is.</div>
+        <div class="vstack" style="flex:1">
+          <div class="stat"><div class="n green-t">210</div><div class="l">fixes accepted after re-scan</div></div>
+          <div class="stat"><div class="n blue-t">118</div><div class="l">LLM calls · ~120k tokens for all 6 pages</div></div>
+          <div class="note" style="text-transform:none;letter-spacing:.02em;font-size:13px">1 new violation on real-site-1 is reported as-is.</div>
         </div>
       </div>
     </div>
-  
     <aside class="notes" data-id="Enam halaman: 490 pelanggaran turun jadi 281. 210 perbaikan diterima setelah scan ulang, total 118 panggilan LLM, dan satu pelanggaran baru dilaporkan apa adanya." hidden>Six pages: 490 violations down to 281. 210 fixes accepted after re-scan, 118 LLM calls in total, and one new violation reported as-is.</aside>
   </section>
 
-  <!-- 12 -->
+  <!-- 13 -->
   <section data-clip="clips/beyond.mp4" data-poster="clips/beyond.png" class="slide" aria-label="Beyond axe">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/beyond.png"></video>
-    <div class="kicker">Beyond axe</div>
-    <h1 class="title">What a keyboard user actually lands on</h1>
+    <div class="mast"><span class="no">13</span><span>Beyond axe</span><span class="brand">Ramah</span></div>
+    <h1 class="title">What a keyboard user actually lands on.</h1>
     <div class="body">
-      <div class="row">
-        <div class="card big"><div class="v green">44 → 4</div><div class="l">keyboard stops with no accessible name (of 131), 3 demo pages</div></div>
-        <div class="card big"><div class="v green">92 → 4</div><div class="l">axe violations on the same 3 pages</div></div>
+      <div class="cols" style="--n:2">
+        <div class="stat"><div class="n green-t">44 → 4</div><div class="l">keyboard stops with no accessible name (of 131), 3 demo pages</div></div>
+        <div class="stat"><div class="n green-t">92 → 4</div><div class="l">axe violations on the same 3 pages</div></div>
       </div>
-      <div class="row" style="margin-top:20px">
-        <div class="card" style="flex:1"><div class="lead" style="font-weight:700">Client report</div><div class="sub" style="font-size:20px">One accessible HTML page per site — and Ramah’s own dashboard and report pass axe (0 violations), keyboard-tested in CI.</div></div>
-        <div class="card" style="flex:1"><div class="lead" style="font-weight:700">Human in the loop</div><div class="sub" style="font-size:20px">Reviewers mark each fix Correct / Wrong; <code>ramah apply</code> keeps only approved fixes, <code>ramah precision</code> reports agreement.</div></div>
+      <div class="cols" style="--n:2;border-top:0;margin-top:18px">
+        <div><div class="h" style="font-family:var(--serif);font-size:23px;font-weight:700">Client report</div><div class="sub" style="font-size:18px">One accessible HTML page per site — and Ramah’s own dashboard and report pass axe (0 violations), keyboard-tested in CI.</div></div>
+        <div><div class="h" style="font-family:var(--serif);font-size:23px;font-weight:700">Human in the loop</div><div class="sub" style="font-size:18px">Reviewers mark each fix Correct / Wrong; <code>ramah apply</code> keeps only approved fixes, <code>ramah precision</code> reports agreement.</div></div>
       </div>
     </div>
-  
     <aside class="notes" data-id="Pengguna keyboard: tab stop tanpa nama turun dari 44 jadi 4 dari 131. Dan Ramah mengaudit dirinya sendiri — dashboard, laporan, dan slide ini lulus axe tanpa pelanggaran." hidden>Keyboard users: unnamed tab stops went from 44 to 4 of 131. And Ramah audits itself — dashboard, report and these slides pass axe with zero violations.</aside>
   </section>
 
-  <!-- 13 -->
+  <!-- 14 -->
   <section data-clip="clips/delivery.mp4" data-poster="clips/delivery.png" class="slide" aria-label="Delivery">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/delivery.png"></video>
-    <div class="kicker">From report to pull request</div>
-    <h1 class="title">It ships code, not advice</h1>
-    <div class="body stack">
-      <div class="card"><div class="lead accent" style="font-weight:800">Repo mode → real PR</div><div class="sub" style="color:var(--text);font-size:22px">Edits the source, commits to ramah/fixes-&lt;date&gt;, opens a PR with a before/after table. Example PR #1 on the demo site.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">Framework sources</div><div class="sub" style="color:var(--text);font-size:22px">Runs your dev server and maps each element to the component that renders it. Live on a Vite + React 19 app: 4 → 0, fixes landed in the right .jsx files; WordPress theme 5 → 0.</div></div>
-      <div class="card"><div class="lead accent" style="font-weight:800">CI gate + weekly bot</div><div class="sub" style="color:var(--text);font-size:22px">GitHub Action with --fail-on serious; --dry-run needs no API key; scheduled run opens a PR when the site regresses.</div></div>
+    <div class="mast"><span class="no">14</span><span>From report to pull request</span><span class="brand">Ramah</span></div>
+    <h1 class="title">It ships code, <em>not advice.</em></h1>
+    <div class="body">
+      <div class="rows">
+        <div class="item"><div class="h">Repo mode → real PR</div><div class="d">Edits the source, commits to <code>ramah/fixes-&lt;date&gt;</code>, opens a PR with a before/after table. Example PR #1 on the demo site.</div></div>
+        <div class="item"><div class="h">Framework sources</div><div class="d">Runs your dev server and maps each element to the component that renders it. Live on a Vite + React 19 app: 4 → 0, fixes landed in the right <code>.jsx</code> files; WordPress theme 5 → 0.</div></div>
+        <div class="item"><div class="h">CI gate + weekly bot</div><div class="d">GitHub Action with <code>--fail-on serious</code>; <code>--dry-run</code> needs no API key; scheduled run opens a PR when the site regresses.</div></div>
+      </div>
     </div>
-  
     <aside class="notes" data-id="Yang dikirim kode, bukan saran: mode repo mengedit sumber dan membuka PR; mode framework memperbaiki React, Vue, Tailwind dan WordPress — lima ke nol di tema WordPress; bot mingguan membuka PR saat ada regresi." hidden>It ships code, not advice: repo mode edits the source and opens a PR; framework mode fixes React, Vue, Tailwind and WordPress — five to zero on a WordPress theme; a weekly bot opens a PR on regressions.</aside>
   </section>
 
-  <!-- 14 -->
+  <!-- 15 -->
   <section data-clip="clips/shipped.mp4" data-poster="clips/shipped.png" class="slide" aria-label="Also shipped">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/shipped.png"></video>
-    <div class="kicker">Also shipped (v1.5)</div>
-    <h1 class="title">Harder pages, honest limits</h1>
+    <div class="mast"><span class="no">15</span><span>Also shipped (v1.5)</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Harder pages, honest limits.</h1>
     <div class="body">
-      <div class="row">
-        <div class="card big"><div class="v accent" style="font-size:36px">iframe + shadow DOM</div><div class="l">Violations inside open shadow roots and same-origin iframes are scanned and fixed; targets written <code>#host &gt;&gt;&gt; #btn</code>.</div></div>
-        <div class="card big"><div class="v accent" style="font-size:36px">--storage-state</div><div class="l">Pages behind a login: a Playwright storage state is loaded for run, dry-run, crawl and framework mode.</div></div>
-        <div class="card big"><div class="v accent" style="font-size:36px">--sarif</div><div class="l">Remaining violations as SARIF 2.1.0, ready for GitHub code scanning.</div></div>
+      <div class="cols" style="--n:3">
+        <div class="stat"><div class="n sm blue-t">iframe + shadow DOM</div><div class="l">Violations inside open shadow roots and same-origin iframes are scanned and fixed; targets written <code>#host &gt;&gt;&gt; #btn</code>.</div></div>
+        <div class="stat"><div class="n sm blue-t">--storage-state</div><div class="l">Pages behind a login: a Playwright storage state is loaded for run, dry-run, crawl and framework mode.</div></div>
+        <div class="stat"><div class="n sm blue-t">--sarif</div><div class="l">Remaining violations as SARIF 2.1.0, ready for GitHub code scanning.</div></div>
       </div>
-      <div class="row" style="margin-top:20px">
-        <div class="card" style="flex:1"><div class="lead" style="font-weight:700">WordPress <code>language_attributes()</code></div><div class="sub" style="font-size:20px">Allowlisted as exactly one insertion, after three security-review hardenings. Live: <b class="green">5 → 0</b>.</div></div>
-        <div class="card" style="flex:1"><div class="lead" style="font-weight:700">Large React app: react-admin v5</div><div class="sub" style="font-size:20px">22 → 22, 0 false edit: library components reported “needs human”, the model declined an edit that would not fix the theme background.</div></div>
+      <div class="cols" style="--n:2;border-top:0;margin-top:18px">
+        <div><div class="h" style="font-family:var(--serif);font-size:23px;font-weight:700">WordPress <code>language_attributes()</code></div><div class="sub" style="font-size:18px">Allowlisted as exactly one insertion, after three security-review hardenings. Live: <b class="green-t">5 → 0</b>.</div></div>
+        <div><div class="h" style="font-family:var(--serif);font-size:23px;font-weight:700">Large React app: react-admin v5</div><div class="sub" style="font-size:18px">22 → 22, 0 false edit: library components reported “needs human”, the model declined an edit that would not fix the theme background.</div></div>
       </div>
     </div>
-  
     <aside class="notes" data-id="Versi 1.5 menangani halaman yang lebih sulit: iframe dan shadow DOM, halaman di balik login, SARIF. Di aplikasi admin React besar, ia tidak membuat satu pun edit palsu — kode library diserahkan ke manusia." hidden>Version 1.5 handles harder pages: iframes and shadow DOM, pages behind a login, SARIF. On a large React admin app it made zero false edits — library code goes to a human.</aside>
   </section>
 
-  <!-- 15 -->
+  <!-- 16 -->
   <section data-clip="clips/nexus.mp4" data-poster="clips/nexus.png" class="slide" aria-label="Nexus usage">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/nexus.png"></video>
-    <div class="kicker">How Nexus is used</div>
-    <h1 class="title">Built with Nexus Auto. The product runs on it too.</h1>
+    <div class="mast"><span class="no">16</span><span>How Nexus is used</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Built with Nexus Auto. <em>The product runs on it too.</em></h1>
     <div class="body">
-      <div class="row">
-        <div class="card big"><div class="v accent">103M</div><div class="l">tokens routed across open + closed models</div></div>
-        <div class="card big"><div class="v green">$29</div><div class="l">saved · $1 spend vs est. $30 on Claude Opus 5.5 (96.3%)</div></div>
-        <div class="card big"><div class="v amber">94%</div><div class="l">cache hit rate</div></div>
+      <div class="cols" style="--n:3">
+        <div class="stat"><div class="n blue-t">103M</div><div class="l">tokens routed across open + closed models</div></div>
+        <div class="stat"><div class="n green-t">$29</div><div class="l">saved · $1 spend vs est. $30 on Claude Opus 5.5 (96.3%)</div></div>
+        <div class="stat"><div class="n amber-t">94%</div><div class="l">cache hit rate</div></div>
       </div>
-      <div class="card" style="margin-top:22px">
-        <div class="lead">Every fix in the product goes to <code>accounts/fireworks/routers/auto</code> — and the dashboard shows which model answered.</div>
-        <div class="sub">Measured set: 108 fixes deterministic · 39 with vision (DeepSeek V4.1 Flash, Kimi K3.1 Pro, Claude Opus 5.5) · 31 text-only.</div>
-      </div>
+      <div class="lead">Every fix in the product goes to <code>accounts/fireworks/routers/auto</code> — and the dashboard shows which model answered.</div>
+      <div class="note" style="text-transform:none;letter-spacing:.02em;font-size:15px">Measured set: 108 fixes deterministic · 39 with vision (DeepSeek V4.1 Flash, Kimi K3.1 Pro, Claude Opus 5.5) · 31 text-only.</div>
     </div>
-  
     <aside class="notes" data-id="Saya membangun ini dengan Claude Code lewat Nexus Auto: 103 juta token dirutekan ke model terbuka dan tertutup. Biaya satu dolar dibanding estimasi tiga puluh — hemat 29, cache hit 94 persen." hidden>I built this with Claude Code through Nexus Auto: 103 million tokens routed across open and closed models. One dollar of spend against an estimated thirty — 29 saved, 94 percent cache hit rate.</aside>
   </section>
 
-  <!-- 16 -->
-  <section data-clip="clips/favorite.mp4" data-poster="clips/favorite.png" class="slide center" aria-label="Favorite feature" style="background:radial-gradient(900px 600px at 50% 40%, #3a2a6e 0%, var(--bg) 65%)">
+  <!-- 17 -->
+  <section data-clip="clips/favorite.mp4" data-poster="clips/favorite.png" class="slide red center" aria-label="Favorite feature">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/favorite.png"></video>
-    <div style="font-size:32px;color:var(--amber);font-weight:700">My favorite feature about Fireworks Nexus is…</div>
-    <div style="font-size:44px;font-weight:800;margin-top:26px;line-height:1.25;max-width:1000px">
-      one endpoint, Auto — it picked a fast open model for simple fixes, a stronger one when the fix was harder, and looked at screenshots when I turned on vision.
-    </div>
-    <div style="font-size:26px;color:var(--muted);margin-top:26px">…and every single row shows the receipt.</div>
-  
+    <div style="font-family:var(--mono);font-size:16px;letter-spacing:.2em;text-transform:uppercase">My favorite feature about Fireworks Nexus is…</div>
+    <div style="font-family:var(--serif);font-style:italic;font-size:56px;font-weight:400;line-height:1.18;margin-top:28px;max-width:1040px">one endpoint, Auto — it picked a fast open model for simple fixes, a stronger one when the fix was harder, and looked at screenshots when I turned on vision.</div>
+    <div style="width:120px;border-top:3px solid var(--paper);margin:34px auto 0"></div>
+    <div style="font-family:var(--mono);font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin-top:24px">…and every single row shows the receipt.</div>
     <aside class="notes" data-id="satu endpoint, Auto: model terbuka cepat untuk perbaikan simpel, yang lebih kuat untuk yang sulit, vision saat saya butuh — dan setiap baris menunjukkan kuitansinya." hidden>My favorite feature about Fireworks Nexus is one endpoint, Auto: a fast open model for simple fixes, a stronger one for hard ones, vision when I need it — and every row shows the receipt.</aside>
   </section>
 
-  <!-- 17 -->
+  <!-- 18 -->
   <section data-clip="clips/links.mp4" data-poster="clips/links.png" class="slide" aria-label="Try it">
     <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="clips/links.png"></video>
-    <div class="kicker">Try it</div>
-    <h1 class="title">Replay it without an API key</h1>
-    <div class="body stack links">
-      <div class="card"><div class="k">Replay the exact run</div><div class="u"><a href="https://ramah-replay.vercel.app" target="_blank" rel="noopener">ramah-replay.vercel.app</a></div></div>
-      <div class="card"><div class="k">Client report from a 3-page run</div><div class="u"><a href="https://ramah-replay.vercel.app/report.html" target="_blank" rel="noopener">ramah-replay.vercel.app/report.html</a></div></div>
-      <div class="card"><div class="k">Code + measured results</div><div class="u"><a href="https://github.com/PugarHuda/ramah" target="_blank" rel="noopener">github.com/PugarHuda/ramah</a></div></div>
-      <div class="card"><div class="k">Evidence: every run.json behind these numbers</div><div class="u"><a href="https://github.com/PugarHuda/ramah/tree/main/runs" target="_blank" rel="noopener">github.com/PugarHuda/ramah/tree/main/runs</a></div></div>
-      <div class="card"><div class="k">These slides as PowerPoint: one clip per slide, script in the speaker notes</div><div class="u"><a href="ramah-presentation.pptx" download>ramah-presentation.pptx</a></div></div>
+    <div class="mast"><span class="no">18</span><span>Try it</span><span class="brand">Ramah</span></div>
+    <h1 class="title">Replay it without an API key.</h1>
+    <div class="body">
+      <div class="links">
+        <div class="lk"><div class="k">Replay the exact run</div><div><a class="u" href="https://ramah-replay.vercel.app" target="_blank" rel="noopener">ramah-replay.vercel.app</a></div></div>
+        <div class="lk"><div class="k">Client report from a 3-page run</div><div><a class="u" href="https://ramah-replay.vercel.app/report.html" target="_blank" rel="noopener">ramah-replay.vercel.app/report.html</a></div></div>
+        <div class="lk"><div class="k">Code + measured results</div><div><a class="u" href="https://github.com/PugarHuda/ramah" target="_blank" rel="noopener">github.com/PugarHuda/ramah</a></div></div>
+        <div class="lk"><div class="k">Evidence: every run.json</div><div><a class="u" href="https://github.com/PugarHuda/ramah/tree/main/runs" target="_blank" rel="noopener">github.com/PugarHuda/ramah/tree/main/runs</a></div></div>
+        <div class="lk"><div class="k">PowerPoint, one clip per slide</div><div><a class="u" href="ramah-presentation.pptx" download>ramah-presentation.pptx</a></div></div>
+      </div>
     </div>
-  
     <aside class="notes" data-id="Mainkan ulang di ramah-replay dot vercel dot app. Terima kasih!" hidden>Replay it at ramah-replay dot vercel dot app. Thank you!</aside>
   </section>
 
+  <button id="bigplay" type="button" aria-label="Play this slide's clip from the start">▶ Play clip</button>
 </div></div>
 
 <div id="count" aria-live="polite">1 / 18</div>
 <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 <div id="chrome">
+  <button id="play" aria-label="Play or pause this slide's clip" title="Play / pause the clip (P)">▶ Play</button>
   <button id="prev" aria-label="Previous slide">←</button>
   <button id="next" aria-label="Next slide">→</button>
-  <button id="replay" aria-label="Replay this slide's clip">↺ Replay</button>
+  <button id="replay" aria-label="Replay this slide's clip from the start">↺ Replay</button>
   <button id="textmode" aria-pressed="false" title="Show the slides without video clips (T)">Text view</button>
   <button id="notesbtn" title="Open the narration to read in a second window (N)">Presenter notes</button>
   <button id="full" aria-label="Toggle fullscreen">⛶ Fullscreen</button>
 </div>
-<div id="hint">← → / Space · F fullscreen · R replay clip · N presenter notes · T text view</div>
 
 <main id="notesView" aria-label="Presenter notes">
-  <div class="meta"><span id="nCount">Slide 1 / 12</span><span>elapsed <span class="timer" id="nTimer">0:00</span></span></div>
+  <div class="meta"><span id="nCount">Slide 1 / 18</span><span>elapsed <span class="timer" id="nTimer">0:00</span></span></div>
   <div class="now" id="nNow"></div>
   <div class="pace" id="nPace"></div>
   <div class="say" id="nSay"></div>
@@ -429,6 +449,8 @@
   var stage = document.getElementById('stage');
   var bar = document.getElementById('bar');
   var count = document.getElementById('count');
+  var bigplay = document.getElementById('bigplay');
+  var playBtn = document.getElementById('play');
   var notesMode = /[?&]notes\b/.test(location.search);
   var chan = 'BroadcastChannel' in window ? new BroadcastChannel('ramah-slides') : null;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -438,26 +460,55 @@
   if (reduce) setText(true);
 
   function clipOf(i) { return slides[i] && slides[i].querySelector('video.clip'); }
+  function textMode() { return document.body.classList.contains('text-mode'); }
   function load(i) {
     var v = clipOf(i);
     if (v && !v.getAttribute('src')) { v.src = slides[i].getAttribute('data-clip'); v.preload = 'auto'; }
     return v;
   }
+  function playingNow() {
+    var v = clipOf(cur);
+    return !!(v && !v.paused && !v.ended && !slides[cur].classList.contains('no-clip'));
+  }
+  function updatePlay() {
+    var playing = playingNow() && !textMode() && !notesMode;
+    var v = clipOf(cur);
+    playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+    bigplay.classList.toggle('show', !!v && !playing && !textMode() && !notesMode);
+  }
   function playClip(i) {
     var v = load(i);
-    if (!v || notesMode || document.body.classList.contains('text-mode')) return;
+    if (!v || notesMode || textMode()) { updatePlay(); return; }
     slides[i].classList.remove('no-clip');
     v.style.opacity = '1';
     try { v.currentTime = 0; } catch (e) {}
     var p = v.play();
-    if (p && p.catch) p.catch(function () { slides[i].classList.add('no-clip'); });
+    if (p && p.catch) p.catch(function () { slides[i].classList.add('no-clip'); updatePlay(); });
+    updatePlay();
+  }
+  function startClip(fromZero) {
+    var v = load(cur);
+    if (!v || notesMode || textMode()) return;
+    slides[cur].classList.remove('no-clip');
+    if (fromZero || v.ended || slides[cur].classList.contains('no-clip')) { try { v.currentTime = 0; } catch (e) {} }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { slides[cur].classList.add('no-clip'); updatePlay(); });
+    updatePlay();
+  }
+  function togglePlay() {
+    var v = load(cur);
+    if (!v || notesMode || textMode()) return;
+    if (playingNow()) v.pause(); else startClip(false);
+    updatePlay();
   }
   slides.forEach(function (s, i) {
-    var v = clipOf(i);
+    var v = clipOf(s);
     if (!v) return;
     // when the clip ends, hand over to the live HTML slide (same content, crisp, links clickable)
-    v.addEventListener('ended', function () { s.classList.add('no-clip'); });
-    v.addEventListener('error', function () { s.classList.add('no-clip'); });
+    v.addEventListener('ended', function () { s.classList.add('no-clip'); updatePlay(); });
+    v.addEventListener('error', function () { s.classList.add('no-clip'); updatePlay(); });
+    v.addEventListener('play', updatePlay);
+    v.addEventListener('pause', updatePlay);
   });
   function fit() {
     var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
@@ -494,10 +545,11 @@
     bar.style.width = ((cur + 1) / slides.length * 100) + '%';
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1));
     if (notesMode) renderNotes(); else { playClip(cur); load(cur + 1); }
+    updatePlay();
     if (chan && !fromChannel) chan.postMessage({ type: 'goto', i: cur });
   }
   function replay(fromChannel) {
-    if (!notesMode) playClip(cur);
+    if (!notesMode) startClip(true);
     if (chan && !fromChannel) chan.postMessage({ type: 'replay' });
   }
   function setText(on) {
@@ -505,7 +557,7 @@
     var b = document.getElementById('textmode');
     if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
     slides.forEach(function (s, i) { var v = clipOf(i); if (v && on) v.pause(); });
-    if (!on) playClip(cur);
+    if (!on) playClip(cur); else updatePlay();
   }
   function toggleFull() {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -522,7 +574,9 @@
   document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
   document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
   document.getElementById('replay').addEventListener('click', function () { replay(); });
-  document.getElementById('textmode').addEventListener('click', function () { setText(!document.body.classList.contains('text-mode')); });
+  playBtn.addEventListener('click', togglePlay);
+  bigplay.addEventListener('click', function () { startClip(true); });
+  document.getElementById('textmode').addEventListener('click', function () { setText(!textMode()); });
   document.getElementById('notesbtn').addEventListener('click', openNotes);
   document.getElementById('full').addEventListener('click', toggleFull);
   document.getElementById('nPrev').addEventListener('click', function () { show(cur - 1); });
@@ -530,6 +584,7 @@
   document.getElementById('nReplay').addEventListener('click', function () { replay(); });
   document.getElementById('nLang').addEventListener('click', function () { lang = lang === 'id' ? 'en' : 'id'; renderNotes(); });
   document.addEventListener('fullscreenchange', function () {
+    document.body.classList.toggle('fs', !!document.fullscreenElement);
     document.getElementById('full').textContent = document.fullscreenElement ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
     fit();
   });
@@ -543,8 +598,9 @@
     else if (k === 'End') { e.preventDefault(); show(slides.length - 1); }
     else if (k === 'f' || k === 'F') { if (!notesMode) toggleFull(); }
     else if (k === 'r' || k === 'R') { replay(); }
+    else if (k === 'p' || k === 'P') { if (!notesMode) togglePlay(); }
     else if (k === 'n' || k === 'N') { if (!notesMode) openNotes(); }
-    else if (k === 't' || k === 'T') { if (!notesMode) setText(!document.body.classList.contains('text-mode')); }
+    else if (k === 't' || k === 'T') { if (!notesMode) setText(!textMode()); }
     else if (k === 'l' || k === 'L') { if (notesMode) { lang = lang === 'id' ? 'en' : 'id'; renderNotes(); } }
   });
   window.addEventListener('resize', fit);
