@@ -214,3 +214,36 @@ test('presentation play controls: P pauses with a centred Play, clicking the vid
     await browser.close();
   }
 });
+
+test('presentation blocked autoplay (laptop power saver / strict browser): HTML slide shows with a centred Play, one click plays the clip', async () => {
+  const { pathToFileURL } = await import('node:url');
+  const path = await import('node:path');
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    // first play() rejects like NotAllowedError, the way browsers block autoplay on battery saver
+    await page.addInitScript(() => {
+      const orig = HTMLMediaElement.prototype.play;
+      let rejectNext = true;
+      HTMLMediaElement.prototype.play = function () {
+        if (rejectNext) { rejectNext = false; return Promise.reject(new DOMException('blocked', 'NotAllowedError')); }
+        return orig.call(this);
+      };
+    });
+    await page.goto(pathToFileURL(path.resolve('docs/slides/index.html')).href + '#2');
+    await page.waitForFunction(() => document.querySelector('.slide.active')!.classList.contains('no-clip'), undefined, { timeout: 8000 });
+    const s = await page.evaluate(() => {
+      const b = document.getElementById('bigplay')!;
+      const r = b.getBoundingClientRect();
+      return { show: b.classList.contains('show'), corner: b.classList.contains('corner'), cx: Math.round(r.left + r.width / 2), cy: Math.round(r.top + r.height / 2) };
+    });
+    assert.equal(s.show, true, 'Play button is shown when autoplay is blocked');
+    assert.equal(s.corner, false, 'blocked autoplay keeps the Play button centred over the slide, not in the corner');
+    assert.ok(Math.abs(s.cx - 640) < 8 && Math.abs(s.cy - 360) < 8, 'Play is centred');
+    await page.locator('#bigplay').click();
+    await page.waitForFunction(() => !(document.querySelector('.slide.active video.clip') as HTMLVideoElement).paused, undefined, { timeout: 8000 });
+    assert.equal(await page.locator('.slide.active.no-clip').count(), 0, 'clip plays after the click');
+  } finally {
+    await browser.close();
+  }
+});

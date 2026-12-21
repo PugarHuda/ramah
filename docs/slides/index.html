@@ -481,7 +481,7 @@
     var v = clipOf(cur);
     playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
     bigplay.classList.toggle('show', !!v && !playing && !textMode() && !notesMode);
-    bigplay.classList.toggle('corner', !!slides[cur] && slides[cur].classList.contains('no-clip'));
+    bigplay.classList.toggle('corner', !!v && (v.ended || !!v.error));
   }
   function playClip(i) {
     var v = load(i);
@@ -490,16 +490,17 @@
     v.style.opacity = '1';
     try { v.currentTime = 0; } catch (e) {}
     var p = v.play();
-    if (p && p.catch) p.catch(function () { slides[i].classList.add('no-clip'); updatePlay(); });
+    if (p && p.catch) p.catch(function () { slides[i].classList.add('no-clip'); slides[i].dataset.blocked = '1'; updatePlay(); });
     updatePlay();
   }
   function startClip(fromZero) {
     var v = load(cur);
     if (!v || notesMode || textMode()) return;
     slides[cur].classList.remove('no-clip');
+    delete slides[cur].dataset.blocked;
     if (fromZero || v.ended || slides[cur].classList.contains('no-clip')) { try { v.currentTime = 0; } catch (e) {} }
     var p = v.play();
-    if (p && p.catch) p.catch(function () { slides[cur].classList.add('no-clip'); updatePlay(); });
+    if (p && p.catch) p.catch(function () { slides[cur].classList.add('no-clip'); slides[cur].dataset.blocked = '1'; updatePlay(); });
     updatePlay();
   }
   function togglePlay() {
@@ -508,6 +509,11 @@
     if (playingNow()) v.pause(); else startClip(false);
     updatePlay();
   }
+  stage.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('a,button,video')) return;
+    if (slides[cur].dataset.blocked) startClip(true);
+  });
   slides.forEach(function (s, i) {
     var v = clipOf(i); // bug fix: clipOf takes an index, not the element
     if (!v) return;
